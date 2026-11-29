@@ -1,0 +1,16 @@
+{
+  "id": "loco-trophy-spotlight",
+  "kind": "section",
+  "level": "organism",
+  "category": "showcase",
+  "roles": ["proof"],
+  "name": "Loco Trophy Spotlight",
+  "description": "Centered 4-column editorial spotlight pairing a 5:7 interactive pointer-reactive 3D crest canvas with floating perimeter callout lines, corner years stamp, and a full-width ruled CTA.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": ["ui/loco-ruled-button"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["spotlight", "awards", "canvas", "interactive", "editorial", "agency"]
+}

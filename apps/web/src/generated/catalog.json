@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T14:04:57.880Z",
+  "generatedAt": "2026-11-29T12:45:00.325Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -82,6 +82,36 @@
         "waitlist"
       ],
       "tokensPath": "registry/styles/kinetic-obsidian/tokens.css"
+    },
+    {
+      "id": "locomotive-editorial",
+      "name": "Locomotive Editorial",
+      "vibe": "editorial",
+      "description": "High-contrast white editorial canvas paired with pure black ink, 2px structural hairlines, tall condensed display serifs, neo-grotesk body copy, cobalt menu takeover, and vermilion accent.",
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "fonts": {
+        "display": "'Instrument Serif', Georgia, serif",
+        "body": "'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        "mono": "'JetBrains Mono', monospace",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
+      },
+      "palettePreview": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F4F4",
+        "fg": "#000000",
+        "accent": "#312DFB"
+      },
+      "tags": [
+        "editorial",
+        "agency",
+        "portfolio",
+        "serif",
+        "monochrome",
+        "cobalt",
+        "swiss-grid",
+        "light"
+      ],
+      "tokensPath": "registry/styles/locomotive-editorial/tokens.css"
     },
     {
       "id": "neon-brutalist",
@@ -603,6 +633,141 @@
           "path": "registry/ui/fullscreen-search-overlay/date-range-calendar.tsx"
         }
       ]
+    },
+    {
+      "id": "loco-newsletter-overlay",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "form",
+      "roles": [],
+      "name": "Loco Newsletter Overlay",
+      "description": "Top-anchored editorial newsletter overlay with 12-column close and prompt header, giant display-serif bottom-ruled email input, inline arrow submit button, and soft background gradient.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "molecule",
+        "newsletter",
+        "form",
+        "overlay",
+        "modal",
+        "editorial",
+        "signup"
+      ],
+      "componentPath": "registry/ui/loco-newsletter-overlay/component.tsx",
+      "previewPath": "registry/ui/loco-newsletter-overlay/preview.tsx",
+      "stylesPath": "registry/ui/loco-newsletter-overlay/styles.module.css"
+    },
+    {
+      "id": "loco-ruled-button",
+      "kind": "ui",
+      "level": "atom",
+      "category": "button",
+      "roles": [],
+      "name": "Loco Ruled Button",
+      "description": "Top-ruled editorial button and anchor with character-shuffle label hover, underline feedback, and trailing directional glyph.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-shuffle-text"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "atom",
+        "button",
+        "cta",
+        "ruled",
+        "editorial",
+        "arrow",
+        "shuffle"
+      ],
+      "componentPath": "registry/ui/loco-ruled-button/component.tsx",
+      "previewPath": "registry/ui/loco-ruled-button/preview.tsx",
+      "stylesPath": "registry/ui/loco-ruled-button/styles.module.css"
+    },
+    {
+      "id": "loco-shop-tile",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "card",
+      "roles": [],
+      "name": "Loco Shop Tile",
+      "description": "Minimal editorial product card with 1440:1640 media frame, two-row title/CTA/price grid, shuffle-text title hover, and full-tile overlay anchor.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-shuffle-text"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "molecule",
+        "card",
+        "product",
+        "store",
+        "merch",
+        "editorial"
+      ],
+      "componentPath": "registry/ui/loco-shop-tile/component.tsx",
+      "previewPath": "registry/ui/loco-shop-tile/preview.tsx",
+      "stylesPath": "registry/ui/loco-shop-tile/styles.module.css"
+    },
+    {
+      "id": "loco-shuffle-text",
+      "kind": "ui",
+      "level": "atom",
+      "category": "typography",
+      "roles": [],
+      "name": "Loco Shuffle Text",
+      "description": "Hover-triggered character-scrambling inline text primitive that cycles through alphanumeric glyphs before resolving left-to-right, respecting prefers-reduced-motion.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "atom",
+        "text",
+        "shuffle",
+        "scramble",
+        "hover",
+        "motion",
+        "editorial"
+      ],
+      "componentPath": "registry/ui/loco-shuffle-text/component.tsx",
+      "previewPath": "registry/ui/loco-shuffle-text/preview.tsx",
+      "stylesPath": "registry/ui/loco-shuffle-text/styles.module.css"
     },
     {
       "id": "magnetic-button",
@@ -2639,6 +2804,338 @@
       "stylesPath": "registry/sections/kinetic-manifesto-steps/styles.module.css"
     },
     {
+      "id": "loco-blend-header",
+      "kind": "section",
+      "level": "organism",
+      "category": "navigation",
+      "roles": [
+        "navigation"
+      ],
+      "name": "Loco Blend Header",
+      "description": "Fixed 12-column editorial studio header with difference-blend hero mode, hover-shuffle comma-separated navigation, right-aligned CTA, geometric brand stamp, and cobalt fullscreen mobile menu.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-shuffle-text"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "header",
+        "navbar",
+        "navigation",
+        "blend-mode",
+        "mobile-menu",
+        "editorial",
+        "agency"
+      ],
+      "componentPath": "registry/sections/loco-blend-header/component.tsx",
+      "previewPath": "registry/sections/loco-blend-header/preview.tsx",
+      "stylesPath": "registry/sections/loco-blend-header/styles.module.css"
+    },
+    {
+      "id": "loco-editorial-footer",
+      "kind": "section",
+      "level": "organism",
+      "category": "footer",
+      "roles": [
+        "footer",
+        "contact",
+        "signup"
+      ],
+      "name": "Loco Editorial Footer",
+      "description": "12-column studio footer featuring three ruled navigation groups, cookie preference toggle, integrated slide-down newsletter overlay, monumental display-serif studio coordinates with monoline glyphs, and click-to-copy email.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-shuffle-text",
+        "ui/loco-newsletter-overlay"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "footer",
+        "contact",
+        "newsletter",
+        "coordinates",
+        "editorial",
+        "agency"
+      ],
+      "componentPath": "registry/sections/loco-editorial-footer/component.tsx",
+      "previewPath": "registry/sections/loco-editorial-footer/preview.tsx",
+      "stylesPath": "registry/sections/loco-editorial-footer/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "coords-glyphs.tsx",
+          "path": "registry/sections/loco-editorial-footer/coords-glyphs.tsx"
+        },
+        {
+          "name": "default-data.ts",
+          "path": "registry/sections/loco-editorial-footer/default-data.ts"
+        }
+      ]
+    },
+    {
+      "id": "loco-extras-directory",
+      "kind": "section",
+      "level": "organism",
+      "category": "showcase",
+      "roles": [
+        "offerings",
+        "story",
+        "engagement"
+      ],
+      "name": "Loco Extras Directory",
+      "description": "Split-header editorial directory pairing stacked top-ruled category link lists with hover-arrow shuffle rows and an optional asymmetric 12-column product tile showcase.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-shuffle-text",
+        "ui/loco-shop-tile"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "directory",
+        "articles",
+        "culture",
+        "store",
+        "editorial",
+        "list",
+        "agency"
+      ],
+      "componentPath": "registry/sections/loco-extras-directory/component.tsx",
+      "previewPath": "registry/sections/loco-extras-directory/preview.tsx",
+      "stylesPath": "registry/sections/loco-extras-directory/styles.module.css"
+    },
+    {
+      "id": "loco-featured-index",
+      "kind": "section",
+      "level": "organism",
+      "category": "showcase",
+      "roles": [
+        "offerings",
+        "proof"
+      ],
+      "name": "Loco Featured Index",
+      "description": "Giant ruled display-serif portfolio index where hovering dims sibling rows and parts split title words open to reveal an expanding inline preview thumbnail.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-shuffle-text"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "showcase",
+        "portfolio",
+        "work",
+        "hover-reveal",
+        "serif",
+        "editorial",
+        "index"
+      ],
+      "componentPath": "registry/sections/loco-featured-index/component.tsx",
+      "previewPath": "registry/sections/loco-featured-index/preview.tsx",
+      "stylesPath": "registry/sections/loco-featured-index/styles.module.css"
+    },
+    {
+      "id": "loco-hero-stage",
+      "kind": "section",
+      "level": "organism",
+      "category": "hero",
+      "roles": [
+        "hero"
+      ],
+      "name": "Loco Hero Stage",
+      "description": "Full-viewport editorial hero with fixed parallax dark media backdrop, scroll-driven darken veil, mix-blend-mode difference display serif headline, hover shuffle text, and monoline graphic stamps.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "kinetic-obsidian"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-shuffle-text"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "hero",
+        "video",
+        "parallax",
+        "blend-mode",
+        "serif",
+        "editorial",
+        "agency"
+      ],
+      "componentPath": "registry/sections/loco-hero-stage/component.tsx",
+      "previewPath": "registry/sections/loco-hero-stage/preview.tsx",
+      "stylesPath": "registry/sections/loco-hero-stage/styles.module.css"
+    },
+    {
+      "id": "loco-team-manifesto",
+      "kind": "section",
+      "level": "organism",
+      "category": "about",
+      "roles": [
+        "about",
+        "story"
+      ],
+      "name": "Loco Team Manifesto",
+      "description": "Display-serif studio manifesto above an asymmetric 12-column split pairing a click-to-cycle interactive 3:4 team portrait canvas and staggered caption with agency copy and stacked ruled CTAs.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-ruled-button"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "about",
+        "manifesto",
+        "team",
+        "canvas",
+        "interactive",
+        "editorial",
+        "agency"
+      ],
+      "componentPath": "registry/sections/loco-team-manifesto/component.tsx",
+      "previewPath": "registry/sections/loco-team-manifesto/preview.tsx",
+      "stylesPath": "registry/sections/loco-team-manifesto/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "team-canvas.tsx",
+          "path": "registry/sections/loco-team-manifesto/team-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "id": "loco-trophy-spotlight",
+      "kind": "section",
+      "level": "organism",
+      "category": "showcase",
+      "roles": [
+        "proof"
+      ],
+      "name": "Loco Trophy Spotlight",
+      "description": "Centered 4-column editorial spotlight pairing a 5:7 interactive pointer-reactive 3D crest canvas with floating perimeter callout lines, corner years stamp, and a full-width ruled CTA.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-ruled-button"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "spotlight",
+        "awards",
+        "canvas",
+        "interactive",
+        "editorial",
+        "agency"
+      ],
+      "componentPath": "registry/sections/loco-trophy-spotlight/component.tsx",
+      "previewPath": "registry/sections/loco-trophy-spotlight/preview.tsx",
+      "stylesPath": "registry/sections/loco-trophy-spotlight/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "ring-canvas.tsx",
+          "path": "registry/sections/loco-trophy-spotlight/ring-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "id": "loco-work-archive",
+      "kind": "section",
+      "level": "organism",
+      "category": "showcase",
+      "roles": [
+        "offerings",
+        "proof"
+      ],
+      "name": "Loco Work Archive",
+      "description": "Filterable 12-column editorial project index with mega-serif dropdown category overlay, superscript counts, hover thumbnail peeks, and expandable case-study accordion rows.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/loco-shuffle-text",
+        "ui/loco-ruled-button"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "work",
+        "portfolio",
+        "archive",
+        "filter",
+        "accordion",
+        "editorial",
+        "agency"
+      ],
+      "componentPath": "registry/sections/loco-work-archive/component.tsx",
+      "previewPath": "registry/sections/loco-work-archive/preview.tsx",
+      "stylesPath": "registry/sections/loco-work-archive/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "default-data.ts",
+          "path": "registry/sections/loco-work-archive/default-data.ts"
+        }
+      ]
+    },
+    {
       "id": "minimal-saas-footer",
       "kind": "section",
       "level": "organism",
@@ -4517,6 +5014,38 @@
       "stylesPath": "registry/templates/kinetic-story-template/styles.module.css"
     },
     {
+      "id": "loco-editorial-shell",
+      "kind": "template",
+      "level": "template",
+      "category": "agency",
+      "roles": [],
+      "name": "Loco Editorial Shell",
+      "description": "Single-canvas editorial agency shell with skip link, scroll-aware fixed header slot (over-hero blend and hide-on-scroll state), full-bleed hero slot, main section stack, and footer slot.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial",
+        "swiss-mono"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "template",
+        "shell",
+        "layout",
+        "agency",
+        "editorial",
+        "scroll-header"
+      ],
+      "componentPath": "registry/templates/loco-editorial-shell/component.tsx",
+      "previewPath": "registry/templates/loco-editorial-shell/preview.tsx",
+      "stylesPath": "registry/templates/loco-editorial-shell/styles.module.css"
+    },
+    {
       "id": "orchard-editorial-template",
       "kind": "template",
       "level": "template",
@@ -4802,6 +5331,52 @@
         {
           "name": "demo-data.ts",
           "path": "registry/pages/kinetic-story-demo-page/demo-data.ts"
+        }
+      ]
+    },
+    {
+      "id": "loco-agency-demo-page",
+      "kind": "page",
+      "level": "page",
+      "category": "agency",
+      "roles": [],
+      "name": "Loco Agency Demo Page",
+      "description": "Full composed Locomotive Editorial agency homepage assembling the editorial shell, scroll-aware blend header, hero stage, trophy spotlight, featured project index, team manifesto, extras directory, and studio footer.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "locomotive-editorial"
+      ],
+      "dependencies": [],
+      "composes": [
+        "templates/loco-editorial-shell",
+        "sections/loco-blend-header",
+        "sections/loco-hero-stage",
+        "sections/loco-trophy-spotlight",
+        "sections/loco-featured-index",
+        "sections/loco-team-manifesto",
+        "sections/loco-extras-directory",
+        "sections/loco-editorial-footer"
+      ],
+      "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "tags": [
+        "page",
+        "demo",
+        "agency",
+        "portfolio",
+        "editorial",
+        "composed",
+        "full-page"
+      ],
+      "componentPath": "registry/pages/loco-agency-demo-page/component.tsx",
+      "previewPath": "registry/pages/loco-agency-demo-page/preview.tsx",
+      "extraFiles": [
+        {
+          "name": "demo-data.ts",
+          "path": "registry/pages/loco-agency-demo-page/demo-data.ts"
         }
       ]
     },

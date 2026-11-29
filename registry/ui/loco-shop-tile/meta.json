@@ -1,0 +1,15 @@
+{
+  "id": "loco-shop-tile",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "card",
+  "name": "Loco Shop Tile",
+  "description": "Minimal editorial product card with 1440:1640 media frame, two-row title/CTA/price grid, shuffle-text title hover, and full-tile overlay anchor.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": ["ui/loco-shuffle-text"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["molecule", "card", "product", "store", "merch", "editorial"]
+}

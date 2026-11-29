@@ -1,0 +1,15 @@
+{
+  "id": "loco-ruled-button",
+  "kind": "ui",
+  "level": "atom",
+  "category": "button",
+  "name": "Loco Ruled Button",
+  "description": "Top-ruled editorial button and anchor with character-shuffle label hover, underline feedback, and trailing directional glyph.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": ["ui/loco-shuffle-text"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["atom", "button", "cta", "ruled", "editorial", "arrow", "shuffle"]
+}

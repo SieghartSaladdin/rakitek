@@ -1,0 +1,15 @@
+{
+  "id": "loco-newsletter-overlay",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "form",
+  "name": "Loco Newsletter Overlay",
+  "description": "Top-anchored editorial newsletter overlay with 12-column close and prompt header, giant display-serif bottom-ruled email input, inline arrow submit button, and soft background gradient.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["molecule", "newsletter", "form", "overlay", "modal", "editorial", "signup"]
+}

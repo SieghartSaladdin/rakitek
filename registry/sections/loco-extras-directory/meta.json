@@ -1,0 +1,16 @@
+{
+  "id": "loco-extras-directory",
+  "kind": "section",
+  "level": "organism",
+  "category": "showcase",
+  "roles": ["offerings", "story", "engagement"],
+  "name": "Loco Extras Directory",
+  "description": "Split-header editorial directory pairing stacked top-ruled category link lists with hover-arrow shuffle rows and an optional asymmetric 12-column product tile showcase.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": ["ui/loco-shuffle-text", "ui/loco-shop-tile"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["directory", "articles", "culture", "store", "editorial", "list", "agency"]
+}

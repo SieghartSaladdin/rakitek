@@ -1,0 +1,16 @@
+{
+  "id": "loco-featured-index",
+  "kind": "section",
+  "level": "organism",
+  "category": "showcase",
+  "roles": ["offerings", "proof"],
+  "name": "Loco Featured Index",
+  "description": "Giant ruled display-serif portfolio index where hovering dims sibling rows and parts split title words open to reveal an expanding inline preview thumbnail.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": ["ui/loco-shuffle-text"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["showcase", "portfolio", "work", "hover-reveal", "serif", "editorial", "index"]
+}

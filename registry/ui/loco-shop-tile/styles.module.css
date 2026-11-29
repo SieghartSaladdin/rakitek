@@ -1,0 +1,95 @@
+.tile {
+  position: relative;
+  align-self: start;
+  color: var(--rk-fg);
+  font-family: var(--rk-font-body);
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1440 / 1640;
+}
+
+.mediaInner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rk-fg-muted);
+  background: linear-gradient(
+    135deg,
+    var(--rk-surface) 0%,
+    color-mix(in srgb, var(--rk-fg) 8%, var(--rk-surface)) 100%
+  );
+}
+
+.infos {
+  position: relative;
+  font-size: var(--rk-font-size-medium, 26px);
+  line-height: 1.2;
+  margin-top: 7px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 8px;
+  row-gap: 5px;
+  grid-template-areas:
+    "a b"
+    "c c";
+}
+
+.clickable:hover .infos,
+.clickable:hover .cta {
+  text-decoration: underline;
+}
+
+.title {
+  grid-area: a;
+  font-size: 1em;
+  font-weight: 400;
+  margin: 0;
+}
+
+.price {
+  grid-area: c;
+}
+
+.cta {
+  grid-area: b;
+  justify-self: flex-end;
+  white-space: nowrap;
+}
+
+.link {
+  position: absolute;
+  inset: 0;
+  font-size: 0;
+  z-index: 3;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--rk-border-strong, currentColor);
+  outline-offset: 4px;
+}

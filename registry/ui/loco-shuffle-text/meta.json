@@ -1,0 +1,15 @@
+{
+  "id": "loco-shuffle-text",
+  "kind": "ui",
+  "level": "atom",
+  "category": "typography",
+  "name": "Loco Shuffle Text",
+  "description": "Hover-triggered character-scrambling inline text primitive that cycles through alphanumeric glyphs before resolving left-to-right, respecting prefers-reduced-motion.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["atom", "text", "shuffle", "scramble", "hover", "motion", "editorial"]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "loco-editorial-shell",
+  "kind": "template",
+  "level": "template",
+  "category": "agency",
+  "name": "Loco Editorial Shell",
+  "description": "Single-canvas editorial agency shell with skip link, scroll-aware fixed header slot (over-hero blend and hide-on-scroll state), full-bleed hero slot, main section stack, and footer slot.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["template", "shell", "layout", "agency", "editorial", "scroll-header"]
+}

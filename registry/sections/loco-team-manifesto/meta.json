@@ -1,0 +1,16 @@
+{
+  "id": "loco-team-manifesto",
+  "kind": "section",
+  "level": "organism",
+  "category": "about",
+  "roles": ["about", "story"],
+  "name": "Loco Team Manifesto",
+  "description": "Display-serif studio manifesto above an asymmetric 12-column split pairing a click-to-cycle interactive 3:4 team portrait canvas and staggered caption with agency copy and stacked ruled CTAs.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": ["ui/loco-ruled-button"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["about", "manifesto", "team", "canvas", "interactive", "editorial", "agency"]
+}

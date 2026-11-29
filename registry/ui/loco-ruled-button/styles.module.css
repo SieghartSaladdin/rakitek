@@ -1,0 +1,51 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  vertical-align: baseline;
+  white-space: nowrap;
+  text-align: left;
+  font-family: var(--rk-font-body);
+  font-size: var(--rk-font-size-medium, 26px);
+  line-height: 1;
+  min-width: 200px;
+  border-top: solid var(--rk-border-size, 2px) var(--rk-border-strong, currentColor);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  padding: 10px 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.full {
+  width: 100%;
+}
+
+.noMinWidth {
+  min-width: 0;
+}
+
+.button[data-icon]::after {
+  content: attr(data-icon);
+  margin-left: 0.5em;
+  font-size: 75%;
+}
+
+.label {
+  display: inline;
+}
+
+.button:hover .label {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rk-border-size, 2px);
+  text-underline-offset: 0.1em;
+}
+
+.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
