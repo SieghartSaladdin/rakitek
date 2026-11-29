@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T12:45:00.325Z",
+  "generatedAt": "2026-11-29T12:54:50.743Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -55,6 +55,35 @@
         "storefront"
       ],
       "tokensPath": "registry/styles/editorial-roastery/tokens.css"
+    },
+    {
+      "id": "foundation-stone",
+      "name": "Foundation Stone",
+      "vibe": "corporate",
+      "description": "Architectural white canvas paired with cool concrete stone surfaces, deep charcoal ink, electric violet accents, slate blue and soft mint data blocks, and tight uppercase neo-grotesk display typography.",
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "fonts": {
+        "display": "'Inter Tight', 'Helvetica Neue', Arial, sans-serif",
+        "body": "'Inter Tight', 'Helvetica Neue', Arial, sans-serif",
+        "mono": "'JetBrains Mono', monospace",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap"
+      },
+      "palettePreview": {
+        "bg": "#FFFFFF",
+        "surface": "#F1F3F6",
+        "fg": "#2B2B2B",
+        "accent": "#A459FF"
+      },
+      "tags": [
+        "architectural",
+        "fintech",
+        "real-estate",
+        "corporate",
+        "violet",
+        "stone",
+        "light"
+      ],
+      "tokensPath": "registry/styles/foundation-stone/tokens.css"
     },
     {
       "id": "kinetic-obsidian",
@@ -586,6 +615,98 @@
       "componentPath": "registry/ui/festival-section-divider/component.tsx",
       "previewPath": "registry/ui/festival-section-divider/preview.tsx",
       "stylesPath": "registry/ui/festival-section-divider/styles.module.css"
+    },
+    {
+      "id": "fhouse-pill-button",
+      "kind": "ui",
+      "level": "atom",
+      "category": "buttons",
+      "roles": [],
+      "name": "Foundation Pill CTA Button",
+      "description": "Rounded pill CTA button with dual north-east arrow hover swap micro-interaction across charcoal, concrete, violet, white, and frosted glass variants.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "button",
+        "pill",
+        "cta",
+        "arrow",
+        "hover",
+        "css-modules"
+      ],
+      "componentPath": "registry/ui/fhouse-pill-button/component.tsx",
+      "previewPath": "registry/ui/fhouse-pill-button/preview.tsx",
+      "stylesPath": "registry/ui/fhouse-pill-button/styles.module.css"
+    },
+    {
+      "id": "fhouse-quote-card",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "cards",
+      "roles": [],
+      "name": "Foundation Editorial Quote Card",
+      "description": "Large-type client testimonial card with line-broken blockquote and author attribution in slate blue, charcoal, frosted blur, violet, concrete, or mint tones.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "testimonial",
+        "quote",
+        "card",
+        "proof",
+        "css-modules"
+      ],
+      "componentPath": "registry/ui/fhouse-quote-card/component.tsx",
+      "previewPath": "registry/ui/fhouse-quote-card/preview.tsx",
+      "stylesPath": "registry/ui/fhouse-quote-card/styles.module.css"
+    },
+    {
+      "id": "fhouse-stat-card",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "cards",
+      "roles": [],
+      "name": "Foundation Metric Stat Card",
+      "description": "Geometric KPI card featuring an oversized uppercase display metric above a hairline-separated caption in violet, slate blue, soft mint, charcoal, or concrete tones.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "stat",
+        "kpi",
+        "metric",
+        "card",
+        "data",
+        "css-modules"
+      ],
+      "componentPath": "registry/ui/fhouse-stat-card/component.tsx",
+      "previewPath": "registry/ui/fhouse-stat-card/preview.tsx",
+      "stylesPath": "registry/ui/fhouse-stat-card/styles.module.css"
     },
     {
       "id": "fullscreen-search-overlay",
@@ -2552,6 +2673,388 @@
       "componentPath": "registry/sections/festival-lineup-section/component.tsx",
       "previewPath": "registry/sections/festival-lineup-section/preview.tsx",
       "stylesPath": "registry/sections/festival-lineup-section/styles.module.css"
+    },
+    {
+      "id": "fhouse-about-stats",
+      "kind": "section",
+      "level": "organism",
+      "category": "about",
+      "roles": [
+        "about",
+        "stats"
+      ],
+      "name": "Foundation About, Staggered Stats & Rates",
+      "description": "Editorial company intro with registered brand headline, 2-column numbered pillars, staggered 3-column geometric KPI card grid, and animated countdown percentage rate callouts.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/fhouse-pill-button",
+        "ui/fhouse-stat-card"
+      ],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "about",
+        "stats",
+        "pillars",
+        "rates",
+        "kpi",
+        "editorial",
+        "css-modules"
+      ],
+      "componentPath": "registry/sections/fhouse-about-stats/component.tsx",
+      "previewPath": "registry/sections/fhouse-about-stats/preview.tsx",
+      "stylesPath": "registry/sections/fhouse-about-stats/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "RateCallout.tsx",
+          "path": "registry/sections/fhouse-about-stats/RateCallout.tsx"
+        },
+        {
+          "name": "rates.module.css",
+          "path": "registry/sections/fhouse-about-stats/rates.module.css"
+        }
+      ]
+    },
+    {
+      "id": "fhouse-approach-process",
+      "kind": "section",
+      "level": "organism",
+      "category": "process",
+      "roles": [
+        "process"
+      ],
+      "name": "Foundation Approach Ledger & Split Process",
+      "description": "Two-part narrative section combining a centered editorial header, optional isometric illustration, and 5-row numbered capabilities ledger with a 50/50 split process column and floating violet CTA card.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "approach",
+        "process",
+        "ledger",
+        "split",
+        "cta-card",
+        "css-modules"
+      ],
+      "componentPath": "registry/sections/fhouse-approach-process/component.tsx",
+      "previewPath": "registry/sections/fhouse-approach-process/preview.tsx",
+      "stylesPath": "registry/sections/fhouse-approach-process/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "process.module.css",
+          "path": "registry/sections/fhouse-approach-process/process.module.css"
+        },
+        {
+          "name": "ProcessSplit.tsx",
+          "path": "registry/sections/fhouse-approach-process/ProcessSplit.tsx"
+        }
+      ]
+    },
+    {
+      "id": "fhouse-clients-coverage",
+      "kind": "section",
+      "level": "organism",
+      "category": "proof",
+      "roles": [
+        "proof",
+        "story"
+      ],
+      "name": "Foundation Testimonials, 3D Emblem & Coverage Grid",
+      "description": "Social proof and regional coverage organism pairing an editorial lead, staggered 3-column quote bento grid with a sticky Three.js scroll-rotated 3D emblem, and a 9-column regional coverage matrix.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "composes": [
+        "ui/fhouse-quote-card"
+      ],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "testimonials",
+        "threejs",
+        "3d",
+        "coverage",
+        "states",
+        "proof",
+        "css-modules"
+      ],
+      "componentPath": "registry/sections/fhouse-clients-coverage/component.tsx",
+      "previewPath": "registry/sections/fhouse-clients-coverage/preview.tsx",
+      "stylesPath": "registry/sections/fhouse-clients-coverage/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "default-regions.ts",
+          "path": "registry/sections/fhouse-clients-coverage/default-regions.ts"
+        },
+        {
+          "name": "ThreeEmblem.tsx",
+          "path": "registry/sections/fhouse-clients-coverage/ThreeEmblem.tsx"
+        }
+      ]
+    },
+    {
+      "id": "fhouse-footer",
+      "kind": "section",
+      "level": "organism",
+      "category": "footers",
+      "roles": [
+        "footer",
+        "contact"
+      ],
+      "name": "Foundation Architectural Wordmark Footer",
+      "description": "Full-viewport editorial footer featuring a top concrete nav pill and dual CTAs, oversized contact links, monumental brand wordmark, optional architectural cutout, and a pinned violet corner CTA block.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/fhouse-pill-button"
+      ],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "footer",
+        "wordmark",
+        "contact",
+        "cta",
+        "architectural",
+        "css-modules"
+      ],
+      "componentPath": "registry/sections/fhouse-footer/component.tsx",
+      "previewPath": "registry/sections/fhouse-footer/preview.tsx",
+      "stylesPath": "registry/sections/fhouse-footer/styles.module.css"
+    },
+    {
+      "id": "fhouse-hero",
+      "kind": "section",
+      "level": "organism",
+      "category": "heroes",
+      "roles": [
+        "hero"
+      ],
+      "name": "Foundation Architectural Split Hero",
+      "description": "Full-viewport editorial hero featuring stacked 11vw uppercase display lines, value proposition subhead, corner violet CTA bar with arrow swap, and an optional frosted glass mobile metrics frame.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/fhouse-pill-button"
+      ],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "hero",
+        "editorial",
+        "display-type",
+        "glass-card",
+        "split",
+        "css-modules"
+      ],
+      "componentPath": "registry/sections/fhouse-hero/component.tsx",
+      "previewPath": "registry/sections/fhouse-hero/preview.tsx",
+      "stylesPath": "registry/sections/fhouse-hero/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "phone.module.css",
+          "path": "registry/sections/fhouse-hero/phone.module.css"
+        },
+        {
+          "name": "PhonePreview.tsx",
+          "path": "registry/sections/fhouse-hero/PhonePreview.tsx"
+        }
+      ]
+    },
+    {
+      "id": "fhouse-navbar",
+      "kind": "section",
+      "level": "organism",
+      "category": "navigation",
+      "roles": [
+        "navigation"
+      ],
+      "name": "Foundation Floating Glass Navbar",
+      "description": "Architectural top header combining a left geometric brand mark, a fixed frosted-glass center navigation pill, right dual CTA pill buttons, and a numbered mobile menu drawer.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/fhouse-pill-button"
+      ],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "navbar",
+        "header",
+        "glass",
+        "floating",
+        "drawer",
+        "css-modules"
+      ],
+      "componentPath": "registry/sections/fhouse-navbar/component.tsx",
+      "previewPath": "registry/sections/fhouse-navbar/preview.tsx",
+      "stylesPath": "registry/sections/fhouse-navbar/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "drawer.module.css",
+          "path": "registry/sections/fhouse-navbar/drawer.module.css"
+        },
+        {
+          "name": "MobileDrawer.tsx",
+          "path": "registry/sections/fhouse-navbar/MobileDrawer.tsx"
+        }
+      ]
+    },
+    {
+      "id": "fhouse-offering-tabs",
+      "kind": "section",
+      "level": "organism",
+      "category": "offerings",
+      "roles": [
+        "offerings"
+      ],
+      "name": "Foundation Full-Bleed Tabbed Offering Card",
+      "description": "Full-viewport product showcase pairing a stacked 11vw display title and slash-separated tags with a bottom-right frosted tab selector, 2x2 metric matrix card, and mobile detail modal.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "offerings",
+        "tabs",
+        "products",
+        "metrics",
+        "showcase",
+        "css-modules"
+      ],
+      "componentPath": "registry/sections/fhouse-offering-tabs/component.tsx",
+      "previewPath": "registry/sections/fhouse-offering-tabs/preview.tsx",
+      "stylesPath": "registry/sections/fhouse-offering-tabs/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "mobile.module.css",
+          "path": "registry/sections/fhouse-offering-tabs/mobile.module.css"
+        },
+        {
+          "name": "MobileDetailModal.tsx",
+          "path": "registry/sections/fhouse-offering-tabs/MobileDetailModal.tsx"
+        }
+      ]
+    },
+    {
+      "id": "fhouse-programs-banner",
+      "kind": "section",
+      "level": "organism",
+      "category": "banners",
+      "roles": [
+        "offerings",
+        "engagement"
+      ],
+      "name": "Foundation Centered Full-Bleed Programs Banner",
+      "description": "Full-viewport architectural feature banner with hover-rolling monumental display title, subtitle, bottom support tagline, and white pill CTA over a full-bleed backdrop.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/fhouse-pill-button"
+      ],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "banner",
+        "programs",
+        "cta",
+        "full-bleed",
+        "editorial",
+        "css-modules"
+      ],
+      "componentPath": "registry/sections/fhouse-programs-banner/component.tsx",
+      "previewPath": "registry/sections/fhouse-programs-banner/preview.tsx",
+      "stylesPath": "registry/sections/fhouse-programs-banner/styles.module.css"
+    },
+    {
+      "id": "fhouse-tech-showcase",
+      "kind": "section",
+      "level": "organism",
+      "category": "features",
+      "roles": [
+        "offerings",
+        "story"
+      ],
+      "name": "Foundation Dark Tech Showcase",
+      "description": "Full-viewport dark editorial feature band pairing a 2-line 11vw uppercase headline with a left value statement, white pill CTA button, and full-bleed product photography backdrop.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/fhouse-pill-button"
+      ],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "tech",
+        "feature",
+        "showcase",
+        "dark",
+        "cta",
+        "css-modules"
+      ],
+      "componentPath": "registry/sections/fhouse-tech-showcase/component.tsx",
+      "previewPath": "registry/sections/fhouse-tech-showcase/preview.tsx",
+      "stylesPath": "registry/sections/fhouse-tech-showcase/styles.module.css"
     },
     {
       "id": "fixed-video-backdrop",
@@ -4951,6 +5454,37 @@
       "stylesPath": "registry/templates/editorial-storefront-template/styles.module.css"
     },
     {
+      "id": "fhouse-editorial-shell",
+      "kind": "template",
+      "level": "template",
+      "category": "corporate",
+      "roles": [],
+      "name": "Foundation Editorial Page Shell",
+      "description": "Full-bleed architectural page shell setting the fluid viewport typographic unit (1.111vw desktop, 15px tablet/mobile), accessible skip link, fixed/absolute navigation slot, full-width main stack, and footer slot.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "template",
+        "shell",
+        "layout",
+        "editorial",
+        "corporate",
+        "css-modules"
+      ],
+      "componentPath": "registry/templates/fhouse-editorial-shell/component.tsx",
+      "previewPath": "registry/templates/fhouse-editorial-shell/preview.tsx",
+      "stylesPath": "registry/templates/fhouse-editorial-shell/styles.module.css"
+    },
+    {
       "id": "fixed-backdrop-reveal-template",
       "kind": "template",
       "level": "template",
@@ -5282,6 +5816,58 @@
         {
           "name": "demo-data.ts",
           "path": "registry/pages/festival-event-demo-page/demo-data.ts"
+        }
+      ]
+    },
+    {
+      "id": "fhouse-landing-page",
+      "kind": "page",
+      "level": "page",
+      "category": "corporate",
+      "roles": [],
+      "name": "Foundation Capital Landing Page",
+      "description": "Complete architectural corporate landing page composing the fluid editorial shell, floating glass navbar, split hero, staggered stats and rates, three full-bleed offering tab showcases, programs banner, 3D emblem testimonials and coverage matrix, approach and process split, dark tech showcase, and monumental wordmark footer.",
+      "styling": "css-modules",
+      "vibes": [
+        "corporate",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "foundation-stone"
+      ],
+      "dependencies": [
+        "three",
+        "gsap"
+      ],
+      "composes": [
+        "templates/fhouse-editorial-shell",
+        "sections/fhouse-navbar",
+        "sections/fhouse-hero",
+        "sections/fhouse-about-stats",
+        "sections/fhouse-offering-tabs",
+        "sections/fhouse-programs-banner",
+        "sections/fhouse-clients-coverage",
+        "sections/fhouse-approach-process",
+        "sections/fhouse-tech-showcase",
+        "sections/fhouse-footer"
+      ],
+      "sourceRef": "company-profile/foundation-house-nextjs",
+      "tags": [
+        "page",
+        "landing",
+        "corporate",
+        "fintech",
+        "real-estate",
+        "composed",
+        "full-page"
+      ],
+      "componentPath": "registry/pages/fhouse-landing-page/component.tsx",
+      "previewPath": "registry/pages/fhouse-landing-page/preview.tsx",
+      "stylesPath": "registry/pages/fhouse-landing-page/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "demo-data.ts",
+          "path": "registry/pages/fhouse-landing-page/demo-data.ts"
         }
       ]
     },

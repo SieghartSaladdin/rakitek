@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-stat-card",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "cards",
+  "roles": [],
+  "name": "Foundation Metric Stat Card",
+  "description": "Geometric KPI card featuring an oversized uppercase display metric above a hairline-separated caption in violet, slate blue, soft mint, charcoal, or concrete tones.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["stat", "kpi", "metric", "card", "data", "css-modules"]
+}

@@ -1,0 +1,109 @@
+.phoneFrame {
+  aspect-ratio: 1 / 2.05;
+  width: 36vh;
+  min-width: 18vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate3d(0, 6em, 0);
+  border-radius: 6vh;
+  border: 1.5px solid color-mix(in srgb, var(--rk-fh-white, var(--rk-surface-elevated)) 72%, transparent);
+  background-color: color-mix(in srgb, var(--rk-fh-black, var(--rk-fg)) 18%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: 5.5% 4.5%;
+  box-sizing: border-box;
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+}
+
+.phoneNotch {
+  width: 24%;
+  height: 3%;
+  border-radius: var(--rk-radius-pill, 500px);
+  border: 1px solid color-mix(in srgb, var(--rk-fh-white, var(--rk-surface-elevated)) 65%, transparent);
+  margin-bottom: 8%;
+}
+
+.phoneHeader {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 5%;
+}
+
+.phoneAddr {
+  margin: 0;
+  font-size: 0.72em;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.phoneCity {
+  margin: 0.2em 0 0;
+  font-size: 0.56em;
+  opacity: 0.8;
+}
+
+.phoneCard {
+  width: 100%;
+  border-radius: 0.5em;
+  background-color: color-mix(in srgb, var(--rk-fh-white, var(--rk-surface-elevated)) 18%, transparent);
+  padding: 6%;
+  box-sizing: border-box;
+  margin-bottom: 6%;
+}
+
+.phoneMetricVal {
+  margin: 0.15em 0 0.45em;
+  font-size: 1.45em;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.phoneMiniGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em;
+  border-top: 1px solid color-mix(in srgb, var(--rk-fh-white, var(--rk-surface-elevated)) 22%, transparent);
+  padding-top: 0.5em;
+  font-size: 0.58em;
+}
+
+.phoneRows {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  font-size: 0.6em;
+}
+
+.phoneRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statusPill {
+  background-color: var(--rk-fh-mint, var(--rk-surface));
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+  border-radius: var(--rk-radius-pill, 500px);
+  padding: 0.2em 0.65em;
+  font-weight: 500;
+}
+
+@media screen and (max-width: 991px) {
+  .phoneFrame {
+    width: 36vw;
+    min-width: auto;
+    border-radius: 5.2vw;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .phoneFrame {
+    width: 56vw;
+    border-radius: 8vw;
+  }
+}

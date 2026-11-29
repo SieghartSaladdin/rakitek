@@ -1,0 +1,147 @@
+.card {
+  font-size: var(--rk-fh-unit, 1.1111111111111112vw);
+  font-family: var(--rk-font-body);
+  line-height: 20px;
+  color: var(--rk-fg-muted);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 5em;
+  width: 100%;
+  min-height: 21em;
+  border-radius: 0.3em;
+  padding: 1.4em 2.5em 1.2em 1.3em;
+  position: relative;
+  box-sizing: border-box;
+  background-color: var(--rk-fh-concrete, var(--rk-surface));
+}
+
+.blue {
+  background-color: var(--rk-fh-blue, var(--rk-highlight));
+}
+
+.dark {
+  background-color: var(--rk-fh-charcoal, var(--rk-fg));
+}
+
+.purple {
+  background-color: var(--rk-fh-violet, var(--rk-accent));
+}
+
+.blur {
+  background-color: color-mix(in srgb, var(--rk-fh-black, var(--rk-fg)) 5%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.grey {
+  background-color: var(--rk-fh-concrete, var(--rk-surface));
+}
+
+.mint {
+  background-color: var(--rk-fh-mint, var(--rk-surface));
+}
+
+.quoteWrap {
+  font-family: var(--rk-font-body);
+  font-size: 2.5vw;
+  font-weight: 400;
+  line-height: 1em;
+  letter-spacing: -0.02em;
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+}
+
+.blue .quoteWrap,
+.dark .quoteWrap,
+.purple .quoteWrap {
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+}
+
+.quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.author,
+.role {
+  margin: 0;
+  font-family: var(--rk-font-body);
+  font-size: 17px;
+  line-height: 21px;
+  letter-spacing: -0.01em;
+  color: var(--rk-fg-muted);
+}
+
+.role {
+  font-weight: 700;
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+}
+
+.blue .author,
+.blue .role,
+.dark .author,
+.dark .role,
+.purple .author,
+.purple .role {
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+}
+
+@media screen and (min-width: 1920px) {
+  .author,
+  .role {
+    font-size: 0.9em;
+    line-height: 1.2em;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .card {
+    font-size: var(--rk-fh-unit, 15px);
+    gap: 80px;
+    min-height: 260px;
+    padding: 22px 22px 18px;
+  }
+
+  .quoteWrap {
+    font-size: 3.5vw;
+    line-height: 3.5vw;
+  }
+
+  .author,
+  .role {
+    font-size: 15px;
+    line-height: 17px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .card {
+    border-radius: var(--rk-radius-sm, 4px);
+  }
+
+  .quoteWrap {
+    font-size: 6.5vw;
+    line-height: 6.5vw;
+  }
+
+  .author,
+  .role {
+    font-size: 18px;
+    line-height: 20px;
+  }
+}

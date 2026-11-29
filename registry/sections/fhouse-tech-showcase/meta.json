@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-tech-showcase",
+  "kind": "section",
+  "level": "organism",
+  "category": "features",
+  "roles": ["offerings", "story"],
+  "name": "Foundation Dark Tech Showcase",
+  "description": "Full-viewport dark editorial feature band pairing a 2-line 11vw uppercase headline with a left value statement, white pill CTA button, and full-bleed product photography backdrop.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "cinematic"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": ["ui/fhouse-pill-button"],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["tech", "feature", "showcase", "dark", "cta", "css-modules"]
+}

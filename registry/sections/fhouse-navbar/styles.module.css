@@ -1,0 +1,212 @@
+.root {
+  font-size: var(--rk-fh-unit, 1.1111111111111112vw);
+  font-family: var(--rk-font-body);
+  line-height: 20px;
+  color: var(--rk-fg-muted);
+}
+
+.stickyNav {
+  z-index: 901;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  height: 42px;
+  position: fixed;
+  inset: 15px 0% auto 25%;
+}
+
+.navPill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background-color: color-mix(in srgb, var(--rk-fh-black, var(--rk-fg)) 24%, transparent);
+  background-image: linear-gradient(
+    300deg,
+    color-mix(in srgb, var(--rk-fh-white, var(--rk-surface-elevated)) 22%, transparent),
+    transparent 55%
+  );
+  border-radius: 0.2em;
+  padding: 12px 18px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glassLight {
+  z-index: 1;
+  opacity: 0.4;
+  filter: blur(35px);
+  background-image: radial-gradient(
+    circle,
+    var(--rk-fh-white, var(--rk-surface-elevated)),
+    transparent 80%
+  );
+  width: 8em;
+  height: 8em;
+  position: absolute;
+  pointer-events: none;
+}
+
+.navLink {
+  z-index: 10;
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+  font-family: var(--rk-font-body);
+  font-size: 17px;
+  line-height: 21px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  position: relative;
+}
+
+.navLink:focus-visible {
+  outline: 2px solid var(--rk-accent);
+  outline-offset: 2px;
+}
+
+.navLinkActive {
+  font-weight: 500;
+}
+
+.navBar {
+  z-index: 900;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-width: 100%;
+  margin-top: 15px;
+  position: absolute;
+  inset: 0% 0% auto;
+}
+
+.logoLink {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.45em;
+  width: 12vw;
+  height: 42px;
+  position: relative;
+  inset: 0 auto auto 1.3em;
+  text-decoration: none;
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+}
+
+.logoMark {
+  width: 1.55em;
+  height: 1.55em;
+  flex: none;
+}
+
+.wordmark {
+  font-family: var(--rk-font-display);
+  font-size: 1.55em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+}
+
+.desktopActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5em;
+  position: relative;
+  inset: 0% 1.3em 0% auto;
+}
+
+.mobileLogo,
+.mobileActions {
+  display: none;
+}
+
+.mobileMenuBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-radius: var(--rk-radius-pill, 500px);
+  padding: 8px 12px 6px;
+  cursor: pointer;
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+  background-color: color-mix(in srgb, var(--rk-fh-charcoal, var(--rk-fg)) 18%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: var(--rk-font-body);
+  font-size: 15px;
+  line-height: 17px;
+  font-weight: 500;
+}
+
+.plusIcon {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+@media screen and (min-width: 1920px) {
+  .navBar {
+    margin-top: 1em;
+  }
+
+  .stickyNav {
+    height: 3em;
+    top: 1em;
+  }
+
+  .logoLink {
+    height: 3em;
+  }
+
+  .navPill {
+    gap: 1em;
+    padding: 0.9em 1.5em 0.7em;
+  }
+
+  .navLink {
+    font-size: 0.9em;
+    line-height: 1.2em;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .root {
+    font-size: var(--rk-fh-unit, 15px);
+  }
+
+  .stickyNav,
+  .logoLink,
+  .desktopActions {
+    display: none;
+  }
+
+  .navBar {
+    align-items: flex-start;
+    margin-top: 0;
+    padding: 18px 18px 0;
+  }
+
+  .mobileLogo {
+    display: flex;
+    align-items: center;
+    width: 80px;
+    color: var(--rk-fh-white, var(--rk-surface-elevated));
+    text-decoration: none;
+  }
+
+  .mobileActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    inset: 24px 18px auto auto;
+  }
+}

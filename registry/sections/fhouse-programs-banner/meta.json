@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-programs-banner",
+  "kind": "section",
+  "level": "organism",
+  "category": "banners",
+  "roles": ["offerings", "engagement"],
+  "name": "Foundation Centered Full-Bleed Programs Banner",
+  "description": "Full-viewport architectural feature banner with hover-rolling monumental display title, subtitle, bottom support tagline, and white pill CTA over a full-bleed backdrop.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": ["ui/fhouse-pill-button"],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["banner", "programs", "cta", "full-bleed", "editorial", "css-modules"]
+}

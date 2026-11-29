@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-pill-button",
+  "kind": "ui",
+  "level": "atom",
+  "category": "buttons",
+  "roles": [],
+  "name": "Foundation Pill CTA Button",
+  "description": "Rounded pill CTA button with dual north-east arrow hover swap micro-interaction across charcoal, concrete, violet, white, and frosted glass variants.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "minimal"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["button", "pill", "cta", "arrow", "hover", "css-modules"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-approach-process",
+  "kind": "section",
+  "level": "organism",
+  "category": "process",
+  "roles": ["process"],
+  "name": "Foundation Approach Ledger & Split Process",
+  "description": "Two-part narrative section combining a centered editorial header, optional isometric illustration, and 5-row numbered capabilities ledger with a 50/50 split process column and floating violet CTA card.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["approach", "process", "ledger", "split", "cta-card", "css-modules"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-navbar",
+  "kind": "section",
+  "level": "organism",
+  "category": "navigation",
+  "roles": ["navigation"],
+  "name": "Foundation Floating Glass Navbar",
+  "description": "Architectural top header combining a left geometric brand mark, a fixed frosted-glass center navigation pill, right dual CTA pill buttons, and a numbered mobile menu drawer.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "minimal"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": ["ui/fhouse-pill-button"],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["navbar", "header", "glass", "floating", "drawer", "css-modules"]
+}

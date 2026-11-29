@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-quote-card",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "cards",
+  "roles": [],
+  "name": "Foundation Editorial Quote Card",
+  "description": "Large-type client testimonial card with line-broken blockquote and author attribution in slate blue, charcoal, frosted blur, violet, concrete, or mint tones.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["testimonial", "quote", "card", "proof", "css-modules"]
+}

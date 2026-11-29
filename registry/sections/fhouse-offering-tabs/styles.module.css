@@ -1,0 +1,213 @@
+.section {
+  font-size: var(--rk-fh-unit, 1.1111111111111112vw);
+  font-family: var(--rk-font-body);
+  line-height: 20px;
+  color: var(--rk-fg-muted);
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+.container {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--rk-fh-blue, var(--rk-highlight)) 58%, var(--rk-fh-white, var(--rk-surface-elevated))) 0%,
+    color-mix(in srgb, var(--rk-fh-blue, var(--rk-highlight)) 82%, var(--rk-fh-charcoal, var(--rk-fg))) 100%
+  );
+}
+.bgImage {
+  z-index: 1;
+  object-fit: cover;
+  width: 100%;
+  height: 110%;
+  position: absolute;
+  inset: 0% 0% auto;
+}
+.titleWrap {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1em;
+  padding-top: 1.3em;
+  padding-left: 1.3em;
+  position: relative;
+}
+.titleWrapper {
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: -0.4em;
+  position: relative;
+}
+.titleContain { height: 8.6vw; padding-right: 3vw; overflow: hidden; }
+.titleContainSecond { margin-top: -0.3vw; }
+.heroTitle {
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+  letter-spacing: -0.6vw;
+  text-transform: uppercase;
+  font-family: var(--rk-font-display);
+  font-size: 11vw;
+  font-weight: 700;
+  line-height: 11vw;
+}
+.docsFlex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+}
+.docText {
+  margin: 0;
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+  font-family: var(--rk-font-body);
+  font-size: 17px;
+  line-height: 21px;
+  letter-spacing: -0.01em;
+}
+.tabWrap {
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  width: 100%;
+  padding-bottom: 1.3em;
+  padding-right: 1.3em;
+  position: relative;
+  box-sizing: border-box;
+}
+.tabContainer { width: 46%; min-width: 42em; }
+.tabsFlex { display: flex; flex-direction: column; gap: 0.25em; padding: 0.25em 0; }
+.tabsMenu {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0.25em;
+}
+.tabButton {
+  color: var(--rk-fh-white, var(--rk-surface-elevated));
+  text-transform: uppercase;
+  background-color: color-mix(in srgb, var(--rk-fh-black, var(--rk-fg)) 15%, transparent);
+  border-radius: 0.2em;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex: 1;
+  padding: 0.75em 1em 0.8em;
+  font-family: var(--rk-font-display);
+  font-weight: 700;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.tabButton:focus-visible { outline: 2px solid var(--rk-accent); outline-offset: 2px; }
+.tabButtonActive {
+  background-color: var(--rk-fh-white, var(--rk-surface-elevated));
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+}
+.tabText {
+  margin: 0 0 -0.25em;
+  font-size: 1em;
+  line-height: 0.85em;
+  font-weight: 700;
+}
+.tabsContent { background-color: var(--rk-fh-white, var(--rk-surface-elevated)); border-radius: 0.2em; }
+.tabPanel { width: 100%; padding: 2em; box-sizing: border-box; }
+.tabContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5em;
+  width: 100%;
+  min-height: 16em;
+}
+.tabTitleFlex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1em;
+  width: 100%;
+  min-height: 6.5em;
+}
+.tabTitleCol { width: 50%; }
+.tabHeading {
+  color: var(--rk-fh-black, var(--rk-fg));
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 0.25vw 0 0;
+  font-family: var(--rk-font-display);
+  font-size: 2.5vw;
+  font-weight: 700;
+  line-height: 0.8em;
+}
+.typeFlex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 50%;
+}
+.typeList {
+  margin: 0;
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+  font-family: var(--rk-font-body);
+  font-size: 1.3em;
+  font-weight: 400;
+  line-height: 1em;
+}
+.bodyCopy {
+  margin: 0;
+  color: var(--rk-fg-muted);
+  font-family: var(--rk-font-body);
+  font-size: 17px;
+  line-height: 21px;
+  letter-spacing: -0.01em;
+}
+.bodyBold { color: var(--rk-fh-charcoal, var(--rk-fg)); font-weight: 700; }
+.offerRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  width: 100%;
+}
+.offerCell {
+  border-bottom: 1px solid color-mix(in srgb, var(--rk-fh-black, var(--rk-fg)) 12%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 50%;
+  padding-bottom: 1em;
+}
+.offerCellBottom { border-bottom: 0; padding-top: 1em; padding-bottom: 0; }
+@media screen and (min-width: 1920px) {
+  .container { gap: 20px; }
+  .docText,
+  .bodyCopy { font-size: 0.9em; line-height: 1.2em; }
+}
+@media screen and (max-width: 991px) {
+  .section { font-size: var(--rk-fh-unit, 15px); height: auto; }
+  .container { gap: 240px; min-height: 90vh; }
+  .titleWrap { padding-top: 18px; padding-left: 18px; }
+  .titleContain { height: 11vw; overflow: visible; }
+  .heroTitle { font-size: 14vw; line-height: 14vw; }
+  .tabWrap { padding: 0 18px 18px; }
+  .tabContainer { width: 100%; min-width: auto; }
+  .tabButton { padding: 14px 17px 10px; }
+  .tabText { margin-bottom: 0; font-size: 18px; line-height: 15px; }
+  .tabPanel { padding: 30px; }
+  .tabHeading { font-size: 5.5vw; }
+}
+@media screen and (max-width: 479px) {
+  .titleContain { height: auto; }
+  .titleContainSecond { margin-top: 0; }
+  .heroTitle { font-size: 18vw; line-height: 16vw; }
+  .tabWrap { display: none; }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-about-stats",
+  "kind": "section",
+  "level": "organism",
+  "category": "about",
+  "roles": ["about", "stats"],
+  "name": "Foundation About, Staggered Stats & Rates",
+  "description": "Editorial company intro with registered brand headline, 2-column numbered pillars, staggered 3-column geometric KPI card grid, and animated countdown percentage rate callouts.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": ["ui/fhouse-pill-button", "ui/fhouse-stat-card"],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["about", "stats", "pillars", "rates", "kpi", "editorial", "css-modules"]
+}

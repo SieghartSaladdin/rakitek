@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-clients-coverage",
+  "kind": "section",
+  "level": "organism",
+  "category": "proof",
+  "roles": ["proof", "story"],
+  "name": "Foundation Testimonials, 3D Emblem & Coverage Grid",
+  "description": "Social proof and regional coverage organism pairing an editorial lead, staggered 3-column quote bento grid with a sticky Three.js scroll-rotated 3D emblem, and a 9-column regional coverage matrix.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": ["three", "gsap"],
+  "composes": ["ui/fhouse-quote-card"],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["testimonials", "threejs", "3d", "coverage", "states", "proof", "css-modules"]
+}

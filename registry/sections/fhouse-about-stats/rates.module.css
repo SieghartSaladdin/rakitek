@@ -1,0 +1,164 @@
+.ratesGrid {
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+  place-items: end stretch;
+  width: 100%;
+  padding: 18em 1.3em 0;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.ratesCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 3em;
+}
+
+.ratesIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2em;
+  width: 400px;
+}
+
+.ratesTitle {
+  margin: 0;
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+  font-family: var(--rk-font-body);
+  font-size: 17px;
+  line-height: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ratesBody {
+  margin: 0;
+  color: var(--rk-fg-muted);
+  font-family: var(--rk-font-body);
+  font-size: 17px;
+  line-height: 21px;
+  letter-spacing: -0.01em;
+}
+
+.rateStat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  border-top: 1px solid var(--rk-fh-black, var(--rk-fg));
+  width: 100%;
+  padding-top: 3em;
+}
+
+.rateTop {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0.5vw;
+}
+
+.rateNumber {
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+  font-family: var(--rk-font-display);
+  font-size: 11vw;
+  font-weight: 700;
+  line-height: 11vw;
+  letter-spacing: -0.6vw;
+  text-transform: uppercase;
+}
+
+.ratePercent {
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+  font-family: var(--rk-font-display);
+  font-size: 7vw;
+  font-weight: 700;
+  line-height: 5.5vw;
+  letter-spacing: -0.6vw;
+  padding-top: 0.15em;
+}
+
+.rateLabel {
+  margin: -1vw 0 0;
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+  font-family: var(--rk-font-body);
+  font-size: 2.5vw;
+  font-weight: 400;
+  line-height: 1em;
+  letter-spacing: -0.02em;
+}
+
+@media screen and (min-width: 1920px) {
+  .ratesIntro {
+    width: 50%;
+  }
+
+  .ratesTitle,
+  .ratesBody {
+    font-size: 0.9em;
+    line-height: 1.2em;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .ratesGrid {
+    padding: 160px 18px 0;
+  }
+
+  .ratesIntro {
+    width: 100%;
+    gap: 30px;
+  }
+
+  .ratesTitle,
+  .ratesBody {
+    font-size: 15px;
+    line-height: 17px;
+  }
+
+  .rateStat {
+    padding-top: 25px;
+  }
+
+  .rateNumber {
+    font-size: 14vw;
+    line-height: 14vw;
+  }
+
+  .ratePercent {
+    font-size: 14vw;
+    line-height: 10vw;
+  }
+
+  .rateLabel {
+    font-size: 3.5vw;
+    line-height: 3.5vw;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .ratesGrid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-bottom: 30px;
+  }
+
+  .rateNumber {
+    font-size: 18vw;
+    line-height: 19vw;
+  }
+
+  .ratePercent {
+    font-size: 17vw;
+    line-height: 14vw;
+  }
+
+  .rateLabel {
+    font-size: 6.5vw;
+    line-height: 6.5vw;
+  }
+}
