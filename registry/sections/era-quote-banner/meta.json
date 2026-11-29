@@ -1,0 +1,16 @@
+{
+  "id": "era-quote-banner",
+  "kind": "section",
+  "level": "organism",
+  "category": "testimonial",
+  "roles": ["proof", "story"],
+  "name": "Era Quote Banner",
+  "description": "Full-bleed architectural editorial quote showcase with atmospheric bottom gradient vignette, decorative quote emblem, indented serif pull-quote with first-line horizontal indent, and author attribution.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["quote", "testimonial", "editorial", "full-bleed", "architecture", "organism"]
+}

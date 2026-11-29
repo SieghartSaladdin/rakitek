@@ -1,0 +1,16 @@
+{
+  "id": "era-amenities-showcase",
+  "kind": "section",
+  "level": "organism",
+  "category": "features",
+  "roles": ["offerings", "about"],
+  "name": "Era Amenities Showcase",
+  "description": "Full-viewport interactive tabbed visual showcase pairing full-bleed architectural photography, an animated vertical sliding tab indicator rail on the right, indented editorial serif descriptions, and a floating magnetic circular CTA.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": ["gsap"],
+  "composes": ["ui/era-circle-button"],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["amenities", "tabs", "showcase", "features", "editorial", "hospitality", "organism"]
+}

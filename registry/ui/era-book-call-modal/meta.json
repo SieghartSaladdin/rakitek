@@ -1,0 +1,15 @@
+{
+  "id": "era-book-call-modal",
+  "kind": "ui",
+  "level": "organism",
+  "category": "modal",
+  "name": "Era Book Call Modal",
+  "description": "Split-column editorial inquiry modal on powder-sky surface pairing tilted calligraphic heading, vertical hairline crest divider, underlined inquiry inputs with rising pill submit button, and confirmation view.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": ["ui/era-pill-button"],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["modal", "dialog", "form", "booking", "contact", "editorial", "organism"]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "era-sanctuary",
+  "name": "Era Sanctuary",
+  "vibe": "editorial",
+  "description": "Sun-washed Mediterranean limestone ivory canvas, powder coastal sky surfaces, deep Aegean navy ink, velvet plum accents, and tall condensed editorial serif display headings paired with extended geometric sans and calligraphic script accents.",
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "fonts": {
+    "display": "'Instrument Serif', Georgia, serif",
+    "body": "'Montserrat', Arial, sans-serif",
+    "mono": "'IBM Plex Mono', monospace",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Montserrat:wght@400;500;600;700&family=Italianno&family=IBM+Plex+Mono:wght@400;500&display=swap"
+  },
+  "palettePreview": {
+    "bg": "#F3F3EC",
+    "surface": "#B5CEDB",
+    "fg": "#17233B",
+    "accent": "#340C24"
+  },
+  "tags": [
+    "mediterranean",
+    "hospitality",
+    "residence",
+    "architecture",
+    "editorial",
+    "luxury",
+    "light"
+  ]
+}

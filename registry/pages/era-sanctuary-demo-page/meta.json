@@ -1,0 +1,27 @@
+{
+  "id": "era-sanctuary-demo-page",
+  "kind": "page",
+  "level": "page",
+  "category": "hospitality",
+  "name": "Era Sanctuary Demo Page",
+  "description": "Full composed Mediterranean coastal residence landing page assembling fixed four-corner editorial chrome, day/night hotspot hero, powder-sky benefits slider, architectural quote banner, residence typology slider, interactive amenities showcase, project facts accordion, sea views closing CTA, velvet-plum footer, and booking modal.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": ["gsap"],
+  "composes": [
+    "templates/era-sanctuary-template",
+    "sections/era-header-chrome",
+    "sections/era-hero",
+    "sections/era-benefits-slider",
+    "sections/era-quote-banner",
+    "sections/era-apartment-types",
+    "sections/era-amenities-showcase",
+    "sections/era-project-facts",
+    "sections/era-sea-views-cta",
+    "sections/era-footer",
+    "ui/era-book-call-modal"
+  ],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["page", "demo", "hospitality", "residence", "luxury", "editorial", "composed"]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "era-rolling-link",
+  "kind": "ui",
+  "level": "atom",
+  "category": "link",
+  "name": "Era Rolling Link",
+  "description": "Dual-layer vertical-rolling editorial link supporting uppercase micro-label navigation items, tab-polarity states, and multi-line display serif underline links.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["link", "navigation", "rolling", "underline", "hover", "editorial", "atom"]
+}

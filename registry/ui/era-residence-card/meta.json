@@ -1,0 +1,15 @@
+{
+  "id": "era-residence-card",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "card",
+  "name": "Era Residence Card",
+  "description": "Architectural property unit card with chamfered corner hairline frame, top typology and completion metadata, 4:3 floor-plan media stage, monumental unit number, and area specifications.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["card", "residence", "property", "floorplan", "catalog", "editorial", "molecule"]
+}

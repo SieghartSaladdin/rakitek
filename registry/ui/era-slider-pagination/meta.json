@@ -1,0 +1,15 @@
+{
+  "id": "era-slider-pagination",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "controls",
+  "name": "Era Slider Pagination",
+  "description": "Editorial horizontal pagination bar pairing hover-shifting chevron arrow triggers, current and next index numerals, and an animated 1px hairline progress track.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["pagination", "slider", "controls", "progress-bar", "editorial", "molecule"]
+}

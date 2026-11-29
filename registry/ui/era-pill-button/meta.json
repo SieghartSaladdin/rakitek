@@ -1,0 +1,15 @@
+{
+  "id": "era-pill-button",
+  "kind": "ui",
+  "level": "atom",
+  "category": "button",
+  "name": "Era Pill Button",
+  "description": "Outlined editorial pill button with rising curved liquid fill transition on hover, color-inverting uppercase label, and light or dark surface polarity.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["button", "pill", "cta", "liquid-hover", "editorial", "atom"]
+}

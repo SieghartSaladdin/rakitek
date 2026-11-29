@@ -1,0 +1,16 @@
+{
+  "id": "era-benefits-slider",
+  "kind": "section",
+  "level": "organism",
+  "category": "showcase",
+  "roles": ["offerings", "story"],
+  "name": "Era Benefits Slider",
+  "description": "Full-viewport powder-sky editorial showcase slider pairing monumental uppercase serif titles, panoramic 2:1 framed architectural photography, auto-advancing hairline progress pagination, and centered narrative captions.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": ["ui/era-slider-pagination"],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["slider", "showcase", "benefits", "carousel", "editorial", "hospitality", "organism"]
+}

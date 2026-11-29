@@ -1,0 +1,105 @@
+.pinsLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.pinItem {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.pinBtn {
+  position: relative;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  padding: 0;
+  border-radius: 50%;
+  border: 0.75px solid var(--hero-ink);
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: var(--hero-ink);
+}
+
+.pinBtn:focus-visible {
+  outline: 2px solid var(--hero-ink);
+  outline-offset: 4px;
+}
+
+.pinDot {
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background-color: var(--hero-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.5s var(--rk-ease), height 0.5s var(--rk-ease);
+}
+
+.pinBtn:hover .pinDot,
+.pinBtnActive .pinDot {
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+}
+
+.pinPlus {
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  color: var(--rk-fg);
+  opacity: 0;
+  transform: scale(0) rotate(45deg);
+  transition: opacity 0.4s var(--rk-ease), transform 0.5s var(--rk-ease);
+}
+
+.pinBtn:hover .pinPlus,
+.pinBtnActive .pinPlus {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.pinCard {
+  position: absolute;
+  left: calc(100% + var(--u-16));
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(272 * var(--u));
+  padding: calc(24 * var(--u));
+  background-color: var(--rk-bg);
+  color: var(--rk-fg);
+  box-shadow: var(--rk-shadow);
+  z-index: 20;
+  text-align: left;
+}
+
+.pinCardLeft {
+  left: auto;
+  right: calc(100% + var(--u-16));
+}
+
+.pinCardTitle {
+  font-family: var(--rk-font-body);
+  font-size: calc(11 * var(--u));
+  line-height: 145.455%;
+  letter-spacing: 0.048em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0 0 calc(8 * var(--u));
+}
+
+.pinCardBody {
+  font-family: var(--rk-font-body);
+  font-size: calc(13 * var(--u));
+  line-height: 138.462%;
+  letter-spacing: -0.024em;
+  margin: 0;
+}
+
+@media (max-width: 991px) {
+  .pinsLayer { display: none; }
+}

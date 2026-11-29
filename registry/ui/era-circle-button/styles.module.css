@@ -1,0 +1,124 @@
+.button {
+  --u: calc(1vw / 16);
+  --btn-ink: var(--rk-fg);
+  --btn-line: var(--rk-border);
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1;
+  height: calc(208 * var(--u));
+  width: calc(208 * var(--u));
+  padding: calc(48 * var(--u));
+  box-sizing: border-box;
+  font-family: var(--rk-font-body);
+  font-size: 1vw;
+  line-height: 1;
+  color: var(--rk-fg);
+  cursor: pointer;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+}
+
+.toneOnColor {
+  --btn-ink: var(--rk-surface-elevated);
+  --btn-line: color-mix(in srgb, var(--rk-surface-elevated) 20%, transparent);
+}
+
+.toneOnDark {
+  --btn-ink: var(--rk-accent-fg);
+  --btn-line: color-mix(in srgb, var(--rk-accent-fg) 20%, transparent);
+}
+
+.toneOnLight {
+  --btn-ink: var(--rk-fg);
+  --btn-line: var(--rk-border);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--btn-ink);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: var(--btn-ink);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ringBase {
+  stroke: var(--btn-line);
+}
+
+.labelWrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.labelTrack {
+  position: relative;
+  overflow: clip;
+  display: inline-block;
+}
+
+.labelText {
+  display: block;
+  font-family: var(--rk-font-body);
+  font-size: calc(11 * var(--u));
+  line-height: 145.455%;
+  letter-spacing: 0.048em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--btn-ink);
+  transition:
+    transform 0.8s var(--rk-ease),
+    opacity 0.8s var(--rk-ease);
+}
+
+.labelSecondary {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+@media (min-width: 992px) {
+  .button:hover .labelPrimary {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  .button:hover .labelSecondary {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.overlayLink {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  color: var(--btn-ink);
+  border-radius: 50%;
+}
+
+@media (max-width: 991px) {
+  .button {
+    --u: calc(1vw / 4.16);
+    height: calc(176 * var(--u));
+    width: calc(176 * var(--u));
+    padding: calc(32 * var(--u));
+  }
+}
