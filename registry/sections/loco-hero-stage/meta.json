@@ -1,0 +1,16 @@
+{
+  "id": "loco-hero-stage",
+  "kind": "section",
+  "level": "organism",
+  "category": "hero",
+  "roles": ["hero"],
+  "name": "Loco Hero Stage",
+  "description": "Full-viewport editorial hero with fixed parallax dark media backdrop, scroll-driven darken veil, mix-blend-mode difference display serif headline, hover shuffle text, and monoline graphic stamps.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["locomotive-editorial", "kinetic-obsidian"],
+  "dependencies": [],
+  "composes": ["ui/loco-shuffle-text"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["hero", "video", "parallax", "blend-mode", "serif", "editorial", "agency"]
+}

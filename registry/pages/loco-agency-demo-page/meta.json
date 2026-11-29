@@ -1,0 +1,24 @@
+{
+  "id": "loco-agency-demo-page",
+  "kind": "page",
+  "level": "page",
+  "category": "agency",
+  "name": "Loco Agency Demo Page",
+  "description": "Full composed Locomotive Editorial agency homepage assembling the editorial shell, scroll-aware blend header, hero stage, trophy spotlight, featured project index, team manifesto, extras directory, and studio footer.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial"],
+  "dependencies": [],
+  "composes": [
+    "templates/loco-editorial-shell",
+    "sections/loco-blend-header",
+    "sections/loco-hero-stage",
+    "sections/loco-trophy-spotlight",
+    "sections/loco-featured-index",
+    "sections/loco-team-manifesto",
+    "sections/loco-extras-directory",
+    "sections/loco-editorial-footer"
+  ],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["page", "demo", "agency", "portfolio", "editorial", "composed", "full-page"]
+}

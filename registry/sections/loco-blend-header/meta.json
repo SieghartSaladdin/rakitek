@@ -1,0 +1,16 @@
+{
+  "id": "loco-blend-header",
+  "kind": "section",
+  "level": "organism",
+  "category": "navigation",
+  "roles": ["navigation"],
+  "name": "Loco Blend Header",
+  "description": "Fixed 12-column editorial studio header with difference-blend hero mode, hover-shuffle comma-separated navigation, right-aligned CTA, geometric brand stamp, and cobalt fullscreen mobile menu.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": ["ui/loco-shuffle-text"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["header", "navbar", "navigation", "blend-mode", "mobile-menu", "editorial", "agency"]
+}

@@ -1,0 +1,139 @@
+.headerBg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--rk-header-height, 60px);
+  background-color: var(--rk-bg);
+  transition:
+    background-color 0.3s var(--rk-ease, cubic-bezier(0.215, 0.61, 0.355, 1)),
+    opacity 0.2s var(--rk-ease, cubic-bezier(0.215, 0.61, 0.355, 1));
+  z-index: 740;
+  opacity: 1;
+}
+
+.headerBgHidden { opacity: 0; }
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--rk-header-height, 60px);
+  z-index: 800;
+  font-family: var(--rk-font-body);
+  font-size: var(--rk-font-size-medium, 26px);
+  line-height: 1.2;
+  color: var(--rk-fg);
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(var(--rk-grid-columns, 12), 1fr);
+  gap: calc(1.3333333333 * var(--rk-rem, 15px));
+  padding: 0 var(--rk-grid-margin, 40px);
+  transition:
+    transform 0.25s var(--rk-ease, cubic-bezier(0.215, 0.61, 0.355, 1)),
+    color 0.3s var(--rk-ease, cubic-bezier(0.215, 0.61, 0.355, 1));
+}
+
+.headerBlend { mix-blend-mode: difference; color: var(--rk-bg); }
+.headerMenuOpen { mix-blend-mode: normal; color: var(--rk-accent-fg); }
+.headerHidden { transform: translate3d(0, calc(var(--rk-header-height, 60px) * -1), 0); }
+
+.logo { grid-column: 1 / 3; grid-row: 1 / 2; white-space: nowrap; color: inherit; text-decoration: none; }
+.logoInner { display: inline-block; }
+
+.icon {
+  position: relative;
+  height: 0.9em;
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  display: block;
+}
+.iconSvg { height: 0.95em; width: auto; display: inline-block; vertical-align: top; }
+@media (max-width: 699px) { .icon { grid-column: 2 / 3; text-align: right; } }
+
+.menu { grid-column: 7 / 11; grid-row: 1 / 2; display: inline-block; }
+@media (max-width: 1024px) { .menu { display: none; } }
+
+.menuList { white-space: nowrap; margin: 0; padding: 0; list-style: none; }
+.menuItem { display: inline-block; }
+.menuItem:not(:last-child)::after { content: ", "; }
+
+.navLink,
+.cta { color: inherit; text-decoration: none; }
+
+.navLink:hover,
+.cta:hover,
+.current {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rk-border-size, 2px);
+  text-underline-offset: 0.1em;
+}
+
+.cta { grid-column: 11 / 13; grid-row: 1 / 2; text-align: right; justify-self: end; white-space: nowrap; }
+@media (max-width: 1024px) { .cta { display: none; } }
+
+.toggler {
+  display: none;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+@media (max-width: 1024px) {
+  .toggler { display: inline-block; grid-column: 7 / 9; grid-row: 1 / 2; justify-self: end; }
+}
+@media (max-width: 699px) { .toggler { grid-column: 3 / 5; } }
+
+.logo:focus-visible,
+.navLink:focus-visible,
+.cta:focus-visible,
+.toggler:focus-visible,
+.mobileLink:focus-visible,
+.langLink:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.mobileDrawer {
+  position: fixed;
+  inset: 0;
+  z-index: 750;
+  color: var(--rk-accent-fg);
+  background-color: var(--rk-accent);
+  overflow: auto;
+}
+
+.mobileInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--rk-header-height, 60px) var(--rk-grid-margin, 20px) calc(2.6666666667 * var(--rk-rem, 15px));
+  min-height: 100vh;
+}
+
+.mobileNav {
+  font-family: var(--rk-font-display);
+  font-size: min(12vw, calc(4.6666666667 * var(--rk-rem, 15px)));
+  line-height: 1.4;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobileLink { color: inherit; text-decoration: none; }
+.mobileCurrent {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rk-border-size, 2px);
+  text-underline-offset: 0.1em;
+}
+
+.mobileFooter {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(5.3333333333 * var(--rk-rem, 15px));
+  align-items: flex-end;
+}
+
+.langLink { font-family: var(--rk-font-body); font-size: var(--rk-font-size-medium, 24px); line-height: 1.2; color: inherit; text-decoration: none; }
+.location { font-family: var(--rk-font-display); font-size: 8vw; line-height: 1; }
+.srOnly { position: absolute; overflow: hidden; clip: rect(0 0 0 0); width: 1px; height: 1px; margin: 0; padding: 0; border: 0; }

@@ -1,0 +1,40 @@
+.shell {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--rk-bg);
+  color: var(--rk-fg);
+  font-family: var(--rk-font-body);
+  display: flow-root;
+}
+
+.main {
+  display: block;
+  width: 100%;
+}
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 950;
+  padding: 0.75rem 1rem;
+  background-color: var(--rk-fg);
+  color: var(--rk-bg);
+  font-family: var(--rk-font-body);
+  font-size: var(--rk-rem, 15px);
+  text-decoration: none;
+}
+
+.skipLink:focus {
+  left: var(--rk-grid-margin, 40px);
+  top: 0.75rem;
+}
+
+.placeholder {
+  width: 100%;
+  padding: 2rem var(--rk-grid-margin, 40px);
+  border-bottom: solid var(--rk-border-size, 2px) var(--rk-border);
+  font-family: var(--rk-font-mono);
+  font-size: 13px;
+  color: var(--rk-fg-muted);
+}

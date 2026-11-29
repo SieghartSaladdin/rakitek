@@ -1,0 +1,37 @@
+{
+  "normalized": true,
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "url": "http://localhost:3055/preview/ui/loco-shuffle-text",
+  "elements": {
+    "text": {
+      "selector": "#preview-shuffle",
+      "x": 40,
+      "y": 371.8,
+      "width": 78.5,
+      "height": 24,
+      "fontFamily": "Inter Tight",
+      "fontRendered": "Inter Tight",
+      "fontSize": 24,
+      "fontWeight": "400",
+      "lineHeight": 24,
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "paddingTop": 0,
+      "paddingRight": 0,
+      "paddingBottom": 0,
+      "paddingLeft": 0,
+      "borderTop": "0px rgb(0, 0, 0)",
+      "borderBottom": "0px rgb(0, 0, 0)",
+      "borderRadius": "0px",
+      "gap": "normal",
+      "display": "block",
+      "visible": true,
+      "text": "Agency"
+    }
+  }
+}

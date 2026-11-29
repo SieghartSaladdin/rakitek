@@ -1,0 +1,124 @@
+.hero {
+  --progress: 0;
+  --mapped-progress: calc((var(--progress) - 0.5) / 0.5);
+  --home-hero-height: 100vh;
+  position: relative;
+  width: 100%;
+  height: var(--home-hero-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--rk-bg);
+  clip-path: polygon(0 0, 100% 0%, 100% 100%, 0% 100%);
+  isolation: isolate;
+}
+
+@media (min-width: 700px) {
+  .hero {
+    --home-hero-height: min(100vh, 80vw);
+  }
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--rk-grid-margin, 40px);
+  padding-left: var(--rk-grid-margin, 40px);
+  mix-blend-mode: difference;
+  z-index: 10;
+}
+
+.heading {
+  font-family: var(--rk-font-display);
+  font-size: var(--rk-font-size-h1, 70px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 calc(2 * var(--rk-rem, 15px));
+}
+
+.stampBox {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-right: 0.22em;
+  transform: translateY(-0.08em);
+}
+
+.stampBoxSvg {
+  height: 0.62em;
+  width: auto;
+  display: block;
+}
+
+.stampTrail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12em;
+  vertical-align: baseline;
+  margin-left: 0.12em;
+}
+
+.stampStar {
+  height: 0.58em;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.stampTag {
+  font-family: var(--rk-font-body);
+  font-size: 0.34em;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 0.08em;
+  vertical-align: super;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--rk-surface-elevated);
+  transform: translate3d(0, calc(-25vh * max(0, var(--mapped-progress))), 0);
+}
+
+.background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background-color: var(--rk-fg);
+  opacity: calc(max(0, var(--mapped-progress)) * 0.75);
+}
+
+.videoWrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.fallbackBackdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 42% 65% at 50% 48%,
+      var(--rk-surface-elevated) 0%,
+      color-mix(in srgb, var(--rk-highlight) 32%, var(--rk-surface-elevated)) 45%,
+      color-mix(in srgb, var(--rk-highlight) 88%, var(--rk-surface-elevated)) 78%,
+      var(--rk-highlight) 100%
+    );
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}

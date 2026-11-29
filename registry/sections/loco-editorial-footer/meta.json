@@ -1,0 +1,16 @@
+{
+  "id": "loco-editorial-footer",
+  "kind": "section",
+  "level": "organism",
+  "category": "footer",
+  "roles": ["footer", "contact", "signup"],
+  "name": "Loco Editorial Footer",
+  "description": "12-column studio footer featuring three ruled navigation groups, cookie preference toggle, integrated slide-down newsletter overlay, monumental display-serif studio coordinates with monoline glyphs, and click-to-copy email.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": ["ui/loco-shuffle-text", "ui/loco-newsletter-overlay"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["footer", "contact", "newsletter", "coordinates", "editorial", "agency"]
+}

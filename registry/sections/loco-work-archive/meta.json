@@ -1,0 +1,16 @@
+{
+  "id": "loco-work-archive",
+  "kind": "section",
+  "level": "organism",
+  "category": "showcase",
+  "roles": ["offerings", "proof"],
+  "name": "Loco Work Archive",
+  "description": "Filterable 12-column editorial project index with mega-serif dropdown category overlay, superscript counts, hover thumbnail peeks, and expandable case-study accordion rows.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["locomotive-editorial", "swiss-mono"],
+  "dependencies": [],
+  "composes": ["ui/loco-shuffle-text", "ui/loco-ruled-button"],
+  "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+  "tags": ["work", "portfolio", "archive", "filter", "accordion", "editorial", "agency"]
+}

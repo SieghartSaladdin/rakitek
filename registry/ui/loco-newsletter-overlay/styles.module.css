@@ -1,0 +1,137 @@
+.modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  padding-bottom: calc(16.6666666667 * var(--rk-rem, 15px));
+  visibility: visible;
+  color: var(--rk-fg);
+  font-family: var(--rk-font-body);
+  font-size: var(--rk-font-size-medium, 26px);
+  line-height: 1.2;
+}
+
+.inline {
+  position: relative;
+}
+
+.closed {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--rk-grid-margin, 40px);
+  padding-left: var(--rk-grid-margin, 40px);
+}
+
+.grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  column-gap: var(--rk-grid-gutter, 20px);
+}
+
+.closeCell {
+  grid-column: 1 / 6;
+}
+
+.promptCell {
+  grid-column: 7 / 13;
+}
+
+.formCell {
+  grid-column: 1 / -1;
+}
+
+.closeButton {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rk-border-size, 2px);
+  text-underline-offset: 0.1em;
+}
+
+.closeButton:focus-visible,
+.submitButton:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  border-bottom: solid var(--rk-border-size, 2px) currentColor;
+  padding-top: calc(5.3333333333 * var(--rk-rem, 15px));
+}
+
+.input {
+  width: 100%;
+  font-size: var(--rk-font-size-h1, 70px);
+  font-family: var(--rk-font-display);
+  line-height: 1.2;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--rk-fg) 30%, transparent);
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.submitButton:hover .submitLabel {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rk-border-size, 2px);
+  text-underline-offset: 0.1em;
+}
+
+.submitLabel {
+  display: inline;
+}
+
+.feedback {
+  margin-top: 10px;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, transparent 0%, var(--rk-bg) 50%);
+  z-index: 0;
+}

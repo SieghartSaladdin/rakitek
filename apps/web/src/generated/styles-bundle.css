@@ -75,6 +75,91 @@
   --rk-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.65);
   --rk-ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
+/* Style: locomotive-editorial */
+[data-rk-style="locomotive-editorial"] {
+  --rk-bg: #ffffff;
+  --rk-surface: #f4f4f4;
+  --rk-surface-elevated: #160402;
+  --rk-stage-bg: #000000;
+  --rk-fg: #000000;
+  --rk-fg-muted: #525252;
+  --rk-accent: #312dfb;
+  --rk-accent-fg: #ffffff;
+  --rk-highlight: #da382e;
+  --rk-gold: #f3cf8a;
+  --rk-gold-deep: #9c6d2c;
+  --rk-border: #000000;
+  --rk-border-strong: #000000;
+
+  --rk-font-display: "Instrument Serif", Georgia, serif;
+  --rk-font-body: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --rk-font-mono: "JetBrains Mono", monospace;
+  --rk-display-transform: none;
+  --rk-display-tracking: 0em;
+
+  --rk-radius-sm: 4px;
+  --rk-radius-md: 8px;
+  --rk-radius-lg: 10px;
+  --rk-radius-pill: 9999px;
+  --rk-shadow: none;
+  --rk-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --rk-ease-reveal: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --rk-rem: 15px;
+  --rk-border-size: 2px;
+  --rk-grid-columns: 12;
+  --rk-grid-gutter: 20px;
+  --rk-grid-margin: calc(2.6666666667 * var(--rk-rem));
+  --rk-header-height: calc(4 * var(--rk-rem));
+  --rk-head-padding-vh: 0.25;
+
+  --rk-font-size-medium: calc(1.7333333333 * var(--rk-rem));
+  --rk-font-size-huge: 7.6388888889vw;
+  --rk-font-size-h1: calc(4.6666666667 * var(--rk-rem));
+  --rk-font-size-h2: calc(1.7333333333 * var(--rk-rem));
+  --rk-font-size-h3: calc(1.4666666667 * var(--rk-rem));
+
+  font-size: var(--rk-rem);
+  line-height: 1.3;
+}
+
+@media (max-width: 1024px) {
+  [data-rk-style="locomotive-editorial"] {
+    --rk-border-size: 1px;
+    --rk-grid-columns: 8;
+    --rk-grid-margin: calc(1.3333333333 * var(--rk-rem));
+    --rk-font-size-medium: calc(1.6 * var(--rk-rem));
+    --rk-font-size-h1: calc(3.3333333333 * var(--rk-rem));
+  }
+}
+
+@media (max-width: 699px) {
+  [data-rk-style="locomotive-editorial"] {
+    --rk-grid-columns: 4;
+    --rk-grid-gutter: 10px;
+    --rk-font-size-h1: calc(2.4 * var(--rk-rem));
+    --rk-font-size-medium: 18px;
+    --rk-font-size-huge: 40px;
+  }
+}
+
+@media (min-width: 1600px) and (max-width: 1999px) {
+  [data-rk-style="locomotive-editorial"] {
+    --rk-rem: 17px;
+  }
+}
+
+@media (min-width: 2000px) and (max-width: 2399px) {
+  [data-rk-style="locomotive-editorial"] {
+    --rk-rem: 19px;
+  }
+}
+
+@media (min-width: 2400px) {
+  [data-rk-style="locomotive-editorial"] {
+    --rk-rem: 21px;
+  }
+}
 /* Style: neon-brutalist */
 [data-rk-style="neon-brutalist"] {
   --rk-bg: #ffffff;
