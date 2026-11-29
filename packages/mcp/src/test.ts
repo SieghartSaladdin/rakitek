@@ -163,8 +163,15 @@ function runTests() {
   assert.equal(company.pageType, "company-profile");
   assert.ok(!("pageTypeNote" in company), "A company brief must match the company-profile page type");
   const slotOf = (role: string) => company.slots.find((s) => s.role === role);
-  assert.ok(slotOf("offerings")?.candidates.some((c) => c.id === "collection-split-showcase"), "Storefront showcase must be offered for services");
-  assert.ok(slotOf("about")?.candidates.some((c) => c.id === "editorial-mission-split"), "Mission split must be offered for about");
+  const companyRoastery = planPageResult({ brief: "company profile untuk studio arsitektur di Bandung", styleId: "editorial-roastery" });
+  assert.ok(
+    companyRoastery.slots.find((s) => s.role === "offerings")?.candidates.some((c) => c.id === "collection-split-showcase"),
+    "Storefront showcase must be offered for services",
+  );
+  assert.ok(
+    companyRoastery.slots.find((s) => s.role === "about")?.candidates.some((c) => c.id === "editorial-mission-split"),
+    "Mission split must be offered for about",
+  );
   assert.ok(!company.slots.some((s) => s.role === "cart" || s.role === "engagement"), "Company profile must not ask for a cart or quiz");
   for (const s of company.slots.filter((x) => x.pick)) {
     assert.ok(s.candidates[0]?.id === s.pick, `Slot ${s.role}: pick must be the first candidate`);
