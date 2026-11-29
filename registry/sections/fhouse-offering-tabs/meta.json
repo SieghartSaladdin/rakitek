@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-offering-tabs",
+  "kind": "section",
+  "level": "organism",
+  "category": "offerings",
+  "roles": ["offerings"],
+  "name": "Foundation Full-Bleed Tabbed Offering Card",
+  "description": "Full-viewport product showcase pairing a stacked 11vw display title and slash-separated tags with a bottom-right frosted tab selector, 2x2 metric matrix card, and mobile detail modal.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["offerings", "tabs", "products", "metrics", "showcase", "css-modules"]
+}

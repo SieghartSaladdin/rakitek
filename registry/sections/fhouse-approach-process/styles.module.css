@@ -1,0 +1,205 @@
+.root {
+  font-size: var(--rk-fh-unit, 1.1111111111111112vw);
+  font-family: var(--rk-font-body);
+  line-height: 20px;
+  color: var(--rk-fg-muted);
+  width: 100%;
+}
+
+.approachSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding-top: 6em;
+}
+
+.approachHeading {
+  margin: 0;
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+  letter-spacing: -0.02em;
+  font-family: var(--rk-font-body);
+  font-size: 5vw;
+  font-weight: 400;
+  line-height: 1em;
+}
+
+.approachInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 2em 1.3em 5em;
+  box-sizing: border-box;
+}
+
+.subheadWrap {
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2em;
+  width: 480px;
+  position: relative;
+}
+
+.bodyCopy {
+  margin: 0;
+  color: var(--rk-fg-muted);
+  font-family: var(--rk-font-body);
+  font-size: 17px;
+  line-height: 21px;
+  letter-spacing: -0.01em;
+}
+
+.bodyBold {
+  color: var(--rk-fh-charcoal, var(--rk-fg));
+  font-weight: 700;
+}
+
+.centerText {
+  text-align: center;
+}
+
+.plotContain {
+  z-index: 2;
+  width: 20em;
+  height: 14em;
+  margin-top: 2.5em;
+  margin-bottom: 2em;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plotImg {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+
+.ledgerList {
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  position: relative;
+}
+
+.approachRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-top: 10px;
+  padding-bottom: 8px;
+}
+
+.approachRight {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 66.4%;
+  gap: 1em;
+}
+
+.rowNum {
+  color: var(--rk-fg-muted);
+  font-weight: 400;
+}
+
+.divider {
+  background-color: color-mix(in srgb, var(--rk-fh-black, var(--rk-fg)) 12%, transparent);
+  width: 100%;
+  height: 1px;
+}
+
+@media screen and (min-width: 1920px) {
+  .subheadWrap {
+    width: 30vw;
+  }
+
+  .bodyCopy {
+    font-size: 0.9em;
+    line-height: 1.2em;
+  }
+
+  .approachRow {
+    padding-top: 0.5em;
+    padding-bottom: 0.6em;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .root {
+    font-size: var(--rk-fh-unit, 15px);
+  }
+
+  .approachInner {
+    padding: 80px 18px;
+  }
+
+  .subheadWrap {
+    width: 68%;
+    gap: 30px;
+  }
+
+  .plotContain {
+    width: 50vw;
+    height: 35vw;
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  .approachRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-top: 15px;
+    padding-bottom: 12px;
+  }
+
+  .approachRight {
+    width: 100%;
+  }
+
+  .rowNum {
+    display: none;
+  }
+
+  .bodyCopy {
+    font-size: 15px;
+    line-height: 17px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .approachSection {
+    padding-top: 100px;
+  }
+
+  .approachHeading {
+    font-size: 10vw;
+  }
+
+  .subheadWrap {
+    width: 100%;
+    padding-left: 6vw;
+    padding-right: 6vw;
+    box-sizing: border-box;
+  }
+
+  .plotContain {
+    width: 100%;
+    height: 88vw;
+  }
+
+  .bodyCopy {
+    font-size: 18px;
+    line-height: 20px;
+  }
+}

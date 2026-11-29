@@ -1,0 +1,39 @@
+[data-rk-style="foundation-stone"] {
+  --rk-bg: #ffffff;
+  --rk-surface: #f1f3f6;
+  --rk-surface-elevated: #ffffff;
+  --rk-fg: #2b2b2b;
+  --rk-fg-muted: #6d6d6d;
+  --rk-accent: #a459ff;
+  --rk-accent-fg: #141414;
+  --rk-highlight: #7ea2ad;
+  --rk-border: rgba(43, 43, 43, 0.12);
+  --rk-border-strong: #2b2b2b;
+  --rk-font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --rk-font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --rk-font-mono: "JetBrains Mono", monospace;
+  --rk-display-transform: uppercase;
+  --rk-display-tracking: -0.05em;
+  --rk-radius-sm: 4px;
+  --rk-radius-md: 5px;
+  --rk-radius-lg: 20px;
+  --rk-radius-pill: 500px;
+  --rk-shadow: 0 20px 44px -22px rgba(43, 43, 43, 0.22);
+  --rk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --rk-fh-white: #ffffff;
+  --rk-fh-charcoal: #2b2b2b;
+  --rk-fh-concrete: #f1f3f6;
+  --rk-fh-violet: #a459ff;
+  --rk-fh-violet-deep: #8548ce;
+  --rk-fh-blue: #7ea2ad;
+  --rk-fh-mint: #cfedd9;
+  --rk-fh-black: #000000;
+  --rk-fh-unit: 1.1111111111111112vw;
+}
+
+@media screen and (max-width: 991px) {
+  [data-rk-style="foundation-stone"] {
+    --rk-fh-unit: 15px;
+  }
+}

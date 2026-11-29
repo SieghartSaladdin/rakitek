@@ -1,0 +1,28 @@
+{
+  "id": "foundation-stone",
+  "name": "Foundation Stone",
+  "vibe": "corporate",
+  "description": "Architectural white canvas paired with cool concrete stone surfaces, deep charcoal ink, electric violet accents, slate blue and soft mint data blocks, and tight uppercase neo-grotesk display typography.",
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "fonts": {
+    "display": "'Inter Tight', 'Helvetica Neue', Arial, sans-serif",
+    "body": "'Inter Tight', 'Helvetica Neue', Arial, sans-serif",
+    "mono": "'JetBrains Mono', monospace",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap"
+  },
+  "palettePreview": {
+    "bg": "#FFFFFF",
+    "surface": "#F1F3F6",
+    "fg": "#2B2B2B",
+    "accent": "#A459FF"
+  },
+  "tags": [
+    "architectural",
+    "fintech",
+    "real-estate",
+    "corporate",
+    "violet",
+    "stone",
+    "light"
+  ]
+}

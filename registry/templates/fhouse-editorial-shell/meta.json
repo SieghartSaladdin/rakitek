@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-editorial-shell",
+  "kind": "template",
+  "level": "template",
+  "category": "corporate",
+  "roles": [],
+  "name": "Foundation Editorial Page Shell",
+  "description": "Full-bleed architectural page shell setting the fluid viewport typographic unit (1.111vw desktop, 15px tablet/mobile), accessible skip link, fixed/absolute navigation slot, full-width main stack, and footer slot.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["template", "shell", "layout", "editorial", "corporate", "css-modules"]
+}

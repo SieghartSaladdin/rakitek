@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-footer",
+  "kind": "section",
+  "level": "organism",
+  "category": "footers",
+  "roles": ["footer", "contact"],
+  "name": "Foundation Architectural Wordmark Footer",
+  "description": "Full-viewport editorial footer featuring a top concrete nav pill and dual CTAs, oversized contact links, monumental brand wordmark, optional architectural cutout, and a pinned violet corner CTA block.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": ["ui/fhouse-pill-button"],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["footer", "wordmark", "contact", "cta", "architectural", "css-modules"]
+}

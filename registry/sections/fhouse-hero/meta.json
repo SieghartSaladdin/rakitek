@@ -1,0 +1,16 @@
+{
+  "id": "fhouse-hero",
+  "kind": "section",
+  "level": "organism",
+  "category": "heroes",
+  "roles": ["hero"],
+  "name": "Foundation Architectural Split Hero",
+  "description": "Full-viewport editorial hero featuring stacked 11vw uppercase display lines, value proposition subhead, corner violet CTA bar with arrow swap, and an optional frosted glass mobile metrics frame.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": [],
+  "composes": ["ui/fhouse-pill-button"],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["hero", "editorial", "display-type", "glass-card", "split", "css-modules"]
+}

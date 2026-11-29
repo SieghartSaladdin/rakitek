@@ -1,0 +1,27 @@
+{
+  "id": "fhouse-landing-page",
+  "kind": "page",
+  "level": "page",
+  "category": "corporate",
+  "roles": [],
+  "name": "Foundation Capital Landing Page",
+  "description": "Complete architectural corporate landing page composing the fluid editorial shell, floating glass navbar, split hero, staggered stats and rates, three full-bleed offering tab showcases, programs banner, 3D emblem testimonials and coverage matrix, approach and process split, dark tech showcase, and monumental wordmark footer.",
+  "styling": "css-modules",
+  "vibes": ["corporate", "editorial"],
+  "recommendedStyles": ["foundation-stone"],
+  "dependencies": ["three", "gsap"],
+  "composes": [
+    "templates/fhouse-editorial-shell",
+    "sections/fhouse-navbar",
+    "sections/fhouse-hero",
+    "sections/fhouse-about-stats",
+    "sections/fhouse-offering-tabs",
+    "sections/fhouse-programs-banner",
+    "sections/fhouse-clients-coverage",
+    "sections/fhouse-approach-process",
+    "sections/fhouse-tech-showcase",
+    "sections/fhouse-footer"
+  ],
+  "sourceRef": "company-profile/foundation-house-nextjs",
+  "tags": ["page", "landing", "corporate", "fintech", "real-estate", "composed", "full-page"]
+}
