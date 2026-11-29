@@ -1,0 +1,253 @@
+.chrome {
+  --u: calc(1vw / 16);
+  --u-4: calc(4 * var(--u));
+  --u-12: calc(12 * var(--u));
+  --u-24: calc(24 * var(--u));
+  --u-48: calc(48 * var(--u));
+  --cell-h: calc(136 * var(--u));
+  --offset-l: calc(48 * var(--u));
+  --offset-r: calc(48 * var(--u));
+  --grid-gap: calc(16 * var(--u));
+  --chrome-ink: var(--rk-surface-elevated);
+  --chrome-line: color-mix(in srgb, var(--rk-surface-elevated) 20%, transparent);
+  font-family: var(--rk-font-body);
+  font-size: 1vw;
+  line-height: 1;
+  color: var(--rk-fg);
+}
+
+.toneOnColor {
+  --chrome-ink: var(--rk-surface-elevated);
+  --chrome-line: color-mix(in srgb, var(--rk-surface-elevated) 20%, transparent);
+}
+
+.toneOnLight {
+  --chrome-ink: var(--rk-fg);
+  --chrome-line: var(--rk-border);
+}
+
+.toneOnDark {
+  --chrome-ink: var(--rk-accent-fg);
+  --chrome-line: color-mix(in srgb, var(--rk-accent-fg) 20%, transparent);
+}
+
+.headerLogo {
+  position: fixed;
+  left: var(--offset-l);
+  top: var(--offset-l);
+  z-index: 1200;
+  width: var(--cell-h);
+  aspect-ratio: 1;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--chrome-ink);
+  text-decoration: none;
+}
+
+.headerLogo:focus-visible {
+  outline: 2px solid var(--chrome-ink);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.logoSymbol {
+  position: relative;
+  z-index: 1;
+  width: var(--u-48);
+  height: var(--u-48);
+  color: var(--chrome-ink);
+}
+
+.logoBadge {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: var(--chrome-ink);
+  pointer-events: none;
+}
+
+.badgeText {
+  font-family: var(--rk-font-body);
+  font-size: 7.4px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  fill: currentColor;
+}
+
+.headerNav {
+  position: fixed;
+  top: var(--offset-r);
+  right: var(--offset-r);
+  z-index: 1200;
+  width: var(--cell-h);
+  text-align: right;
+  color: var(--rk-fg);
+}
+
+.navListDesk {
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+.navListMob {
+  display: none;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+.gap24 { height: var(--u-24); flex: none; }
+.gap4 { height: var(--u-4); flex: none; }
+
+.menuBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--u-4);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--chrome-ink);
+}
+
+.menuBtn:focus-visible {
+  outline: 2px solid var(--chrome-ink);
+  outline-offset: 4px;
+  border-radius: var(--rk-radius-sm);
+}
+
+.menuLabel,
+.sDownText {
+  font-family: var(--rk-font-body);
+  font-size: calc(9 * var(--u));
+  line-height: 133.333%;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--chrome-ink);
+}
+
+.menuIconBox {
+  position: relative;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.menuDotsLayer {
+  position: absolute;
+  inset: 0;
+  color: var(--chrome-ink);
+  transition: transform 0.6s var(--rk-ease);
+}
+
+.sBarWrap {
+  position: fixed;
+  left: var(--offset-l);
+  top: calc(var(--offset-l) + var(--cell-h) + var(--offset-l));
+  bottom: calc(var(--offset-l) + var(--cell-h) + var(--offset-l));
+  width: var(--cell-h);
+  z-index: 1200;
+  pointer-events: none;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.sBar {
+  --progress: 0%;
+  position: relative;
+  height: calc((var(--cell-h) * 2) + var(--grid-gap));
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.sBarTrack,
+.sBarFill {
+  position: absolute;
+  inset: 0 auto;
+  width: 1px;
+  height: 100%;
+}
+
+.sBarTrack {
+  z-index: 0;
+  background-color: var(--chrome-line);
+  clip-path: rect(calc(var(--progress) + var(--u-24)) 100% 100% 0%);
+}
+
+.sBarFill {
+  z-index: 1;
+  background-color: var(--chrome-ink);
+  clip-path: rect(0% 100% calc(var(--progress) - var(--u-24)) 0%);
+}
+
+.sBarThumb {
+  position: absolute;
+  top: var(--progress);
+  z-index: 3;
+  width: var(--u-48);
+  height: var(--u-48);
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-50%);
+  user-select: none;
+}
+
+.sBarLabel {
+  font-family: var(--rk-font-body);
+  font-size: calc(11 * var(--u));
+  line-height: 145.455%;
+  letter-spacing: 0.048em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--chrome-ink);
+  text-align: center;
+}
+
+.sDown {
+  position: fixed;
+  left: var(--offset-l);
+  top: calc(100% - var(--offset-l));
+  z-index: 1200;
+  height: var(--cell-h);
+  display: flex;
+  flex-flow: row;
+  justify-content: center;
+  align-items: center;
+  gap: var(--u-24);
+  transform-origin: 0 0;
+  transform: rotate(-90deg);
+  color: var(--rk-fg);
+}
+
+.sDownArrow {
+  height: var(--u-12);
+  aspect-ratio: 48 / 12;
+  color: var(--chrome-ink);
+}
+
+@media (max-width: 991px) {
+  .chrome {
+    --u: calc(1vw / 4.16);
+    --u-24: calc(16 * var(--u));
+    --u-48: calc(32 * var(--u));
+    --cell-h: calc(80 * var(--u));
+    --offset-l: calc(24 * var(--u));
+    --offset-r: calc(24 * var(--u));
+  }
+  .headerNav { width: calc((var(--cell-h) * 2) + var(--grid-gap)); }
+  .navListDesk, .sBarWrap, .sDown { display: none; }
+  .navListMob { display: flex; }
+}

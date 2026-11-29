@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T12:54:50.743Z",
+  "generatedAt": "2026-11-29T12:55:06.910Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -55,6 +55,35 @@
         "storefront"
       ],
       "tokensPath": "registry/styles/editorial-roastery/tokens.css"
+    },
+    {
+      "id": "era-sanctuary",
+      "name": "Era Sanctuary",
+      "vibe": "editorial",
+      "description": "Sun-washed Mediterranean limestone ivory canvas, powder coastal sky surfaces, deep Aegean navy ink, velvet plum accents, and tall condensed editorial serif display headings paired with extended geometric sans and calligraphic script accents.",
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "fonts": {
+        "display": "'Instrument Serif', Georgia, serif",
+        "body": "'Montserrat', Arial, sans-serif",
+        "mono": "'IBM Plex Mono', monospace",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Montserrat:wght@400;500;600;700&family=Italianno&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      },
+      "palettePreview": {
+        "bg": "#F3F3EC",
+        "surface": "#B5CEDB",
+        "fg": "#17233B",
+        "accent": "#340C24"
+      },
+      "tags": [
+        "mediterranean",
+        "hospitality",
+        "residence",
+        "architecture",
+        "editorial",
+        "luxury",
+        "light"
+      ],
+      "tokensPath": "registry/styles/era-sanctuary/tokens.css"
     },
     {
       "id": "foundation-stone",
@@ -553,6 +582,200 @@
       "componentPath": "registry/ui/editorial-product-card/component.tsx",
       "previewPath": "registry/ui/editorial-product-card/preview.tsx",
       "stylesPath": "registry/ui/editorial-product-card/styles.module.css"
+    },
+    {
+      "id": "era-book-call-modal",
+      "kind": "ui",
+      "level": "organism",
+      "category": "modal",
+      "roles": [],
+      "name": "Era Book Call Modal",
+      "description": "Split-column editorial inquiry modal on powder-sky surface pairing tilted calligraphic heading, vertical hairline crest divider, underlined inquiry inputs with rising pill submit button, and confirmation view.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/era-pill-button"
+      ],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "modal",
+        "dialog",
+        "form",
+        "booking",
+        "contact",
+        "editorial",
+        "organism"
+      ],
+      "componentPath": "registry/ui/era-book-call-modal/component.tsx",
+      "previewPath": "registry/ui/era-book-call-modal/preview.tsx",
+      "stylesPath": "registry/ui/era-book-call-modal/styles.module.css"
+    },
+    {
+      "id": "era-circle-button",
+      "kind": "ui",
+      "level": "atom",
+      "category": "button",
+      "roles": [],
+      "name": "Era Circle Button",
+      "description": "Magnetic circular editorial CTA button with dual SVG arc stroke expansion on hover, hairline outer ring, and dual-layer vertical rolling uppercase label.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "composes": [],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "button",
+        "circle",
+        "magnetic",
+        "cta",
+        "gsap",
+        "svg-arc",
+        "atom"
+      ],
+      "componentPath": "registry/ui/era-circle-button/component.tsx",
+      "previewPath": "registry/ui/era-circle-button/preview.tsx",
+      "stylesPath": "registry/ui/era-circle-button/styles.module.css"
+    },
+    {
+      "id": "era-pill-button",
+      "kind": "ui",
+      "level": "atom",
+      "category": "button",
+      "roles": [],
+      "name": "Era Pill Button",
+      "description": "Outlined editorial pill button with rising curved liquid fill transition on hover, color-inverting uppercase label, and light or dark surface polarity.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "button",
+        "pill",
+        "cta",
+        "liquid-hover",
+        "editorial",
+        "atom"
+      ],
+      "componentPath": "registry/ui/era-pill-button/component.tsx",
+      "previewPath": "registry/ui/era-pill-button/preview.tsx",
+      "stylesPath": "registry/ui/era-pill-button/styles.module.css"
+    },
+    {
+      "id": "era-residence-card",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "card",
+      "roles": [],
+      "name": "Era Residence Card",
+      "description": "Architectural property unit card with chamfered corner hairline frame, top typology and completion metadata, 4:3 floor-plan media stage, monumental unit number, and area specifications.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "card",
+        "residence",
+        "property",
+        "floorplan",
+        "catalog",
+        "editorial",
+        "molecule"
+      ],
+      "componentPath": "registry/ui/era-residence-card/component.tsx",
+      "previewPath": "registry/ui/era-residence-card/preview.tsx",
+      "stylesPath": "registry/ui/era-residence-card/styles.module.css"
+    },
+    {
+      "id": "era-rolling-link",
+      "kind": "ui",
+      "level": "atom",
+      "category": "link",
+      "roles": [],
+      "name": "Era Rolling Link",
+      "description": "Dual-layer vertical-rolling editorial link supporting uppercase micro-label navigation items, tab-polarity states, and multi-line display serif underline links.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "link",
+        "navigation",
+        "rolling",
+        "underline",
+        "hover",
+        "editorial",
+        "atom"
+      ],
+      "componentPath": "registry/ui/era-rolling-link/component.tsx",
+      "previewPath": "registry/ui/era-rolling-link/preview.tsx",
+      "stylesPath": "registry/ui/era-rolling-link/styles.module.css"
+    },
+    {
+      "id": "era-slider-pagination",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "controls",
+      "roles": [],
+      "name": "Era Slider Pagination",
+      "description": "Editorial horizontal pagination bar pairing hover-shifting chevron arrow triggers, current and next index numerals, and an animated 1px hairline progress track.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "pagination",
+        "slider",
+        "controls",
+        "progress-bar",
+        "editorial",
+        "molecule"
+      ],
+      "componentPath": "registry/ui/era-slider-pagination/component.tsx",
+      "previewPath": "registry/ui/era-slider-pagination/preview.tsx",
+      "stylesPath": "registry/ui/era-slider-pagination/styles.module.css"
     },
     {
       "id": "festival-card",
@@ -2460,6 +2683,344 @@
       "componentPath": "registry/sections/editorial-storefront-hero/component.tsx",
       "previewPath": "registry/sections/editorial-storefront-hero/preview.tsx",
       "stylesPath": "registry/sections/editorial-storefront-hero/styles.module.css"
+    },
+    {
+      "id": "era-amenities-showcase",
+      "kind": "section",
+      "level": "organism",
+      "category": "features",
+      "roles": [
+        "offerings",
+        "about"
+      ],
+      "name": "Era Amenities Showcase",
+      "description": "Full-viewport interactive tabbed visual showcase pairing full-bleed architectural photography, an animated vertical sliding tab indicator rail on the right, indented editorial serif descriptions, and a floating magnetic circular CTA.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "composes": [
+        "ui/era-circle-button"
+      ],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "amenities",
+        "tabs",
+        "showcase",
+        "features",
+        "editorial",
+        "hospitality",
+        "organism"
+      ],
+      "componentPath": "registry/sections/era-amenities-showcase/component.tsx",
+      "previewPath": "registry/sections/era-amenities-showcase/preview.tsx",
+      "stylesPath": "registry/sections/era-amenities-showcase/styles.module.css"
+    },
+    {
+      "id": "era-apartment-types",
+      "kind": "section",
+      "level": "organism",
+      "category": "showcase",
+      "roles": [
+        "offerings"
+      ],
+      "name": "Era Residence Types Slider",
+      "description": "Full-height architectural typology showcase slider pairing a centered 3:4 portrait frame, flanking specification columns and narrative CTA, monumental serif typology title, and synced hairline pagination.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/era-pill-button",
+        "ui/era-slider-pagination"
+      ],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "slider",
+        "typology",
+        "offerings",
+        "property",
+        "showcase",
+        "editorial",
+        "organism"
+      ],
+      "componentPath": "registry/sections/era-apartment-types/component.tsx",
+      "previewPath": "registry/sections/era-apartment-types/preview.tsx",
+      "stylesPath": "registry/sections/era-apartment-types/styles.module.css"
+    },
+    {
+      "id": "era-benefits-slider",
+      "kind": "section",
+      "level": "organism",
+      "category": "showcase",
+      "roles": [
+        "offerings",
+        "story"
+      ],
+      "name": "Era Benefits Slider",
+      "description": "Full-viewport powder-sky editorial showcase slider pairing monumental uppercase serif titles, panoramic 2:1 framed architectural photography, auto-advancing hairline progress pagination, and centered narrative captions.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/era-slider-pagination"
+      ],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "slider",
+        "showcase",
+        "benefits",
+        "carousel",
+        "editorial",
+        "hospitality",
+        "organism"
+      ],
+      "componentPath": "registry/sections/era-benefits-slider/component.tsx",
+      "previewPath": "registry/sections/era-benefits-slider/preview.tsx",
+      "stylesPath": "registry/sections/era-benefits-slider/styles.module.css"
+    },
+    {
+      "id": "era-footer",
+      "kind": "section",
+      "level": "organism",
+      "category": "footer",
+      "roles": [
+        "footer"
+      ],
+      "name": "Era Sanctuary Footer",
+      "description": "Full-viewport velvet-plum editorial footer featuring a centered rosette crest, monumental serif telephone headline, sales office rolling link, rotated vertical back-to-top anchor, legal bar, and studio credit mark.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/era-rolling-link"
+      ],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "footer",
+        "contact",
+        "editorial",
+        "plum",
+        "hospitality",
+        "organism"
+      ],
+      "componentPath": "registry/sections/era-footer/component.tsx",
+      "previewPath": "registry/sections/era-footer/preview.tsx",
+      "stylesPath": "registry/sections/era-footer/styles.module.css"
+    },
+    {
+      "id": "era-header-chrome",
+      "kind": "section",
+      "level": "organism",
+      "category": "navbar",
+      "roles": [
+        "navigation"
+      ],
+      "name": "Era Header Chrome",
+      "description": "Four-corner fixed editorial chrome featuring a top-left rotating circular emblem crest, top-right stacked underline and rolling links, mobile rotating-dot menu trigger, left vertical scroll progress rail, and rotated scroll cue.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "composes": [
+        "ui/era-rolling-link"
+      ],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "navbar",
+        "header",
+        "chrome",
+        "scroll-rail",
+        "rotating-badge",
+        "editorial",
+        "organism"
+      ],
+      "componentPath": "registry/sections/era-header-chrome/component.tsx",
+      "previewPath": "registry/sections/era-header-chrome/preview.tsx",
+      "stylesPath": "registry/sections/era-header-chrome/styles.module.css"
+    },
+    {
+      "id": "era-hero",
+      "kind": "section",
+      "level": "organism",
+      "category": "hero",
+      "roles": [
+        "hero"
+      ],
+      "name": "Era Sanctuary Hero",
+      "description": "Full-bleed architectural hero with monumental uppercase serif headline, tilted calligraphic script accent, interactive day/night image switcher with animated gradient divider, pulsing architectural hotspot pins with floating tooltip cards, and magnetic circular CTA.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "composes": [
+        "ui/era-circle-button",
+        "ui/era-rolling-link"
+      ],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "hero",
+        "day-night",
+        "hotspots",
+        "editorial",
+        "architecture",
+        "hospitality",
+        "organism"
+      ],
+      "componentPath": "registry/sections/era-hero/component.tsx",
+      "previewPath": "registry/sections/era-hero/preview.tsx",
+      "stylesPath": "registry/sections/era-hero/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "pins.module.css",
+          "path": "registry/sections/era-hero/pins.module.css"
+        }
+      ]
+    },
+    {
+      "id": "era-project-facts",
+      "kind": "section",
+      "level": "organism",
+      "category": "faq",
+      "roles": [
+        "about",
+        "proof"
+      ],
+      "name": "Era Project Facts Accordion",
+      "description": "Centered editorial accordion on warm limestone ivory featuring a vertical hairline divider, monumental uppercase serif trigger rows with rotating plus icons, and expanding detail panels with horizontal hairline separators.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "accordion",
+        "faq",
+        "facts",
+        "editorial",
+        "minimal",
+        "organism"
+      ],
+      "componentPath": "registry/sections/era-project-facts/component.tsx",
+      "previewPath": "registry/sections/era-project-facts/preview.tsx",
+      "stylesPath": "registry/sections/era-project-facts/styles.module.css"
+    },
+    {
+      "id": "era-quote-banner",
+      "kind": "section",
+      "level": "organism",
+      "category": "testimonial",
+      "roles": [
+        "proof",
+        "story"
+      ],
+      "name": "Era Quote Banner",
+      "description": "Full-bleed architectural editorial quote showcase with atmospheric bottom gradient vignette, decorative quote emblem, indented serif pull-quote with first-line horizontal indent, and author attribution.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "quote",
+        "testimonial",
+        "editorial",
+        "full-bleed",
+        "architecture",
+        "organism"
+      ],
+      "componentPath": "registry/sections/era-quote-banner/component.tsx",
+      "previewPath": "registry/sections/era-quote-banner/preview.tsx",
+      "stylesPath": "registry/sections/era-quote-banner/styles.module.css"
+    },
+    {
+      "id": "era-sea-views-cta",
+      "kind": "section",
+      "level": "organism",
+      "category": "cta",
+      "roles": [
+        "engagement",
+        "contact"
+      ],
+      "name": "Era Sea Views CTA",
+      "description": "Tall atmospheric closing CTA banner pairing an editorial lead caption, monumental two-line uppercase serif headline, ultra-tracked serif sub-caption, magnetic circular CTA button, and layered full-bleed horizon photography.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "composes": [
+        "ui/era-circle-button"
+      ],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "cta",
+        "closing",
+        "banner",
+        "full-bleed",
+        "editorial",
+        "hospitality",
+        "organism"
+      ],
+      "componentPath": "registry/sections/era-sea-views-cta/component.tsx",
+      "previewPath": "registry/sections/era-sea-views-cta/preview.tsx",
+      "stylesPath": "registry/sections/era-sea-views-cta/styles.module.css"
     },
     {
       "id": "featured-packages-grid",
@@ -5454,6 +6015,37 @@
       "stylesPath": "registry/templates/editorial-storefront-template/styles.module.css"
     },
     {
+      "id": "era-sanctuary-template",
+      "kind": "template",
+      "level": "template",
+      "category": "hospitality",
+      "roles": [],
+      "name": "Era Sanctuary Template",
+      "description": "Full-page architectural editorial shell featuring a fixed four-corner chrome overlay slot, skip-to-content accessibility link, full-bleed overflow-clipped main canvas for stacked sections, footer slot, and modal overlay slot.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "template",
+        "layout",
+        "hospitality",
+        "architecture",
+        "editorial",
+        "shell"
+      ],
+      "componentPath": "registry/templates/era-sanctuary-template/component.tsx",
+      "previewPath": "registry/templates/era-sanctuary-template/preview.tsx",
+      "stylesPath": "registry/templates/era-sanctuary-template/styles.module.css"
+    },
+    {
       "id": "fhouse-editorial-shell",
       "kind": "template",
       "level": "template",
@@ -5764,6 +6356,57 @@
         {
           "name": "demo-data.ts",
           "path": "registry/pages/bookclub-landing-demo-page/demo-data.ts"
+        }
+      ]
+    },
+    {
+      "id": "era-sanctuary-demo-page",
+      "kind": "page",
+      "level": "page",
+      "category": "hospitality",
+      "roles": [],
+      "name": "Era Sanctuary Demo Page",
+      "description": "Full composed Mediterranean coastal residence landing page assembling fixed four-corner editorial chrome, day/night hotspot hero, powder-sky benefits slider, architectural quote banner, residence typology slider, interactive amenities showcase, project facts accordion, sea views closing CTA, velvet-plum footer, and booking modal.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "era-sanctuary"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "composes": [
+        "templates/era-sanctuary-template",
+        "sections/era-header-chrome",
+        "sections/era-hero",
+        "sections/era-benefits-slider",
+        "sections/era-quote-banner",
+        "sections/era-apartment-types",
+        "sections/era-amenities-showcase",
+        "sections/era-project-facts",
+        "sections/era-sea-views-cta",
+        "sections/era-footer",
+        "ui/era-book-call-modal"
+      ],
+      "sourceRef": "property-hospitality/era-residence-nextjs",
+      "tags": [
+        "page",
+        "demo",
+        "hospitality",
+        "residence",
+        "luxury",
+        "editorial",
+        "composed"
+      ],
+      "componentPath": "registry/pages/era-sanctuary-demo-page/component.tsx",
+      "previewPath": "registry/pages/era-sanctuary-demo-page/preview.tsx",
+      "extraFiles": [
+        {
+          "name": "demo-data.ts",
+          "path": "registry/pages/era-sanctuary-demo-page/demo-data.ts"
         }
       ]
     },

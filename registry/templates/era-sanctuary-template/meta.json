@@ -1,0 +1,15 @@
+{
+  "id": "era-sanctuary-template",
+  "kind": "template",
+  "level": "template",
+  "category": "hospitality",
+  "name": "Era Sanctuary Template",
+  "description": "Full-page architectural editorial shell featuring a fixed four-corner chrome overlay slot, skip-to-content accessibility link, full-bleed overflow-clipped main canvas for stacked sections, footer slot, and modal overlay slot.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["template", "layout", "hospitality", "architecture", "editorial", "shell"]
+}

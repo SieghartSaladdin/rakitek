@@ -1,0 +1,135 @@
+.pag {
+  --u: calc(1vw / 16);
+  --u-8: calc(8 * var(--u));
+  --u-16: calc(16 * var(--u));
+  --u-24: calc(24 * var(--u));
+  --u-32: calc(32 * var(--u));
+  --u-48: calc(48 * var(--u));
+  --u-160: calc(160 * var(--u));
+  --u-272: calc(272 * var(--u));
+  --pag-ink: var(--rk-fg);
+  --pag-line: var(--rk-border);
+  height: var(--u-48);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--u-32);
+  pointer-events: auto;
+  font-family: var(--rk-font-body);
+  font-size: 1vw;
+  line-height: 1;
+  color: var(--pag-ink);
+}
+
+.toneOnColor {
+  --pag-ink: var(--rk-surface-elevated);
+  --pag-line: color-mix(in srgb, var(--rk-surface-elevated) 20%, transparent);
+}
+
+.toneOnDark {
+  --pag-ink: var(--rk-accent-fg);
+  --pag-line: color-mix(in srgb, var(--rk-accent-fg) 20%, transparent);
+}
+
+.toneOnLight {
+  --pag-ink: var(--rk-fg);
+  --pag-line: var(--rk-border);
+}
+
+.prevBtn,
+.nextBtn {
+  height: var(--u-48);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--u-16);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--pag-ink);
+}
+
+.prevBtn:focus-visible,
+.nextBtn:focus-visible {
+  outline: 2px solid var(--pag-ink);
+  outline-offset: 2px;
+  border-radius: var(--rk-radius-sm);
+}
+
+.icon {
+  width: var(--u-16);
+  height: var(--u-16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pag-ink);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.prevBtn .icon {
+  transform: translateX(calc(4 * var(--u)));
+}
+
+.prevBtn:hover .icon {
+  transform: translateX(0);
+}
+
+.nextBtn .icon {
+  transform: translateX(calc(-4 * var(--u)));
+}
+
+.nextBtn:hover .icon {
+  transform: translateX(0);
+}
+
+.labelBox {
+  width: var(--u-24);
+  margin-top: calc(2 * var(--u));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.num {
+  display: block;
+  font-family: var(--rk-font-body);
+  font-size: calc(11 * var(--u));
+  line-height: 145.455%;
+  letter-spacing: 0.048em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--pag-ink);
+}
+
+.progress {
+  width: var(--u-160);
+  height: 1px;
+  background-color: var(--pag-line);
+  position: relative;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--pag-ink);
+  transition: width 120ms linear;
+}
+
+@media (max-width: 991px) {
+  .pag {
+    --u: calc(1vw / 4.16);
+    --u-24: calc(16 * var(--u));
+    --u-32: calc(24 * var(--u));
+    --u-48: calc(32 * var(--u));
+    --u-160: calc(96 * var(--u));
+    --u-272: calc(120 * var(--u));
+  }
+
+  .progress {
+    width: var(--u-272);
+  }
+}

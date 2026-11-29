@@ -1,0 +1,15 @@
+{
+  "id": "era-circle-button",
+  "kind": "ui",
+  "level": "atom",
+  "category": "button",
+  "name": "Era Circle Button",
+  "description": "Magnetic circular editorial CTA button with dual SVG arc stroke expansion on hover, hairline outer ring, and dual-layer vertical rolling uppercase label.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": ["gsap"],
+  "composes": [],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["button", "circle", "magnetic", "cta", "gsap", "svg-arc", "atom"]
+}

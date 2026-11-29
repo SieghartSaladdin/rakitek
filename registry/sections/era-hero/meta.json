@@ -1,0 +1,16 @@
+{
+  "id": "era-hero",
+  "kind": "section",
+  "level": "organism",
+  "category": "hero",
+  "roles": ["hero"],
+  "name": "Era Sanctuary Hero",
+  "description": "Full-bleed architectural hero with monumental uppercase serif headline, tilted calligraphic script accent, interactive day/night image switcher with animated gradient divider, pulsing architectural hotspot pins with floating tooltip cards, and magnetic circular CTA.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": ["gsap"],
+  "composes": ["ui/era-circle-button", "ui/era-rolling-link"],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["hero", "day-night", "hotspots", "editorial", "architecture", "hospitality", "organism"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "era-footer",
+  "kind": "section",
+  "level": "organism",
+  "category": "footer",
+  "roles": ["footer"],
+  "name": "Era Sanctuary Footer",
+  "description": "Full-viewport velvet-plum editorial footer featuring a centered rosette crest, monumental serif telephone headline, sales office rolling link, rotated vertical back-to-top anchor, legal bar, and studio credit mark.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": ["ui/era-rolling-link"],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["footer", "contact", "editorial", "plum", "hospitality", "organism"]
+}

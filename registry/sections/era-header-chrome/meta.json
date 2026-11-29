@@ -1,0 +1,16 @@
+{
+  "id": "era-header-chrome",
+  "kind": "section",
+  "level": "organism",
+  "category": "navbar",
+  "roles": ["navigation"],
+  "name": "Era Header Chrome",
+  "description": "Four-corner fixed editorial chrome featuring a top-left rotating circular emblem crest, top-right stacked underline and rolling links, mobile rotating-dot menu trigger, left vertical scroll progress rail, and rotated scroll cue.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": ["gsap"],
+  "composes": ["ui/era-rolling-link"],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["navbar", "header", "chrome", "scroll-rail", "rotating-badge", "editorial", "organism"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "era-sea-views-cta",
+  "kind": "section",
+  "level": "organism",
+  "category": "cta",
+  "roles": ["engagement", "contact"],
+  "name": "Era Sea Views CTA",
+  "description": "Tall atmospheric closing CTA banner pairing an editorial lead caption, monumental two-line uppercase serif headline, ultra-tracked serif sub-caption, magnetic circular CTA button, and layered full-bleed horizon photography.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": ["gsap"],
+  "composes": ["ui/era-circle-button"],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["cta", "closing", "banner", "full-bleed", "editorial", "hospitality", "organism"]
+}

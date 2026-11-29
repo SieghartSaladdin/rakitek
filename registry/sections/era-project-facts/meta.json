@@ -1,0 +1,16 @@
+{
+  "id": "era-project-facts",
+  "kind": "section",
+  "level": "organism",
+  "category": "faq",
+  "roles": ["about", "proof"],
+  "name": "Era Project Facts Accordion",
+  "description": "Centered editorial accordion on warm limestone ivory featuring a vertical hairline divider, monumental uppercase serif trigger rows with rotating plus icons, and expanding detail panels with horizontal hairline separators.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["accordion", "faq", "facts", "editorial", "minimal", "organism"]
+}

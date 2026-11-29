@@ -1,0 +1,152 @@
+.link {
+  --u: calc(1vw / 16);
+  --link-ink: var(--rk-fg);
+  --link-dur: 0.8s;
+  --link-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --t1-y: 0%;
+  --t1-o: 1;
+  --t2-y: 100%;
+  --t2-o: 0;
+  position: relative;
+  display: inline-block;
+  font-family: var(--rk-font-body);
+  font-size: 1vw;
+  line-height: 1;
+  color: var(--link-ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.4s var(--link-ease);
+}
+
+.toneOnLight {
+  --link-ink: var(--rk-fg);
+}
+
+.toneOnColor {
+  --link-ink: var(--rk-surface-elevated);
+}
+
+.toneOnDark {
+  --link-ink: var(--rk-accent-fg);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--link-ink);
+  outline-offset: 4px;
+  border-radius: var(--rk-radius-sm);
+}
+
+.tabMode {
+  opacity: 0.3;
+}
+
+.tabModeActive {
+  opacity: 1;
+}
+
+@media (min-width: 992px) {
+  .tabMode:hover {
+    opacity: 1;
+  }
+
+  .link:hover {
+    --t1-y: -100%;
+    --t1-o: 0;
+    --t2-y: 0%;
+    --t2-o: 1;
+  }
+
+  .underlineLink:hover .line {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}
+
+.track {
+  position: relative;
+  display: block;
+  overflow: clip;
+}
+
+.layerPrimary,
+.layerSecondary {
+  display: block;
+  transition:
+    transform var(--link-dur) var(--link-ease),
+    opacity var(--link-dur) var(--link-ease);
+}
+
+.layerPrimary {
+  transform: translateY(var(--t1-y));
+  opacity: var(--t1-o);
+}
+
+.layerSecondary {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  transform: translateY(var(--t2-y));
+  opacity: var(--t2-o);
+}
+
+.sizeL1 {
+  display: block;
+  font-family: var(--rk-font-body);
+  font-size: calc(11 * var(--u));
+  line-height: 145.455%;
+  letter-spacing: 0.048em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--link-ink);
+}
+
+.sizeL2 {
+  display: block;
+  font-family: var(--rk-font-body);
+  font-size: calc(9 * var(--u));
+  line-height: 133.333%;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--link-ink);
+}
+
+.sizeH6 {
+  display: block;
+  font-family: var(--rk-font-display);
+  font-size: calc(28 * var(--u));
+  line-height: 100%;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--link-ink);
+}
+
+.linesCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.lineWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--link-ink);
+  display: block;
+  transform-origin: left center;
+  transition: transform 0.6s var(--link-ease);
+}
+
+@media (max-width: 991px) {
+  .link {
+    --u: calc(1vw / 4.16);
+  }
+}

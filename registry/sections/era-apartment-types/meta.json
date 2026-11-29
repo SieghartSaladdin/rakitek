@@ -1,0 +1,16 @@
+{
+  "id": "era-apartment-types",
+  "kind": "section",
+  "level": "organism",
+  "category": "showcase",
+  "roles": ["offerings"],
+  "name": "Era Residence Types Slider",
+  "description": "Full-height architectural typology showcase slider pairing a centered 3:4 portrait frame, flanking specification columns and narrative CTA, monumental serif typology title, and synced hairline pagination.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "minimal"],
+  "recommendedStyles": ["era-sanctuary"],
+  "dependencies": [],
+  "composes": ["ui/era-pill-button", "ui/era-slider-pagination"],
+  "sourceRef": "property-hospitality/era-residence-nextjs",
+  "tags": ["slider", "typology", "offerings", "property", "showcase", "editorial", "organism"]
+}
