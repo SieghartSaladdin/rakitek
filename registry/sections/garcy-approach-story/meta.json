@@ -1,0 +1,16 @@
+{
+  "id": "garcy-approach-story",
+  "kind": "section",
+  "level": "organism",
+  "category": "story",
+  "roles": ["about", "story", "proof"],
+  "name": "Garcy Approach Story",
+  "description": "Scroll-runway scene pinned in one viewport: large manifesto copy lights up word by word, then shrinks into the corner while a pixel-revealed headline with an italic insert appears, a rotating client logo wall rises in and testimonial cards sweep across from the right.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "editorial"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": ["ui/garcy-pixel-headline", "ui/garcy-continue-arrow", "sections/garcy-client-logo-wall", "sections/garcy-testimonial-rail"],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["story", "manifesto", "scroll", "sticky", "logos", "testimonials", "organism"]
+}

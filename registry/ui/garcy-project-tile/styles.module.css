@@ -1,0 +1,118 @@
+.tile {
+  --project-scale: 1;
+  position: relative;
+  display: block;
+  width: var(--tile-width, 100%);
+  aspect-ratio: 458 / 498;
+  overflow: hidden;
+  font: 400 16px/normal var(--rk-font-body);
+  color: var(--rk-fg);
+  text-decoration: none;
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--rk-highlight);
+  outline-offset: -4px;
+}
+
+.rail {
+  border-radius: 16px;
+}
+
+.rail::after {
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--rk-bg) 60%, transparent));
+}
+
+.dome {
+  border-radius: calc(16.554px * var(--project-scale));
+  background: color-mix(in srgb, var(--rk-surface) 70%, var(--rk-surface-elevated));
+  backface-visibility: hidden;
+}
+
+.dome::after {
+  inset: 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--rk-surface-elevated) 0%, transparent), color-mix(in srgb, var(--rk-bg) 60%, transparent));
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.dome .image {
+  position: absolute;
+  inset: 0;
+}
+
+.caption {
+  position: absolute;
+  right: 20px;
+  bottom: 22px;
+  left: 20px;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.dome .caption {
+  right: calc(20px * var(--project-scale));
+  bottom: calc(20px * var(--project-scale));
+  left: calc(20px * var(--project-scale));
+}
+
+.name {
+  margin: 0;
+  font: 500 24px/1 var(--rk-font-body);
+  letter-spacing: -0.04em;
+  color: var(--rk-fg);
+}
+
+.dome .name {
+  font-size: calc(24px * var(--project-scale));
+  line-height: 1.1;
+}
+
+.services {
+  flex-shrink: 0;
+  margin: 0;
+  font: 400 10px/1 var(--rk-font-mono);
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--rk-fg);
+}
+
+.rail .services {
+  flex-shrink: 1;
+}
+
+.dome .services {
+  font-size: calc(10px * var(--project-scale));
+  color: color-mix(in srgb, var(--rk-fg) 81%, var(--rk-bg));
+}
+
+.services span {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .rail .name {
+    font-size: 22px;
+  }
+
+  .rail .services {
+    font-size: 8px;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "garcy-glass-noir",
+  "name": "Garcy Glass Noir",
+  "vibe": "cinematic",
+  "description": "Near-black rounded stage framed by a 4px paper bezel, frosted smoked-glass trays and cards, a single acid-yellow highlight for keys and hover pulses, soft geometric grotesk body, compact grotesk mono microcopy, and an italic display serif dropped into uppercase headlines.",
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "fonts": {
+    "display": "'Figtree', Arial, sans-serif",
+    "body": "'Figtree', Arial, sans-serif",
+    "mono": "'Geist Mono', 'SFMono-Regular', Consolas, monospace",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap"
+  },
+  "palettePreview": {
+    "bg": "#080808",
+    "surface": "#1C1C1C",
+    "fg": "#FFFFFF",
+    "accent": "#F3FF47"
+  },
+  "tags": ["dark", "glass", "agency", "studio", "portfolio", "cinematic", "pixel", "acid-yellow"]
+}

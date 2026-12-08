@@ -1,0 +1,15 @@
+{
+  "id": "garcy-stage-shell",
+  "kind": "template",
+  "level": "template",
+  "category": "layout",
+  "name": "Garcy Stage Shell",
+  "description": "Layout shell for an immersive studio site: a 4px paper bezel around one fixed, rounded, clipped near-black stage where full-screen scenes stack, a chrome layer over every scene, an overlay slot for dialogs outside the clip, a skip link, and a scroll mode where the rounded surface grows with long pages.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["template", "layout", "stage", "shell", "immersive", "single-screen"]
+}

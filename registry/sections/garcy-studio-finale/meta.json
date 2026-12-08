@@ -1,0 +1,16 @@
+{
+  "id": "garcy-studio-finale",
+  "kind": "section",
+  "level": "organism",
+  "category": "about",
+  "roles": ["about", "contact", "footer"],
+  "name": "Garcy Studio Finale",
+  "description": "Closing studio scene: muted manifesto copy ending in a white call line, a compact uppercase title with an italic accent word, a giant slowly rotating ring-text badge rising from the bottom, studio address and copyright, and a draggable strip of team portraits that resolve out of pixels with black name labels.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "editorial"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["about", "team", "contact", "footer", "badge", "pixel", "organism"]
+}

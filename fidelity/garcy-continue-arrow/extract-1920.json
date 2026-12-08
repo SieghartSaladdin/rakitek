@@ -1,0 +1,37 @@
+{
+  "normalized": true,
+  "viewport": {
+    "width": 1920,
+    "height": 980
+  },
+  "url": "http://localhost:3085/preview/ui/garcy-continue-arrow",
+  "elements": {
+    "arrow": {
+      "selector": "[data-rk-preview-stage] [class*='__arrow']",
+      "x": 942,
+      "y": 472,
+      "width": 36,
+      "height": 36,
+      "fontFamily": "Figtree",
+      "fontRendered": "Figtree",
+      "fontSize": 16,
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "color": "color(srgb 0.728784 0.728784 0.728784)",
+      "backgroundColor": "color(srgb 1 1 1 / 0.094)",
+      "paddingTop": 1,
+      "paddingRight": 6,
+      "paddingBottom": 1,
+      "paddingLeft": 6,
+      "borderTop": "0px color(srgb 0.728784 0.728784 0.728784)",
+      "borderBottom": "0px color(srgb 0.728784 0.728784 0.728784)",
+      "borderRadius": "50%",
+      "gap": "normal",
+      "display": "block",
+      "visible": true,
+      "text": "↓"
+    }
+  }
+}

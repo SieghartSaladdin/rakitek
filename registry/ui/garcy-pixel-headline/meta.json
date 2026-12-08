@@ -1,0 +1,15 @@
+{
+  "id": "garcy-pixel-headline",
+  "kind": "ui",
+  "level": "atom",
+  "category": "typography",
+  "name": "Garcy Pixel Headline",
+  "description": "Compact uppercase stacked headline that rasterises its own laid-out words to canvas and reveals them through 8, 4 and 2 px noise cells, then folds an italic serif word into the line with a 3D flip; hovering hides the word and leaving replays the reveal.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "editorial"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["headline", "typography", "canvas", "pixel", "reveal", "italic", "atom"]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "garcy-project-tile",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "card",
+  "name": "Garcy Project Tile",
+  "description": "Full-bleed 458:498 portfolio tile with a darkening gradient, project name in tight grotesk and stacked mono service tags aligned bottom-right; flat rail variant or scale-aware dome variant for warped galleries.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "editorial"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["card", "project", "portfolio", "gallery", "image", "molecule"]
+}

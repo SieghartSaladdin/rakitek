@@ -1,0 +1,237 @@
+.blocks {
+  margin: 0 4px 4px;
+  padding-bottom: 0.1px;
+  font: 400 16px/normal var(--rk-font-body);
+  color: var(--rk-fg-muted);
+  background: var(--rk-paper, var(--rk-fg));
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.text-left {
+  grid-template-columns: 614fr 810fr;
+}
+
+.text-right {
+  grid-template-columns: 810fr 614fr;
+}
+
+.row:not(.portraits) {
+  aspect-ratio: 1432 / 606;
+}
+
+.compact.compact {
+  aspect-ratio: 1432 / 458;
+}
+
+.even,
+.portraits {
+  grid-template-columns: 1fr 1fr;
+}
+
+.block {
+  position: relative;
+  margin: 4px 0 0;
+  overflow: hidden;
+  border-radius: var(--rk-radius-md);
+  visibility: hidden;
+}
+
+.block[data-revealed] {
+  visibility: visible;
+}
+
+.row .block {
+  margin: 0;
+}
+
+.wide {
+  aspect-ratio: 1432 / 809;
+}
+
+.wide:empty {
+  background: var(--rk-surface-elevated);
+}
+
+.row:not(.portraits) .wide {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.portraits .block {
+  aspect-ratio: 713.604 / 955.837;
+}
+
+.block > img,
+.block > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  border-radius: var(--rk-radius-lg);
+  background: var(--rk-surface);
+}
+
+.panel p {
+  align-self: flex-end;
+  max-width: 289px;
+  margin: 0;
+  font: 500 14px/1 var(--rk-font-body);
+  letter-spacing: -0.04em;
+  white-space: pre-line;
+}
+
+.panel h2 {
+  max-width: 353px;
+  margin: 0;
+  font: 600 24px/1 var(--rk-font-display);
+  letter-spacing: -0.06em;
+  text-transform: var(--rk-display-transform);
+  white-space: pre-line;
+  color: var(--rk-fg);
+}
+
+.panelLight {
+  justify-content: center;
+  color: color-mix(in srgb, var(--rk-fg) 36%, var(--rk-bg));
+  background: transparent;
+}
+
+.paragraph {
+  box-sizing: border-box;
+  min-height: 514px;
+  padding: 112px 58px;
+  color: color-mix(in srgb, var(--rk-fg) 36%, var(--rk-bg));
+}
+
+.paragraph p,
+.footerCopy > p {
+  max-width: 639px;
+  margin: 0;
+  font: 500 32px/1 var(--rk-font-body);
+  letter-spacing: -0.04em;
+  white-space: pre-line;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding: 112px 58px 100px;
+  color: color-mix(in srgb, var(--rk-fg) 36%, var(--rk-bg));
+}
+
+.return {
+  display: flex;
+  align-items: center;
+  gap: 15.369px;
+  width: fit-content;
+  margin-top: 70px;
+  padding: 21.517px 24.591px;
+  border-radius: 26.42px;
+  font: 500 16.906px/normal var(--rk-font-body);
+  color: var(--rk-fg);
+  text-decoration: none;
+  background: color-mix(in srgb, color-mix(in srgb, var(--rk-fg) 23%, var(--rk-bg)) 60%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.return svg {
+  flex: none;
+  transform: scaleX(-1);
+}
+
+.return:hover,
+.return:focus-visible {
+  color: var(--rk-accent-fg);
+  background: var(--rk-highlight);
+}
+
+.return:focus-visible {
+  outline: 2px solid var(--rk-accent);
+  outline-offset: 4px;
+}
+
+.meta,
+.creditList {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  column-gap: 52px;
+  margin: 0;
+  font: 400 10px/normal var(--rk-font-mono);
+  text-transform: uppercase;
+}
+
+.meta dt,
+.meta dd,
+.creditList dt,
+.creditList dd {
+  margin: 0;
+}
+
+.credits {
+  margin-top: 40px;
+  font: 400 10px/normal var(--rk-font-mono);
+  text-transform: uppercase;
+}
+
+.credits h2 {
+  margin: 0 0 16px;
+  font: inherit;
+  color: color-mix(in srgb, var(--rk-fg) 15%, var(--rk-bg));
+}
+
+.creditList {
+  grid-template-columns: minmax(100px, auto) 1fr;
+  column-gap: 24px;
+}
+
+@media (max-width: 700px) {
+  .row,
+  .portraits {
+    grid-template-columns: 1fr;
+  }
+
+  .row:not(.portraits) {
+    aspect-ratio: auto;
+  }
+
+  .row:not(.portraits) .wide {
+    aspect-ratio: 1432 / 809;
+  }
+
+  .panel {
+    gap: 48px;
+    min-height: 380px;
+    padding: 24px;
+  }
+
+  .paragraph {
+    min-height: 0;
+    padding: 65px 24px;
+  }
+
+  .paragraph p,
+  .footerCopy > p {
+    font-size: 25px;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 65px 24px;
+  }
+}

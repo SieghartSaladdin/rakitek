@@ -1,0 +1,78 @@
+.shell {
+  position: relative;
+  min-height: 100dvh;
+  font: 400 16px/normal var(--rk-font-body);
+  color: var(--rk-fg);
+  background: var(--rk-paper, var(--rk-fg));
+}
+
+.stage {
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--rk-radius-lg);
+  background: var(--rk-bg);
+}
+
+.modeStage {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.modeStage > .stage {
+  position: fixed;
+  inset: 4px;
+}
+
+.modeStage .scenes {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.modeScroll > .stage {
+  position: relative;
+  min-height: calc(100dvh - 8px);
+  margin: 4px;
+  background: linear-gradient(110deg, var(--rk-surface-elevated), var(--rk-bg) 94%);
+}
+
+.modeScroll .scenes {
+  display: block;
+}
+
+.chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.modeScroll .chrome {
+  position: fixed;
+  inset: 4px;
+}
+
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 40;
+  padding: 10px 14px;
+  border-radius: var(--rk-radius-sm);
+  font: 500 13px/1 var(--rk-font-body);
+  color: var(--rk-accent-fg);
+  background: var(--rk-accent);
+  text-decoration: none;
+}
+
+.skip:focus-visible {
+  top: 10px;
+  outline: 2px solid var(--rk-fg);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .stage {
+    border-radius: 16px;
+  }
+}

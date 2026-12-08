@@ -1,0 +1,25 @@
+[data-rk-style="garcy-glass-noir"] {
+  --rk-bg: #080808;
+  --rk-surface: #1c1c1c;
+  --rk-surface-elevated: #272727;
+  --rk-fg: #ffffff;
+  --rk-fg-muted: #9d9d9d;
+  --rk-accent: #f3ff47;
+  --rk-accent-fg: #111111;
+  --rk-highlight: #ffff40;
+  --rk-border: rgba(255, 255, 255, 0.15);
+  --rk-border-strong: rgba(255, 255, 255, 0.65);
+  --rk-paper: #fafafa;
+  --rk-font-display: "Figtree", Arial, sans-serif;
+  --rk-font-body: "Figtree", Arial, sans-serif;
+  --rk-font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  --rk-font-accent: "Newsreader", Georgia, serif;
+  --rk-display-transform: uppercase;
+  --rk-display-tracking: -0.06em;
+  --rk-radius-sm: 8px;
+  --rk-radius-md: 12px;
+  --rk-radius-lg: 20px;
+  --rk-radius-pill: 17.19px;
+  --rk-shadow: inset 0 0 0 0.7px rgba(255, 255, 255, 0.145), inset 0 1px 0 rgba(255, 255, 255, 0.086), 0 12px 30px rgba(0, 0, 0, 0.08);
+  --rk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,98 @@
+.title {
+  position: relative;
+  width: var(--headline-width, 230px);
+  max-width: 100%;
+  margin: 0;
+  font: 600 24.615px/0.9 var(--rk-font-display);
+  letter-spacing: -1.4769px;
+  text-transform: var(--rk-display-transform);
+  text-align: center;
+  color: color-mix(in srgb, var(--rk-fg) 92%, var(--rk-bg));
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--rk-bg) 27%, transparent);
+  perspective: 500px;
+  font-synthesis: none;
+}
+
+.words {
+  display: block;
+  opacity: 0;
+}
+
+.line {
+  display: block;
+}
+
+.insertLine {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+}
+
+.insertLine > span {
+  white-space: nowrap;
+}
+
+.insert {
+  display: inline-block;
+  max-width: 0;
+  margin-right: 0;
+  font-family: var(--rk-font-accent, var(--rk-font-display));
+  font-weight: 600;
+  font-style: italic;
+  text-transform: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(16px) rotateX(-100deg);
+  transform-origin: center bottom;
+  transition:
+    max-width 650ms var(--rk-ease),
+    margin 650ms ease,
+    opacity 650ms ease,
+    transform 850ms var(--rk-ease);
+}
+
+.afterBefore .insert {
+  margin-left: 0;
+}
+
+.afterBefore .after {
+  margin-left: 5px;
+}
+
+.pixels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 8px);
+  pointer-events: none;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+
+.phasePixels .pixels {
+  opacity: 1;
+}
+
+.phaseText .words,
+.phaseInsert .words {
+  opacity: 1;
+}
+
+.phaseInsert .insert {
+  max-width: var(--insert-width, 34px);
+  margin-right: 4px;
+  opacity: 1;
+  transform: none;
+}
+
+.phaseInsert .afterBefore .insert {
+  margin-right: 0;
+  margin-left: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insert {
+    transition: none;
+  }
+}

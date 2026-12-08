@@ -1,0 +1,15 @@
+{
+  "id": "garcy-notification-card",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "card",
+  "name": "Garcy Notification Card",
+  "description": "Phone-style frosted message notification with a rounded portrait, mono uppercase sender and timestamp row, and a large tight-tracked message; stacked depths turn into darker empty glass slabs.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["card", "notification", "message", "glass", "social-proof", "molecule"]
+}

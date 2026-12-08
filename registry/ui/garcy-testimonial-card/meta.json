@@ -1,0 +1,15 @@
+{
+  "id": "garcy-testimonial-card",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "card",
+  "name": "Garcy Testimonial Card",
+  "description": "Portrait 331x361 testimonial card in two modes: frosted glass quote with uppercase headline, small quote, mono service tags and person chip, or muted looping video with a dither veil and a play chip that opens a fullscreen player dialog.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": ["ui/garcy-person-chip"],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["card", "testimonial", "quote", "video", "glass", "molecule"]
+}

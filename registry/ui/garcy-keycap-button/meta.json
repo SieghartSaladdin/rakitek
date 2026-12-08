@@ -1,0 +1,15 @@
+{
+  "id": "garcy-keycap-button",
+  "kind": "ui",
+  "level": "atom",
+  "category": "button",
+  "name": "Garcy Keycap Button",
+  "description": "Square keyboard-key button in four variants: modifier shortcut (ctrl K or command glyph detected per platform), bottom-left esc legend, acid-yellow accent key, and dark icon key, all with the pixel pulse into a lit state.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["button", "keycap", "shortcut", "command-k", "pixel-hover", "atom"]
+}

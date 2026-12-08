@@ -1,0 +1,139 @@
+.key {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 45.925px;
+  height: 45.702px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rk-radius-sm);
+  font: 400 16px/normal var(--rk-font-body);
+  color: color-mix(in srgb, var(--rk-fg) 72%, var(--rk-bg));
+  background: color-mix(in srgb, var(--rk-bg) 20%, black);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:disabled {
+  cursor: default;
+}
+
+.key:focus-visible {
+  outline: 2px solid var(--rk-accent);
+  outline-offset: 6px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 4.5px;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.command {
+  display: block;
+  width: 11.068px;
+  height: 11.045px;
+}
+
+.escape {
+  display: block;
+  padding: 23px 0 0 7px;
+  font: 500 14.031px/18px var(--rk-font-body);
+  letter-spacing: normal;
+  text-align: left;
+  color: color-mix(in srgb, var(--rk-fg) 53%, var(--rk-bg));
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.shortcut {
+  text-align: center;
+}
+
+.icon,
+.accent {
+  display: block;
+  overflow: hidden;
+  font-size: 16px;
+  letter-spacing: normal;
+  color: var(--rk-fg);
+}
+
+.icon {
+  background: transparent;
+}
+
+.icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--rk-bg) 20%, black);
+}
+
+.accent {
+  width: 44px;
+  height: 45px;
+  overflow: visible;
+  background: var(--rk-accent);
+}
+
+.glyph {
+  display: block;
+}
+
+.accent .glyph,
+.icon .glyph {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: color-mix(in srgb, var(--rk-fg) 72%, var(--rk-bg));
+}
+
+.accent .glyph {
+  color: var(--rk-accent-fg);
+}
+
+.lit .glyph {
+  color: var(--rk-accent-fg);
+}
+
+.pixels {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--rk-highlight);
+  border: 0 solid var(--rk-accent-fg);
+}
+
+.accent .pixels {
+  color: var(--rk-fg);
+}
+
+.pulsing .pixels {
+  opacity: 1;
+}
+
+.lit,
+.icon.lit::before {
+  background: var(--rk-highlight);
+  color: var(--rk-accent-fg);
+}
+
+.accent.lit,
+.escape.lit {
+  background: var(--rk-fg);
+  color: var(--rk-accent-fg);
+}

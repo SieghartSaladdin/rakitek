@@ -1,0 +1,15 @@
+{
+  "id": "garcy-command-palette",
+  "kind": "ui",
+  "level": "organism",
+  "category": "modal",
+  "name": "Garcy Command Palette",
+  "description": "Ctrl/Command+K search dialog: a joined frosted glass window with typed-in placeholder, filter chips, keyboard-driven result list with a gliding selection glow and Enter keycap, TV-interference open, an esc keycap close, and a 3D floppy disk below that pixel-dissolves while typing.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": ["ui/garcy-floppy-disk", "ui/garcy-keycap-button"],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["modal", "command-palette", "search", "command-k", "glass", "keyboard", "organism"]
+}

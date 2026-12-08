@@ -1,0 +1,16 @@
+{
+  "id": "garcy-tornado-gallery",
+  "kind": "section",
+  "level": "organism",
+  "category": "gallery",
+  "roles": ["offerings", "hero"],
+  "name": "Garcy Tornado Gallery",
+  "description": "Pitch-black CSS 3D scene where project images fly up from below, assemble into a slowly rotating helix around a pixel-revealed headline, and respond to drag (yaw, tilt, pan), horizontal wheel and arrow keys, with an explore hint and a continue arrow that unlocks once the scene has formed.",
+  "styling": "css-modules",
+  "vibes": ["cinematic"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": ["ui/garcy-pixel-headline", "ui/garcy-continue-arrow"],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["gallery", "3d", "css-3d", "helix", "drag", "portfolio", "organism"]
+}

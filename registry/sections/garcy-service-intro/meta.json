@@ -1,0 +1,16 @@
+{
+  "id": "garcy-service-intro",
+  "kind": "section",
+  "level": "organism",
+  "category": "hero",
+  "roles": ["hero", "offerings"],
+  "name": "Garcy Service Intro",
+  "description": "Service landing opener on a dark diagonal gradient: mono eyebrow and a narrow muted lead column on the left, then a compact centred uppercase headline with an italic serif accent word, fading in on view.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "editorial"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["hero", "service", "landing", "intro", "editorial", "organism"]
+}
