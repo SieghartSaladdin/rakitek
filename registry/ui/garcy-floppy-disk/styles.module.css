@@ -1,0 +1,155 @@
+.stage {
+  --u: 1px;
+  position: relative;
+  width: calc(280 * var(--u));
+  height: calc(292 * var(--u));
+  perspective: 1000px;
+  color: color-mix(in srgb, var(--rk-fg) 85%, var(--rk-bg));
+  transition: opacity 0.48s;
+}
+
+.isHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.grip {
+  position: relative;
+  display: block;
+  width: calc(280 * var(--u));
+  height: calc(292 * var(--u));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform-style: preserve-3d;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 0.45s var(--rk-ease), translate 0.45s var(--rk-ease);
+}
+
+.grip:hover {
+  translate: 0 -8px;
+}
+
+.grip[data-dragging] {
+  cursor: grabbing;
+  transition: none;
+}
+
+.grip:focus-visible {
+  outline: 2px solid var(--rk-accent);
+  outline-offset: 12px;
+}
+
+.model {
+  --disk: color-mix(in srgb, var(--rk-surface-elevated) 92%, var(--rk-bg));
+  --disk-edge: color-mix(in srgb, var(--rk-surface) 55%, var(--rk-bg));
+  --light: var(--rk-accent);
+  --label-ink: color-mix(in srgb, var(--rk-accent-fg) 70%, var(--rk-surface-elevated));
+  position: relative;
+  display: block;
+  width: calc(280 * var(--u));
+  height: calc(292 * var(--u));
+  transform: rotateX(-7deg) rotateY(-10deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transition: transform 0.8s var(--rk-ease);
+}
+
+.paper {
+  --disk: color-mix(in srgb, var(--rk-fg) 86%, var(--rk-bg));
+  --disk-edge: color-mix(in srgb, var(--rk-fg) 54%, var(--rk-bg));
+  --light: var(--rk-highlight);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: calc(8 * var(--u));
+  backface-visibility: hidden;
+}
+
+.front {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--rk-fg) 9%, transparent), transparent 34%), var(--disk);
+  border: 1px solid color-mix(in srgb, var(--rk-fg) 19%, transparent);
+  transform: translateZ(calc(8 * var(--u)));
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 0 0 calc(3 * var(--u)) color-mix(in srgb, var(--rk-fg) 3%, transparent),
+    inset 0 -2px 0 color-mix(in srgb, var(--rk-bg) 40%, transparent);
+}
+
+.back {
+  background: var(--disk);
+  transform: rotateY(180deg) translateZ(calc(8 * var(--u)));
+  box-shadow: inset 0 0 0 calc(4 * var(--u)) color-mix(in srgb, var(--rk-bg) 20%, transparent);
+}
+
+.edge {
+  position: absolute;
+  display: block;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--rk-fg) 12%, transparent), color-mix(in srgb, var(--rk-bg) 13%, transparent) 35%, color-mix(in srgb, var(--rk-bg) 44%, transparent) 48%, color-mix(in srgb, var(--rk-fg) 9%, transparent) 52%, color-mix(in srgb, var(--rk-bg) 13%, transparent)),
+    var(--disk-edge);
+  backface-visibility: hidden;
+}
+
+.edgeLeft,
+.edgeRight {
+  top: calc(6 * var(--u));
+  left: calc(132 * var(--u));
+  width: calc(16 * var(--u));
+  height: calc(280 * var(--u));
+}
+
+.edgeLeft {
+  transform: translateX(calc(-140 * var(--u))) rotateY(-90deg);
+}
+
+.edgeRight {
+  transform: translateX(calc(140 * var(--u))) rotateY(90deg);
+}
+
+.edgeTop,
+.edgeBottom {
+  top: calc(138 * var(--u));
+  left: calc(6 * var(--u));
+  width: calc(268 * var(--u));
+  height: calc(16 * var(--u));
+}
+
+.edgeTop {
+  transform: translateY(calc(-146 * var(--u))) rotateX(90deg);
+}
+
+.edgeBottom {
+  transform: translateY(calc(146 * var(--u))) rotateX(-90deg);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--rk-bg) 60%, transparent), transparent), var(--disk-edge);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--light) 30%, transparent);
+}
+
+.hub {
+  position: absolute;
+  top: 34%;
+  left: 32.5%;
+  width: 35%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--rk-surface) 12%, color-mix(in srgb, var(--rk-fg) 63%, var(--rk-bg)) 13% 40%, color-mix(in srgb, var(--rk-fg) 32%, var(--rk-bg)) 41% 44%, color-mix(in srgb, var(--rk-fg) 77%, var(--rk-bg)) 45% 60%, var(--rk-bg) 61%);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--rk-bg) 20%, transparent);
+}
+
+.groove {
+  position: absolute;
+  inset: 15% 8%;
+  border: 2px solid color-mix(in srgb, var(--rk-bg) 20%, transparent);
+  border-radius: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grip,
+  .model {
+    transition: none;
+  }
+}

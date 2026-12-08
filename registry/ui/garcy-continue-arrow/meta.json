@@ -1,0 +1,15 @@
+{
+  "id": "garcy-continue-arrow",
+  "kind": "ui",
+  "level": "atom",
+  "category": "button",
+  "name": "Garcy Continue Arrow",
+  "description": "Round smoked scene-continue button that stays invisible until its scene is ready, then materialises a canvas-drawn down arrow coarse-to-fine, bounces in, and floats gently.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["button", "scroll-cue", "continue", "canvas", "pixel", "atom"]
+}

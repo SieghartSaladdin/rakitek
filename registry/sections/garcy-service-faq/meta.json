@@ -1,0 +1,16 @@
+{
+  "id": "garcy-service-faq",
+  "kind": "section",
+  "level": "organism",
+  "category": "faq",
+  "roles": ["engagement"],
+  "name": "Garcy Service FAQ",
+  "description": "Quiet native-details FAQ in a centred 900px column: compact uppercase title, hairline-ruled questions in muted grotesk that flash acid yellow on hover, and short muted answers.",
+  "styling": "css-modules",
+  "vibes": ["minimal", "cinematic"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["faq", "accordion", "details", "service", "organism"]
+}

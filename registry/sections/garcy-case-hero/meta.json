@@ -1,0 +1,16 @@
+{
+  "id": "garcy-case-hero",
+  "kind": "section",
+  "level": "organism",
+  "category": "hero",
+  "roles": ["hero", "about"],
+  "name": "Garcy Case Hero",
+  "description": "Case-study opening screen split into rounded blocks on a paper ground: a tall cover image or video on the left, a black description panel with intro, mono fact list and two-tone title on the right, a brand-colour logo panel beneath it, and a frosted Back pill.",
+  "styling": "css-modules",
+  "vibes": ["editorial", "cinematic"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["hero", "case-study", "split", "portfolio", "facts", "organism"]
+}

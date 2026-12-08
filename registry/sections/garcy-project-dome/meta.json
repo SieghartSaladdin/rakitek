@@ -1,0 +1,16 @@
+{
+  "id": "garcy-project-dome",
+  "kind": "section",
+  "level": "organism",
+  "category": "gallery",
+  "roles": ["offerings"],
+  "name": "Garcy Project Dome",
+  "description": "Infinite project gallery projected through a barrel warp: a wrapped, staggered grid of tiles pans by drag, wheel or arrow keys, tiles fly in from the edges, the cursor pushes nearby tiles apart like a lens, and frosted Back and Continue controls sit centred at the bottom.",
+  "styling": "css-modules",
+  "vibes": ["cinematic"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": ["ui/garcy-project-tile", "ui/garcy-glass-button"],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["gallery", "portfolio", "infinite", "warp", "matrix3d", "drag", "organism"]
+}

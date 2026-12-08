@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T12:55:06.910Z",
+  "generatedAt": "2026-12-08T06:33:57.187Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -113,6 +113,36 @@
         "light"
       ],
       "tokensPath": "registry/styles/foundation-stone/tokens.css"
+    },
+    {
+      "id": "garcy-glass-noir",
+      "name": "Garcy Glass Noir",
+      "vibe": "cinematic",
+      "description": "Near-black rounded stage framed by a 4px paper bezel, frosted smoked-glass trays and cards, a single acid-yellow highlight for keys and hover pulses, soft geometric grotesk body, compact grotesk mono microcopy, and an italic display serif dropped into uppercase headlines.",
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "fonts": {
+        "display": "'Figtree', Arial, sans-serif",
+        "body": "'Figtree', Arial, sans-serif",
+        "mono": "'Geist Mono', 'SFMono-Regular', Consolas, monospace",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap"
+      },
+      "palettePreview": {
+        "bg": "#080808",
+        "surface": "#1C1C1C",
+        "fg": "#FFFFFF",
+        "accent": "#F3FF47"
+      },
+      "tags": [
+        "dark",
+        "glass",
+        "agency",
+        "studio",
+        "portfolio",
+        "cinematic",
+        "pixel",
+        "acid-yellow"
+      ],
+      "tokensPath": "registry/styles/garcy-glass-noir/tokens.css"
     },
     {
       "id": "kinetic-obsidian",
@@ -977,6 +1007,460 @@
           "path": "registry/ui/fullscreen-search-overlay/date-range-calendar.tsx"
         }
       ]
+    },
+    {
+      "id": "garcy-command-bar",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "navigation",
+      "roles": [],
+      "name": "Garcy Command Bar",
+      "description": "Frosted glass key tray holding an acid-yellow menu key, a ctrl/command K search shortcut key and a mail key, with a global Ctrl/Command+K listener that opens search.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-keycap-button"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "navigation",
+        "command-k",
+        "shortcut",
+        "glass",
+        "header",
+        "molecule"
+      ],
+      "componentPath": "registry/ui/garcy-command-bar/component.tsx",
+      "previewPath": "registry/ui/garcy-command-bar/preview.tsx",
+      "stylesPath": "registry/ui/garcy-command-bar/styles.module.css"
+    },
+    {
+      "id": "garcy-command-palette",
+      "kind": "ui",
+      "level": "organism",
+      "category": "modal",
+      "roles": [],
+      "name": "Garcy Command Palette",
+      "description": "Ctrl/Command+K search dialog: a joined frosted glass window with typed-in placeholder, filter chips, keyboard-driven result list with a gliding selection glow and Enter keycap, TV-interference open, an esc keycap close, and a 3D floppy disk below that pixel-dissolves while typing.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-floppy-disk",
+        "ui/garcy-keycap-button"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "modal",
+        "command-palette",
+        "search",
+        "command-k",
+        "glass",
+        "keyboard",
+        "organism"
+      ],
+      "componentPath": "registry/ui/garcy-command-palette/component.tsx",
+      "previewPath": "registry/ui/garcy-command-palette/preview.tsx",
+      "stylesPath": "registry/ui/garcy-command-palette/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "results.module.css",
+          "path": "registry/ui/garcy-command-palette/results.module.css"
+        },
+        {
+          "name": "search.ts",
+          "path": "registry/ui/garcy-command-palette/search.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-contact-window",
+      "kind": "ui",
+      "level": "organism",
+      "category": "modal",
+      "roles": [],
+      "name": "Garcy Contact Window",
+      "description": "Five-step frosted glass project enquiry dialog: details with icon fields and a book-a-call link, service picker with gliding selection, three-stop budget slider pill, optional project note, and a success step whose check mark resolves out of canvas pixels.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-glass-button",
+        "ui/garcy-keycap-button"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "modal",
+        "contact",
+        "form",
+        "multi-step",
+        "budget",
+        "glass",
+        "organism"
+      ],
+      "componentPath": "registry/ui/garcy-contact-window/component.tsx",
+      "previewPath": "registry/ui/garcy-contact-window/preview.tsx",
+      "stylesPath": "registry/ui/garcy-contact-window/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "budget.module.css",
+          "path": "registry/ui/garcy-contact-window/budget.module.css"
+        },
+        {
+          "name": "outcome.module.css",
+          "path": "registry/ui/garcy-contact-window/outcome.module.css"
+        },
+        {
+          "name": "steps.module.css",
+          "path": "registry/ui/garcy-contact-window/steps.module.css"
+        },
+        {
+          "name": "steps.tsx",
+          "path": "registry/ui/garcy-contact-window/steps.tsx"
+        },
+        {
+          "name": "success-mark.tsx",
+          "path": "registry/ui/garcy-contact-window/success-mark.tsx"
+        },
+        {
+          "name": "types.ts",
+          "path": "registry/ui/garcy-contact-window/types.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-continue-arrow",
+      "kind": "ui",
+      "level": "atom",
+      "category": "button",
+      "roles": [],
+      "name": "Garcy Continue Arrow",
+      "description": "Round smoked scene-continue button that stays invisible until its scene is ready, then materialises a canvas-drawn down arrow coarse-to-fine, bounces in, and floats gently.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "button",
+        "scroll-cue",
+        "continue",
+        "canvas",
+        "pixel",
+        "atom"
+      ],
+      "componentPath": "registry/ui/garcy-continue-arrow/component.tsx",
+      "previewPath": "registry/ui/garcy-continue-arrow/preview.tsx",
+      "stylesPath": "registry/ui/garcy-continue-arrow/styles.module.css"
+    },
+    {
+      "id": "garcy-floppy-disk",
+      "kind": "ui",
+      "level": "atom",
+      "category": "illustration",
+      "roles": [],
+      "name": "Garcy Floppy Disk",
+      "description": "Solid CSS 3D floppy disk with real edges, metal shutter, hub, embossed letter and editable label, tilted in perspective, drag- or arrow-key-rotatable, with an analog glitch on hover and a 16px cell pixel dissolve when hidden.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "tactile"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "3d",
+        "css-3d",
+        "floppy",
+        "object",
+        "drag",
+        "pixel",
+        "atom"
+      ],
+      "componentPath": "registry/ui/garcy-floppy-disk/component.tsx",
+      "previewPath": "registry/ui/garcy-floppy-disk/preview.tsx",
+      "stylesPath": "registry/ui/garcy-floppy-disk/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "label.module.css",
+          "path": "registry/ui/garcy-floppy-disk/label.module.css"
+        },
+        {
+          "name": "pixel-mask.ts",
+          "path": "registry/ui/garcy-floppy-disk/pixel-mask.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-glass-button",
+      "kind": "ui",
+      "level": "atom",
+      "category": "button",
+      "roles": [],
+      "name": "Garcy Glass Button",
+      "description": "Frosted smoked-glass pill button with circled arrow or calendar glyph, optional Enter keycap, five glass tones, and a hover/focus pixel pulse that mosaics the control into its acid-yellow lit state.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "button",
+        "glass",
+        "pill",
+        "pixel-hover",
+        "canvas",
+        "atom"
+      ],
+      "componentPath": "registry/ui/garcy-glass-button/component.tsx",
+      "previewPath": "registry/ui/garcy-glass-button/preview.tsx",
+      "stylesPath": "registry/ui/garcy-glass-button/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "pixel-pulse.ts",
+          "path": "registry/ui/garcy-glass-button/pixel-pulse.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-keycap-button",
+      "kind": "ui",
+      "level": "atom",
+      "category": "button",
+      "roles": [],
+      "name": "Garcy Keycap Button",
+      "description": "Square keyboard-key button in four variants: modifier shortcut (ctrl K or command glyph detected per platform), bottom-left esc legend, acid-yellow accent key, and dark icon key, all with the pixel pulse into a lit state.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "button",
+        "keycap",
+        "shortcut",
+        "command-k",
+        "pixel-hover",
+        "atom"
+      ],
+      "componentPath": "registry/ui/garcy-keycap-button/component.tsx",
+      "previewPath": "registry/ui/garcy-keycap-button/preview.tsx",
+      "stylesPath": "registry/ui/garcy-keycap-button/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "glyphs.tsx",
+          "path": "registry/ui/garcy-keycap-button/glyphs.tsx"
+        },
+        {
+          "name": "pixel-pulse.ts",
+          "path": "registry/ui/garcy-keycap-button/pixel-pulse.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-notification-card",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "card",
+      "roles": [],
+      "name": "Garcy Notification Card",
+      "description": "Phone-style frosted message notification with a rounded portrait, mono uppercase sender and timestamp row, and a large tight-tracked message; stacked depths turn into darker empty glass slabs.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "card",
+        "notification",
+        "message",
+        "glass",
+        "social-proof",
+        "molecule"
+      ],
+      "componentPath": "registry/ui/garcy-notification-card/component.tsx",
+      "previewPath": "registry/ui/garcy-notification-card/preview.tsx",
+      "stylesPath": "registry/ui/garcy-notification-card/styles.module.css"
+    },
+    {
+      "id": "garcy-person-chip",
+      "kind": "ui",
+      "level": "atom",
+      "category": "badge",
+      "roles": [],
+      "name": "Garcy Person Chip",
+      "description": "Compact black attribution pill pairing a 45px rounded portrait or white play key with stacked name, role and company in micro grotesk, used to sign quotes and video testimonials.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "badge",
+        "attribution",
+        "avatar",
+        "testimonial",
+        "video",
+        "atom"
+      ],
+      "componentPath": "registry/ui/garcy-person-chip/component.tsx",
+      "previewPath": "registry/ui/garcy-person-chip/preview.tsx",
+      "stylesPath": "registry/ui/garcy-person-chip/styles.module.css"
+    },
+    {
+      "id": "garcy-pixel-headline",
+      "kind": "ui",
+      "level": "atom",
+      "category": "typography",
+      "roles": [],
+      "name": "Garcy Pixel Headline",
+      "description": "Compact uppercase stacked headline that rasterises its own laid-out words to canvas and reveals them through 8, 4 and 2 px noise cells, then folds an italic serif word into the line with a 3D flip; hovering hides the word and leaving replays the reveal.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "headline",
+        "typography",
+        "canvas",
+        "pixel",
+        "reveal",
+        "italic",
+        "atom"
+      ],
+      "componentPath": "registry/ui/garcy-pixel-headline/component.tsx",
+      "previewPath": "registry/ui/garcy-pixel-headline/preview.tsx",
+      "stylesPath": "registry/ui/garcy-pixel-headline/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "raster.ts",
+          "path": "registry/ui/garcy-pixel-headline/raster.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-project-tile",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "card",
+      "roles": [],
+      "name": "Garcy Project Tile",
+      "description": "Full-bleed 458:498 portfolio tile with a darkening gradient, project name in tight grotesk and stacked mono service tags aligned bottom-right; flat rail variant or scale-aware dome variant for warped galleries.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "card",
+        "project",
+        "portfolio",
+        "gallery",
+        "image",
+        "molecule"
+      ],
+      "componentPath": "registry/ui/garcy-project-tile/component.tsx",
+      "previewPath": "registry/ui/garcy-project-tile/preview.tsx",
+      "stylesPath": "registry/ui/garcy-project-tile/styles.module.css"
+    },
+    {
+      "id": "garcy-testimonial-card",
+      "kind": "ui",
+      "level": "molecule",
+      "category": "card",
+      "roles": [],
+      "name": "Garcy Testimonial Card",
+      "description": "Portrait 331x361 testimonial card in two modes: frosted glass quote with uppercase headline, small quote, mono service tags and person chip, or muted looping video with a dither veil and a play chip that opens a fullscreen player dialog.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-person-chip"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "card",
+        "testimonial",
+        "quote",
+        "video",
+        "glass",
+        "molecule"
+      ],
+      "componentPath": "registry/ui/garcy-testimonial-card/component.tsx",
+      "previewPath": "registry/ui/garcy-testimonial-card/preview.tsx",
+      "stylesPath": "registry/ui/garcy-testimonial-card/styles.module.css"
     },
     {
       "id": "loco-newsletter-overlay",
@@ -3725,6 +4209,548 @@
       "stylesPath": "registry/sections/founder-hover-manifesto/styles.module.css"
     },
     {
+      "id": "garcy-approach-story",
+      "kind": "section",
+      "level": "organism",
+      "category": "story",
+      "roles": [
+        "about",
+        "story",
+        "proof"
+      ],
+      "name": "Garcy Approach Story",
+      "description": "Scroll-runway scene pinned in one viewport: large manifesto copy lights up word by word, then shrinks into the corner while a pixel-revealed headline with an italic insert appears, a rotating client logo wall rises in and testimonial cards sweep across from the right.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-pixel-headline",
+        "ui/garcy-continue-arrow",
+        "sections/garcy-client-logo-wall",
+        "sections/garcy-testimonial-rail"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "story",
+        "manifesto",
+        "scroll",
+        "sticky",
+        "logos",
+        "testimonials",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-approach-story/component.tsx",
+      "previewPath": "registry/sections/garcy-approach-story/preview.tsx",
+      "stylesPath": "registry/sections/garcy-approach-story/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "copy.tsx",
+          "path": "registry/sections/garcy-approach-story/copy.tsx"
+        },
+        {
+          "name": "runway.ts",
+          "path": "registry/sections/garcy-approach-story/runway.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-case-blocks",
+      "kind": "section",
+      "level": "organism",
+      "category": "case-study",
+      "roles": [
+        "story",
+        "offerings"
+      ],
+      "name": "Garcy Case Blocks",
+      "description": "Edge-to-edge case-study body on a paper ground: rounded media and dark text panels in fixed-ratio rows (text-left, text-right, portraits, compact), large muted statement paragraphs, blocks that resolve out of pixels as they scroll in, and a footer with closing copy, frosted back pill, mono facts and credits.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "case-study",
+        "story",
+        "media",
+        "grid",
+        "pixel",
+        "portfolio",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-case-blocks/component.tsx",
+      "previewPath": "registry/sections/garcy-case-blocks/preview.tsx",
+      "stylesPath": "registry/sections/garcy-case-blocks/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "reveal.ts",
+          "path": "registry/sections/garcy-case-blocks/reveal.ts"
+        },
+        {
+          "name": "types.ts",
+          "path": "registry/sections/garcy-case-blocks/types.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-case-hero",
+      "kind": "section",
+      "level": "organism",
+      "category": "hero",
+      "roles": [
+        "hero",
+        "about"
+      ],
+      "name": "Garcy Case Hero",
+      "description": "Case-study opening screen split into rounded blocks on a paper ground: a tall cover image or video on the left, a black description panel with intro, mono fact list and two-tone title on the right, a brand-colour logo panel beneath it, and a frosted Back pill.",
+      "styling": "css-modules",
+      "vibes": [
+        "editorial",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "hero",
+        "case-study",
+        "split",
+        "portfolio",
+        "facts",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-case-hero/component.tsx",
+      "previewPath": "registry/sections/garcy-case-hero/preview.tsx",
+      "stylesPath": "registry/sections/garcy-case-hero/styles.module.css"
+    },
+    {
+      "id": "garcy-client-logo-wall",
+      "kind": "section",
+      "level": "organism",
+      "category": "logos",
+      "roles": [
+        "proof"
+      ],
+      "name": "Garcy Client Logo Wall",
+      "description": "Evenly spaced single-row client logo wall that keeps rotating: every second or two a random slot hands over to an unused logo, the old mark sliding up and the new one rising in through a pixelated canvas.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "logos",
+        "clients",
+        "social-proof",
+        "canvas",
+        "pixel",
+        "rotation",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-client-logo-wall/component.tsx",
+      "previewPath": "registry/sections/garcy-client-logo-wall/preview.tsx",
+      "stylesPath": "registry/sections/garcy-client-logo-wall/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "slot.tsx",
+          "path": "registry/sections/garcy-client-logo-wall/slot.tsx"
+        }
+      ]
+    },
+    {
+      "id": "garcy-intro-loader",
+      "kind": "section",
+      "level": "organism",
+      "category": "hero",
+      "roles": [
+        "hero"
+      ],
+      "name": "Garcy Intro Loader",
+      "description": "Full-stage entry loader: the still image resolves through 4, 3 and 2 px Bayer-dithered canvas frames while a giant edge-to-edge wordmark (text or authored Lottie) fills with load progress, then a slow ambient mosaic plays behind two frosted enter buttons, intro lines and a since-line.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [
+        "lottie-web"
+      ],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "hero",
+        "loader",
+        "intro",
+        "dither",
+        "canvas",
+        "lottie",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-intro-loader/component.tsx",
+      "previewPath": "registry/sections/garcy-intro-loader/preview.tsx",
+      "stylesPath": "registry/sections/garcy-intro-loader/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "dither.ts",
+          "path": "registry/sections/garcy-intro-loader/dither.ts"
+        },
+        {
+          "name": "wordmark.tsx",
+          "path": "registry/sections/garcy-intro-loader/wordmark.tsx"
+        }
+      ]
+    },
+    {
+      "id": "garcy-notification-stack",
+      "kind": "section",
+      "level": "organism",
+      "category": "hero",
+      "roles": [
+        "hero",
+        "proof"
+      ],
+      "name": "Garcy Notification Stack",
+      "description": "Full-stage reel scene where phone-style message notifications arrive one by one with a damped bounce into a depth stack, fan out on hover or focus, and tip and fall away with a stagger when the visitor continues; dimmed video, dither veil and a materialising continue arrow.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-notification-card",
+        "ui/garcy-continue-arrow"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "hero",
+        "notifications",
+        "social-proof",
+        "video",
+        "stack",
+        "waapi",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-notification-stack/component.tsx",
+      "previewPath": "registry/sections/garcy-notification-stack/preview.tsx",
+      "stylesPath": "registry/sections/garcy-notification-stack/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "motion.ts",
+          "path": "registry/sections/garcy-notification-stack/motion.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-project-dome",
+      "kind": "section",
+      "level": "organism",
+      "category": "gallery",
+      "roles": [
+        "offerings"
+      ],
+      "name": "Garcy Project Dome",
+      "description": "Infinite project gallery projected through a barrel warp: a wrapped, staggered grid of tiles pans by drag, wheel or arrow keys, tiles fly in from the edges, the cursor pushes nearby tiles apart like a lens, and frosted Back and Continue controls sit centred at the bottom.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-project-tile",
+        "ui/garcy-glass-button"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "gallery",
+        "portfolio",
+        "infinite",
+        "warp",
+        "matrix3d",
+        "drag",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-project-dome/component.tsx",
+      "previewPath": "registry/sections/garcy-project-dome/preview.tsx",
+      "stylesPath": "registry/sections/garcy-project-dome/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "dome-math.ts",
+          "path": "registry/sections/garcy-project-dome/dome-math.ts"
+        },
+        {
+          "name": "dome.ts",
+          "path": "registry/sections/garcy-project-dome/dome.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-service-faq",
+      "kind": "section",
+      "level": "organism",
+      "category": "faq",
+      "roles": [
+        "engagement"
+      ],
+      "name": "Garcy Service FAQ",
+      "description": "Quiet native-details FAQ in a centred 900px column: compact uppercase title, hairline-ruled questions in muted grotesk that flash acid yellow on hover, and short muted answers.",
+      "styling": "css-modules",
+      "vibes": [
+        "minimal",
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "faq",
+        "accordion",
+        "details",
+        "service",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-service-faq/component.tsx",
+      "previewPath": "registry/sections/garcy-service-faq/preview.tsx",
+      "stylesPath": "registry/sections/garcy-service-faq/styles.module.css"
+    },
+    {
+      "id": "garcy-service-intro",
+      "kind": "section",
+      "level": "organism",
+      "category": "hero",
+      "roles": [
+        "hero",
+        "offerings"
+      ],
+      "name": "Garcy Service Intro",
+      "description": "Service landing opener on a dark diagonal gradient: mono eyebrow and a narrow muted lead column on the left, then a compact centred uppercase headline with an italic serif accent word, fading in on view.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "hero",
+        "service",
+        "landing",
+        "intro",
+        "editorial",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-service-intro/component.tsx",
+      "previewPath": "registry/sections/garcy-service-intro/preview.tsx",
+      "stylesPath": "registry/sections/garcy-service-intro/styles.module.css"
+    },
+    {
+      "id": "garcy-site-chrome",
+      "kind": "section",
+      "level": "organism",
+      "category": "navigation",
+      "roles": [
+        "navigation"
+      ],
+      "name": "Garcy Site Chrome",
+      "description": "Fixed stage chrome for an immersive single-screen site: wordmark top-left, frosted command bar with menu, ctrl/command K search and mail keys top-right, two-channel glass audio dock bottom-right, and a mono since-line with a motion pause toggle bottom-left.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-command-bar"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "navigation",
+        "header",
+        "chrome",
+        "audio",
+        "command-k",
+        "glass",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-site-chrome/component.tsx",
+      "previewPath": "registry/sections/garcy-site-chrome/preview.tsx",
+      "stylesPath": "registry/sections/garcy-site-chrome/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "audio-dock.tsx",
+          "path": "registry/sections/garcy-site-chrome/audio-dock.tsx"
+        }
+      ]
+    },
+    {
+      "id": "garcy-studio-finale",
+      "kind": "section",
+      "level": "organism",
+      "category": "about",
+      "roles": [
+        "about",
+        "contact",
+        "footer"
+      ],
+      "name": "Garcy Studio Finale",
+      "description": "Closing studio scene: muted manifesto copy ending in a white call line, a compact uppercase title with an italic accent word, a giant slowly rotating ring-text badge rising from the bottom, studio address and copyright, and a draggable strip of team portraits that resolve out of pixels with black name labels.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "editorial"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "about",
+        "team",
+        "contact",
+        "footer",
+        "badge",
+        "pixel",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-studio-finale/component.tsx",
+      "previewPath": "registry/sections/garcy-studio-finale/preview.tsx",
+      "stylesPath": "registry/sections/garcy-studio-finale/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "mark.tsx",
+          "path": "registry/sections/garcy-studio-finale/mark.tsx"
+        },
+        {
+          "name": "pixel-cards.ts",
+          "path": "registry/sections/garcy-studio-finale/pixel-cards.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-testimonial-rail",
+      "kind": "section",
+      "level": "organism",
+      "category": "testimonials",
+      "roles": [
+        "proof"
+      ],
+      "name": "Garcy Testimonial Rail",
+      "description": "Horizontal drag-to-scroll rail of portrait testimonial cards, mixing frosted quote cards and muted video cards, with inertia, arrow-key paging, a subtle parallax on the videos and a staggered sweep-in from the right.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-testimonial-card"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "testimonials",
+        "carousel",
+        "drag",
+        "video",
+        "social-proof",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-testimonial-rail/component.tsx",
+      "previewPath": "registry/sections/garcy-testimonial-rail/preview.tsx",
+      "stylesPath": "registry/sections/garcy-testimonial-rail/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "carousel.ts",
+          "path": "registry/sections/garcy-testimonial-rail/carousel.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-tornado-gallery",
+      "kind": "section",
+      "level": "organism",
+      "category": "gallery",
+      "roles": [
+        "offerings",
+        "hero"
+      ],
+      "name": "Garcy Tornado Gallery",
+      "description": "Pitch-black CSS 3D scene where project images fly up from below, assemble into a slowly rotating helix around a pixel-revealed headline, and respond to drag (yaw, tilt, pan), horizontal wheel and arrow keys, with an explore hint and a continue arrow that unlocks once the scene has formed.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [
+        "ui/garcy-pixel-headline",
+        "ui/garcy-continue-arrow"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "gallery",
+        "3d",
+        "css-3d",
+        "helix",
+        "drag",
+        "portfolio",
+        "organism"
+      ],
+      "componentPath": "registry/sections/garcy-tornado-gallery/component.tsx",
+      "previewPath": "registry/sections/garcy-tornado-gallery/preview.tsx",
+      "stylesPath": "registry/sections/garcy-tornado-gallery/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "tornado.ts",
+          "path": "registry/sections/garcy-tornado-gallery/tornado.ts"
+        }
+      ]
+    },
+    {
       "id": "giant-wordmark-footer",
       "kind": "section",
       "level": "organism",
@@ -6108,6 +7134,37 @@
       "stylesPath": "registry/templates/fixed-backdrop-reveal-template/styles.module.css"
     },
     {
+      "id": "garcy-stage-shell",
+      "kind": "template",
+      "level": "template",
+      "category": "layout",
+      "roles": [],
+      "name": "Garcy Stage Shell",
+      "description": "Layout shell for an immersive studio site: a 4px paper bezel around one fixed, rounded, clipped near-black stage where full-screen scenes stack, a chrome layer over every scene, an overlay slot for dialogs outside the clip, a skip link, and a scroll mode where the rounded surface grows with long pages.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic",
+        "minimal"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [],
+      "composes": [],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "template",
+        "layout",
+        "stage",
+        "shell",
+        "immersive",
+        "single-screen"
+      ],
+      "componentPath": "registry/templates/garcy-stage-shell/component.tsx",
+      "previewPath": "registry/templates/garcy-stage-shell/preview.tsx",
+      "stylesPath": "registry/templates/garcy-stage-shell/styles.module.css"
+    },
+    {
       "id": "kinetic-story-template",
       "kind": "template",
       "level": "template",
@@ -6511,6 +7568,61 @@
         {
           "name": "demo-data.ts",
           "path": "registry/pages/fhouse-landing-page/demo-data.ts"
+        }
+      ]
+    },
+    {
+      "id": "garcy-studio-demo-page",
+      "kind": "page",
+      "level": "page",
+      "category": "agency",
+      "roles": [],
+      "name": "Garcy Studio Demo Page",
+      "description": "Single-screen design studio site that plays like a sequence of scenes: dithered intro loader, arriving message notifications over a reel, 3D tornado of work, barrel-warped project dome, scroll-staged manifesto with logos and testimonials, and a studio finale, with frosted chrome, Ctrl/Command+K search palette, contact window and hash deep links.",
+      "styling": "css-modules",
+      "vibes": [
+        "cinematic"
+      ],
+      "recommendedStyles": [
+        "garcy-glass-noir"
+      ],
+      "dependencies": [
+        "lottie-web"
+      ],
+      "composes": [
+        "templates/garcy-stage-shell",
+        "sections/garcy-site-chrome",
+        "sections/garcy-intro-loader",
+        "sections/garcy-notification-stack",
+        "sections/garcy-tornado-gallery",
+        "sections/garcy-project-dome",
+        "sections/garcy-approach-story",
+        "sections/garcy-studio-finale",
+        "sections/garcy-client-logo-wall",
+        "sections/garcy-testimonial-rail",
+        "ui/garcy-command-palette",
+        "ui/garcy-contact-window"
+      ],
+      "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "tags": [
+        "page",
+        "demo",
+        "agency",
+        "studio",
+        "portfolio",
+        "immersive",
+        "composed"
+      ],
+      "componentPath": "registry/pages/garcy-studio-demo-page/component.tsx",
+      "previewPath": "registry/pages/garcy-studio-demo-page/preview.tsx",
+      "extraFiles": [
+        {
+          "name": "demo-data.ts",
+          "path": "registry/pages/garcy-studio-demo-page/demo-data.ts"
+        },
+        {
+          "name": "demo-media.ts",
+          "path": "registry/pages/garcy-studio-demo-page/demo-media.ts"
         }
       ]
     },

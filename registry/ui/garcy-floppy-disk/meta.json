@@ -1,0 +1,15 @@
+{
+  "id": "garcy-floppy-disk",
+  "kind": "ui",
+  "level": "atom",
+  "category": "illustration",
+  "name": "Garcy Floppy Disk",
+  "description": "Solid CSS 3D floppy disk with real edges, metal shutter, hub, embossed letter and editable label, tilted in perspective, drag- or arrow-key-rotatable, with an analog glitch on hover and a 16px cell pixel dissolve when hidden.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "tactile"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["3d", "css-3d", "floppy", "object", "drag", "pixel", "atom"]
+}

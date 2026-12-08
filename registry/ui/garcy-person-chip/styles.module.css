@@ -1,0 +1,81 @@
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 185px;
+  padding: 2px 14px 2px 2px;
+  border: 0;
+  border-radius: 6px;
+  font: 400 16px/normal var(--rk-font-body);
+  text-align: left;
+  color: var(--rk-fg);
+  background: color-mix(in srgb, var(--rk-bg) 20%, black);
+}
+
+.avatar {
+  display: block;
+  flex: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.placeholder {
+  background: var(--rk-surface-elevated);
+}
+
+.lines {
+  display: block;
+  min-width: 0;
+  font: 500 9px/1.2 var(--rk-font-body);
+  color: var(--rk-fg);
+}
+
+.sub {
+  display: block;
+  max-width: 125px;
+  white-space: normal;
+  color: color-mix(in srgb, var(--rk-fg) 54%, var(--rk-bg));
+}
+
+.play {
+  max-width: none;
+  cursor: pointer;
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--rk-accent);
+  outline-offset: 4px;
+}
+
+.playKey {
+  position: relative;
+  display: block;
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  overflow: hidden;
+  border-radius: 6px;
+  color: var(--rk-fg);
+}
+
+.playMark {
+  fill: color-mix(in srgb, var(--rk-bg) 20%, black);
+}
+
+.playKey svg {
+  position: absolute;
+  inset: 0;
+}
+
+.playLines {
+  display: block;
+  font: 500 9.354px/1.2 var(--rk-font-body);
+  color: var(--rk-fg);
+}
+
+.playLines .sub {
+  max-width: none;
+}

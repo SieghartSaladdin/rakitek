@@ -1,0 +1,16 @@
+{
+  "id": "garcy-notification-stack",
+  "kind": "section",
+  "level": "organism",
+  "category": "hero",
+  "roles": ["hero", "proof"],
+  "name": "Garcy Notification Stack",
+  "description": "Full-stage reel scene where phone-style message notifications arrive one by one with a damped bounce into a depth stack, fan out on hover or focus, and tip and fall away with a stagger when the visitor continues; dimmed video, dither veil and a materialising continue arrow.",
+  "styling": "css-modules",
+  "vibes": ["cinematic"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": ["ui/garcy-notification-card", "ui/garcy-continue-arrow"],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["hero", "notifications", "social-proof", "video", "stack", "waapi", "organism"]
+}

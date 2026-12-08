@@ -1,0 +1,150 @@
+.story {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  font: 400 16px/normal var(--rk-font-body);
+  color: var(--rk-fg);
+  background: linear-gradient(145deg, var(--rk-surface-elevated) 4%, var(--rk-bg) 91%);
+}
+
+.story::-webkit-scrollbar {
+  display: none;
+}
+
+.story:focus {
+  outline: none;
+}
+
+.story:focus-visible {
+  outline: 2px solid var(--rk-accent);
+  outline-offset: -6px;
+}
+
+.standalone {
+  position: relative;
+  height: calc(100dvh - 8px);
+  margin: 4px;
+  isolation: isolate;
+  border-radius: var(--rk-radius-lg);
+  outline: 4px solid var(--rk-paper, var(--rk-fg));
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.runway {
+  height: 433.5%;
+}
+
+.viewport {
+  position: sticky;
+  top: 0;
+  height: calc(100dvh - 8px);
+  overflow: hidden;
+}
+
+.copy {
+  position: absolute;
+  top: 80px;
+  left: 5.58%;
+  width: min(676px, 75%);
+  font: 500 33.91px/1 var(--rk-font-body);
+  letter-spacing: -0.04em;
+  color: var(--rk-fg-muted);
+  transform-origin: top left;
+}
+
+.copy p {
+  margin: 0 0 1em;
+}
+
+.copy [data-word] {
+  transition: color 140ms linear;
+}
+
+.copy [data-lit] {
+  color: color-mix(in srgb, var(--rk-fg) 93%, var(--rk-bg));
+}
+
+.accent {
+  font: italic 600 1em/1 var(--rk-font-accent, var(--rk-font-display));
+  font-synthesis: none;
+}
+
+.title {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%, var(--title-shift, 0px));
+  opacity: 0;
+}
+
+.wall {
+  position: absolute;
+  top: 81%;
+  right: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.rail {
+  position: absolute;
+  right: 0;
+  bottom: 76px;
+  left: 0;
+  opacity: 0;
+}
+
+.continue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 8;
+  transform: translateX(-50%);
+}
+
+.continue > button {
+  display: block;
+}
+
+@media (max-width: 1000px) {
+  .copy {
+    width: min(676px, 86%);
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 699px) {
+  .copy {
+    top: 90px;
+    left: 24px;
+    width: calc(100% - 48px);
+    font-size: 22px;
+  }
+
+  .title {
+    top: 50%;
+  }
+
+  .wall {
+    top: 68%;
+  }
+
+  .rail {
+    bottom: 130px;
+  }
+
+  .continue {
+    bottom: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy [data-word] {
+    transition: none;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "garcy-studio-demo-page",
+  "kind": "page",
+  "level": "page",
+  "category": "agency",
+  "name": "Garcy Studio Demo Page",
+  "description": "Single-screen design studio site that plays like a sequence of scenes: dithered intro loader, arriving message notifications over a reel, 3D tornado of work, barrel-warped project dome, scroll-staged manifesto with logos and testimonials, and a studio finale, with frosted chrome, Ctrl/Command+K search palette, contact window and hash deep links.",
+  "styling": "css-modules",
+  "vibes": ["cinematic"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": ["lottie-web"],
+  "composes": [
+    "templates/garcy-stage-shell",
+    "sections/garcy-site-chrome",
+    "sections/garcy-intro-loader",
+    "sections/garcy-notification-stack",
+    "sections/garcy-tornado-gallery",
+    "sections/garcy-project-dome",
+    "sections/garcy-approach-story",
+    "sections/garcy-studio-finale",
+    "sections/garcy-client-logo-wall",
+    "sections/garcy-testimonial-rail",
+    "ui/garcy-command-palette",
+    "ui/garcy-contact-window"
+  ],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["page", "demo", "agency", "studio", "portfolio", "immersive", "composed"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "garcy-testimonial-rail",
+  "kind": "section",
+  "level": "organism",
+  "category": "testimonials",
+  "roles": ["proof"],
+  "name": "Garcy Testimonial Rail",
+  "description": "Horizontal drag-to-scroll rail of portrait testimonial cards, mixing frosted quote cards and muted video cards, with inertia, arrow-key paging, a subtle parallax on the videos and a staggered sweep-in from the right.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": ["ui/garcy-testimonial-card"],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["testimonials", "carousel", "drag", "video", "social-proof", "organism"]
+}

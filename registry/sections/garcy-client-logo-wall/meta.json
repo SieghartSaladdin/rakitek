@@ -1,0 +1,16 @@
+{
+  "id": "garcy-client-logo-wall",
+  "kind": "section",
+  "level": "organism",
+  "category": "logos",
+  "roles": ["proof"],
+  "name": "Garcy Client Logo Wall",
+  "description": "Evenly spaced single-row client logo wall that keeps rotating: every second or two a random slot hands over to an unused logo, the old mark sliding up and the new one rising in through a pixelated canvas.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["logos", "clients", "social-proof", "canvas", "pixel", "rotation", "organism"]
+}

@@ -1,0 +1,63 @@
+.band {
+  position: relative;
+  margin: 4px;
+  padding: 48px 0;
+  border-radius: var(--rk-radius-lg);
+  font: 400 16px/normal var(--rk-font-body);
+  color: var(--rk-fg);
+  background: linear-gradient(145deg, var(--rk-surface-elevated) 4%, var(--rk-bg) 91%);
+}
+
+.rail {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.rail:focus-visible {
+  outline: 2px solid var(--rk-accent);
+  outline-offset: 4px;
+}
+
+.track {
+  display: flex;
+  gap: 5px;
+  width: max-content;
+  padding-inline: 5.58vw;
+}
+
+.track .card {
+  opacity: 0;
+  transform: translateX(105vw);
+  transition:
+    transform 900ms var(--rk-ease) calc(var(--i) * 70ms),
+    opacity 300ms ease calc(var(--i) * 70ms);
+}
+
+.shown .card {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 699px) {
+  .track {
+    padding-inline: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track .card {
+    transition: none;
+  }
+}

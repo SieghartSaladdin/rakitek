@@ -1,0 +1,37 @@
+{
+  "normalized": true,
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "url": "http://localhost:3081/#/testimonials",
+  "elements": {
+    "arrow": {
+      "selector": ".story-continue",
+      "x": 494,
+      "y": 709.6,
+      "width": 36,
+      "height": 36,
+      "fontFamily": "Restart Soft",
+      "fontRendered": "Restart Soft",
+      "fontSize": 16,
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "color": "rgb(187, 187, 187)",
+      "backgroundColor": "rgba(255, 255, 255, 0.094)",
+      "paddingTop": 1,
+      "paddingRight": 6,
+      "paddingBottom": 1,
+      "paddingLeft": 6,
+      "borderTop": "0px rgb(187, 187, 187)",
+      "borderBottom": "0px rgb(187, 187, 187)",
+      "borderRadius": "50%",
+      "gap": "normal",
+      "display": "block",
+      "visible": true,
+      "text": "↓"
+    }
+  }
+}

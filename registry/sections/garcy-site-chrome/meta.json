@@ -1,0 +1,16 @@
+{
+  "id": "garcy-site-chrome",
+  "kind": "section",
+  "level": "organism",
+  "category": "navigation",
+  "roles": ["navigation"],
+  "name": "Garcy Site Chrome",
+  "description": "Fixed stage chrome for an immersive single-screen site: wordmark top-left, frosted command bar with menu, ctrl/command K search and mail keys top-right, two-channel glass audio dock bottom-right, and a mono since-line with a motion pause toggle bottom-left.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": ["ui/garcy-command-bar"],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["navigation", "header", "chrome", "audio", "command-k", "glass", "organism"]
+}

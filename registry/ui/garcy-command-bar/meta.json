@@ -1,0 +1,15 @@
+{
+  "id": "garcy-command-bar",
+  "kind": "ui",
+  "level": "molecule",
+  "category": "navigation",
+  "name": "Garcy Command Bar",
+  "description": "Frosted glass key tray holding an acid-yellow menu key, a ctrl/command K search shortcut key and a mail key, with a global Ctrl/Command+K listener that opens search.",
+  "styling": "css-modules",
+  "vibes": ["cinematic", "minimal"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": [],
+  "composes": ["ui/garcy-keycap-button"],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["navigation", "command-k", "shortcut", "glass", "header", "molecule"]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "garcy-intro-loader",
+  "kind": "section",
+  "level": "organism",
+  "category": "hero",
+  "roles": ["hero"],
+  "name": "Garcy Intro Loader",
+  "description": "Full-stage entry loader: the still image resolves through 4, 3 and 2 px Bayer-dithered canvas frames while a giant edge-to-edge wordmark (text or authored Lottie) fills with load progress, then a slow ambient mosaic plays behind two frosted enter buttons, intro lines and a since-line.",
+  "styling": "css-modules",
+  "vibes": ["cinematic"],
+  "recommendedStyles": ["garcy-glass-noir"],
+  "dependencies": ["lottie-web"],
+  "composes": [],
+  "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+  "tags": ["hero", "loader", "intro", "dither", "canvas", "lottie", "organism"]
+}
