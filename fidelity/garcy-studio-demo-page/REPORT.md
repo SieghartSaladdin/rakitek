@@ -30,7 +30,13 @@
 
 ## Verifikasi 2 langkah
 
-1. **Data asli (assembly check):** copy dan media asli dari server sumber (`http://localhost:3081/assets/...`) plus dua track audio asli supaya dock audio ikut diukur. Hasil: 14 elemen, **0 FAIL** di 1920 dan 1024. Bukti: `step1-original-*.json/jpg` vs `step1-extract-*.json/jpg`. Jalur Lottie dicek di scene `#intro` dengan animasi uji inline.
+1. **Data asli (assembly check):** copy dan media asli dari server sumber (`http://localhost:3081/assets/...`) plus dua track audio asli supaya dock audio ikut diukur. Hasil (ukur ulang setelah perbaikan motion): 14 elemen, **0 FAIL**, 17 WARN di 1920 dan 1024. Bukti: `step1-original-*.json/jpg` vs `step1-extract-*.json/jpg`. Jalur Lottie dicek di scene `#intro` dengan animasi uji inline.
 2. **Data netral:** `demo-data.ts` + `demo-media.ts` (Northwind, foto Unsplash, logo teks). Pasangan `original-*`/`extract-*` di folder ini adalah run netral (13 elemen, tanpa dock karena data netral tidak membawa audio): 0 FAIL. Semua scene (`#intro #messages #moments #work #approach #studio`) dicek di 1920, 1024 dan 375: `scrollWidth == innerWidth` di semua kasus (tanpa overflow horizontal), tanpa teks terpotong atau tumpang tindih yang mengganggu.
 
 Scene dipilih lewat hash URL (`/preview/page/garcy-studio-demo-page#studio`).
+
+## Motion
+
+Static fidelity cannot see motion. The motion audit (57 rows, original timing vs registry owner) and
+the side-by-side frame sequences captured with identical CDP input live in [MOTION.md](MOTION.md)
+and `motion/*.jpg`.

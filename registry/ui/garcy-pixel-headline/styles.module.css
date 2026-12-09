@@ -75,6 +75,7 @@
 }
 
 .phaseText .words,
+.phaseSpace .words,
 .phaseInsert .words {
   opacity: 1;
 }
@@ -91,8 +92,30 @@
   margin-left: 5px;
 }
 
+.unfold .insert {
+  transform: translateY(23px) rotateX(-95deg) scale(1.18);
+  transition:
+    max-width 800ms var(--rk-ease),
+    margin-left 800ms var(--rk-ease),
+    opacity 400ms ease,
+    transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.unfold.phaseSpace .insert,
+.unfold.phaseInsert .insert {
+  max-width: var(--insert-width, 60px);
+  margin-right: 0;
+  margin-left: 5px;
+}
+
+.unfold.phaseInsert .insert {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .insert {
+  .insert,
+  .unfold .insert {
     transition: none;
   }
 }

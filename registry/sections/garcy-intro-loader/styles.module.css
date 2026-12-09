@@ -39,12 +39,34 @@
   transition: opacity 700ms ease;
 }
 
-.ready .image {
+.loaded .image {
   opacity: 1;
 }
 
 .dither {
   image-rendering: pixelated;
+}
+
+.dither[data-ambient] {
+  transition: opacity 120ms linear;
+}
+
+.spot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 450ms ease;
+  mask-image: radial-gradient(circle 240px at var(--light-x, 50%) var(--light-y, 45%), var(--rk-bg) 0%, var(--rk-bg) 35%, transparent 100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ready:not(.leaving)[data-light="true"] .spot {
+    opacity: 0.9;
+  }
 }
 
 .intro {
@@ -113,8 +135,42 @@
   fill: var(--rk-fg);
 }
 
-.wordmark .wordmarkGhost {
-  opacity: 0.18;
+.wordmarkDot {
+  fill: var(--rk-fg);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wordmarkText {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+}
+
+.wordmarkPlay .wordmarkDot {
+  animation: wordmark-dot 3040ms linear both;
+}
+
+.wordmarkPlay .wordmarkText {
+  animation: wordmark-burst 3040ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wordmark-dot {
+  0%, 8% { opacity: 0; transform: translateY(-140px) scale(0.6); }
+  14% { opacity: 1; transform: translateY(0) scale(1); }
+  22% { transform: translateY(-42px); }
+  30% { transform: translateY(0); }
+  38% { transform: translateY(-14px); }
+  44% { opacity: 1; transform: translateY(0) scale(1); }
+  52%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+}
+
+@keyframes wordmark-burst {
+  0%, 44% { opacity: 0; transform: scale(0.18); }
+  52% { opacity: 1; }
+  64% { transform: scale(1.03); }
+  72%, 100% { opacity: 1; transform: scale(1); }
 }
 
 .status {
@@ -127,97 +183,6 @@
   color: color-mix(in srgb, var(--rk-fg) 50%, transparent);
 }
 
-.actions {
-  position: absolute;
-  top: calc(50% - 49px);
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  max-width: calc(100% - 32px);
-  transform: translateX(-50%);
-  animation: actions-in 900ms backwards;
-}
-
-.primary,
-.secondary {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  color: var(--rk-fg);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 200ms ease;
-}
-
-.primary {
-  gap: 17.912px;
-  width: 300.66px;
-  max-width: 100%;
-  min-height: 74.154px;
-  padding: 25.077px 28.66px;
-  border-radius: 30.792px;
-  font: 500 19.703px/24px var(--rk-font-body);
-  background: color-mix(in srgb, color-mix(in srgb, var(--rk-fg) 95%, var(--rk-bg)) 20%, transparent);
-  -webkit-backdrop-filter: blur(53.737px);
-  backdrop-filter: blur(53.737px);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rk-fg) 7%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--rk-bg) 4%, transparent);
-}
-
-.secondary {
-  gap: 10px;
-  width: 140px;
-  min-height: 41px;
-  padding: 14px 16px;
-  border-radius: var(--rk-radius-pill);
-  font: 500 11px/13px var(--rk-font-body);
-  background: color-mix(in srgb, color-mix(in srgb, var(--rk-fg) 23%, var(--rk-bg)) 20%, transparent);
-  -webkit-backdrop-filter: blur(30px);
-  backdrop-filter: blur(30px);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rk-fg) 5%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--rk-bg) 4%, transparent);
-}
-
-.primary:hover,
-.primary:focus-visible,
-.secondary:hover,
-.secondary:focus-visible {
-  color: var(--rk-accent-fg);
-  background: var(--rk-highlight);
-}
-
-.primary:focus-visible,
-.secondary:focus-visible {
-  outline: 2px solid var(--rk-accent);
-  outline-offset: 6px;
-}
-
-.notes {
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  font: 400 8px/1 var(--rk-font-mono);
-  text-align: left;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--rk-fg) 81%, var(--rk-bg));
-}
-
-.primary:hover .notes,
-.primary:focus-visible .notes {
-  color: var(--rk-accent-fg);
-}
-
-.art {
-  display: block;
-  flex-shrink: 0;
-}
-
-@keyframes actions-in {
-  from { transform: translate(-50%, 8px); }
-  to { transform: translate(-50%, 0); }
-}
 
 @keyframes copy-in {
   from { opacity: 0; translate: 0 8px; }
@@ -246,7 +211,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .actions,
+  .spot {
+    display: none;
+  }
+
+  .wordmarkPlay .wordmarkDot,
+  .wordmarkPlay .wordmarkText {
+    animation: none;
+  }
+
+  .wordmarkPlay .wordmarkText {
+    opacity: 1;
+  }
+
   .ready .intro,
   .ready .since {
     animation: none;

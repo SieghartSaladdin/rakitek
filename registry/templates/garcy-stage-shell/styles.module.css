@@ -13,6 +13,73 @@
   background: var(--rk-bg);
 }
 
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 360px at var(--light-x, 50%) var(--light-y, 45%),
+    transparent 0%,
+    color-mix(in srgb, var(--rk-bg) 2.4%, transparent) 35%,
+    color-mix(in srgb, var(--rk-bg) 15.7%, transparent) 100%
+  );
+  opacity: 0;
+  transition: opacity 650ms ease;
+}
+
+.deep {
+  background: radial-gradient(
+    circle 360px at var(--light-x, 50%) var(--light-y, 50%),
+    transparent 0%,
+    color-mix(in srgb, var(--rk-bg) 7%, transparent) 30%,
+    color-mix(in srgb, var(--rk-bg) 65%, transparent) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 240px 140px at 50% calc(100% - 96px),
+    transparent 0%,
+    color-mix(in srgb, var(--rk-bg) 9.4%, transparent) 25%,
+    color-mix(in srgb, var(--rk-bg) 44%, transparent) 55%,
+    color-mix(in srgb, var(--rk-bg) 85%, transparent) 82%,
+    var(--rk-bg) 100%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage[data-light="true"] > .spotlight,
+  .stage > .deep {
+    opacity: 1;
+  }
+}
+
+.dimmed {
+  filter: blur(1.1px) saturate(0.68);
+  transition: filter 0.35s;
+}
+
+.disrupting {
+  animation: screen-disruption 0.6s steps(6) both;
+}
+
+@keyframes screen-disruption {
+  20% { filter: blur(3px) contrast(2); transform: translateX(-6px); }
+  45% { filter: blur(1px) contrast(1.5); transform: translateX(8px); }
+  100% { filter: none; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight {
+    display: none;
+  }
+
+  .dimmed,
+  .disrupting {
+    filter: none;
+    transition: none;
+    animation: none;
+  }
+}
+
 .modeStage {
   height: 100dvh;
   overflow: hidden;

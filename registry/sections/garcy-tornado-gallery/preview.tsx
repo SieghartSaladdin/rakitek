@@ -24,7 +24,8 @@ export default function GarcyTornadoGalleryPreview() {
       showHint={true}
       continueLabel="Continue to our work"
       showContinue={true}
-      continueDelayMs={4300}
+      headlineDelayMs={1300}
+      exitAnimation={true}
       onContinue={() => undefined}
       start="mount"
     />

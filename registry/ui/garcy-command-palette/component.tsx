@@ -3,11 +3,15 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { GarcyFloppyDisk, type GarcyFloppyDiskProps } from "@registry/ui/garcy-floppy-disk/component";
 import { GarcyKeycapButton } from "@registry/ui/garcy-keycap-button/component";
+import { dropDialog, growFrom, zoomOut } from "./motion";
+import { screenRaster } from "./raster";
+import { ResultsList } from "./results-list";
 import { searchItems, type GarcyPaletteItem } from "./search";
 import list from "./results.module.css";
 import styles from "./styles.module.css";
 
 export type { GarcyPaletteItem };
+export { screenRaster };
 
 export interface GarcyCommandPaletteProps {
   open: boolean;
@@ -35,6 +39,10 @@ export interface GarcyCommandPaletteProps {
   floppySubHint?: string;
   /** Types the placeholder in letter by letter on open. */
   typePlaceholder?: boolean;
+  /** Selector of the screen re-rastered behind the opening dialog. */
+  rasterSelector?: string;
+  /** Choosing a result pixelates and zooms the window, then drops the dialog away. */
+  exitAnimation?: boolean;
 }
 
 export function GarcyCommandPalette({
@@ -59,10 +67,15 @@ export function GarcyCommandPalette({
   floppyHint = "more discs coming soon",
   floppySubHint = "Drag to rotate",
   typePlaceholder = true,
+  rasterSelector = "main",
+  exitAnimation = true,
 }: GarcyCommandPaletteProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const rowsRef = useRef<(HTMLAnchorElement | null)[]>([]);
+  const windowRef = useRef<HTMLDivElement | null>(null);
+  const rasterRef = useRef<HTMLCanvasElement | null>(null);
+  const navigatingRef = useRef(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
   const [active, setActive] = useState(0);
@@ -79,14 +92,22 @@ export function GarcyCommandPalette({
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open && !dialog.open) {
-      setQuery("");
-      setFilter("");
+      const origin = document.activeElement instanceof HTMLElement && document.activeElement.closest("button,a") ? document.activeElement : null;
+      [setQuery, setFilter].forEach((reset) => reset(""));
       setActive(0);
+      navigatingRef.current = false;
       dialog.showModal();
+      const grow = windowRef.current ? growFrom(origin, windowRef.current) : undefined;
+      const raster = rasterRef.current;
+      const stopRaster = raster ? screenRaster(document.querySelector<HTMLElement>(rasterSelector), raster, getComputedStyle(raster).color) : () => undefined;
       inputRef.current?.focus();
       setOpening(true);
+      return () => {
+        grow?.cancel();
+        stopRaster();
+      };
     } else if (!open && dialog.open) dialog.close();
-  }, [open]);
+  }, [open, rasterSelector]);
 
   useEffect(() => {
     if (!opening) return;
@@ -103,11 +124,21 @@ export function GarcyCommandPalette({
     setSelection(row ? { y: row.offsetTop, h: row.offsetHeight } : { y: 0, h: 0 });
   }, [active, visible]);
 
-  const activate = (item: GarcyPaletteItem) => {
-    if (onSelect) {
+  const activate = async (item: GarcyPaletteItem) => {
+    const dialog = dialogRef.current, panel = windowRef.current;
+    if (navigatingRef.current) return;
+    if (!exitAnimation || !dialog || !panel || item.href === "#contact") {
+      if (!onSelect) return window.location.assign(item.href);
       onSelect(item);
-      onClose();
-    } else window.location.assign(item.href);
+      return onClose();
+    }
+    navigatingRef.current = true;
+    const finishZoom = await zoomOut(panel);
+    if (!onSelect) return window.location.assign(item.href);
+    onSelect(item);
+    const finishDrop = await dropDialog(dialog);
+    onClose();
+    [finishZoom, finishDrop].forEach((finish) => finish());
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDialogElement>) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -118,14 +149,14 @@ export function GarcyCommandPalette({
       rowsRef.current[next]?.scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter" && e.target === inputRef.current && visible[active]) {
       e.preventDefault();
-      activate(visible[active]);
+      void activate(visible[active]);
     }
   };
 
   return (
     <dialog
       ref={dialogRef}
-      className={[styles.dialog, opening ? styles.opening : "", typing ? list.typing : ""].filter(Boolean).join(" ")}
+      className={[styles.dialog, opening ? `${styles.opening} ${list.opening}` : "", typing ? list.typing : ""].filter(Boolean).join(" ")}
       aria-label={dialogLabel}
       onCancel={(e) => {
         e.preventDefault();
@@ -134,13 +165,14 @@ export function GarcyCommandPalette({
       onClose={() => open && onClose()}
       onKeyDown={onKeyDown}
     >
+      <canvas ref={rasterRef} className={styles.raster} aria-hidden="true" />
       <div className={styles.tv} aria-hidden="true" />
       {brandLabel && <span className={styles.brand}>{brandLabel}</span>}
       <div className={styles.close}>
         <GarcyKeycapButton variant="escape" keyLabel={escLabel} ariaLabel={closeLabel} onClick={onClose} />
       </div>
       <div className={styles.composition}>
-        <div className={styles.window}>
+        <div ref={windowRef} className={styles.window}>
           <label className={styles.searchRow}>
             <svg className={styles.searchIcon} width="24" height="23" viewBox="0 0 24 23" fill="none" aria-hidden="true">
               <path d="M6.6 13.6C3.3 13.3.6 10.6.6 7.1A6.5 6.5 0 0 1 7.1.6h9.8a6.5 6.5 0 0 1 4.6 11.1" stroke="currentColor" strokeWidth="1.2" />
@@ -184,44 +216,21 @@ export function GarcyCommandPalette({
                 ))}
               </div>
             )}
-            <div className={list.results} id="garcy-palette-results" role="listbox" aria-label={resultsLabel}>
-              <div className={list.selection} aria-hidden="true" hidden={!visible.length} style={{ transform: `translateY(${selection.y}px)`, height: selection.h }} />
-              {visible.map((item, i) => (
-                <a
-                  key={`${item.type}-${item.href}-${item.title}`}
-                  ref={(node) => {
-                    rowsRef.current[i] = node;
-                  }}
-                  id={`garcy-palette-result-${i}`}
-                  className={list.result}
-                  href={item.href}
-                  role="option"
-                  aria-selected={i === active}
-                  tabIndex={-1}
-                  onPointerEnter={() => setActive(i)}
-                  onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                    e.preventDefault();
-                    activate(item);
-                  }}
-                >
-                  <span className={list.resultTitle}>
-                    {item.title}
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                      <circle cx="6" cy="6" r="5.8" stroke="currentColor" strokeWidth=".4" />
-                      <path d="M2.7 6h5.9M5.8 2.75 9.05 6 5.8 9.25" stroke="currentColor" strokeWidth=".4" />
-                    </svg>
-                  </span>
-                  <span className={list.resultType}>
-                    {item.type}
-                    <span className={list.enter}>{enterLabel}</span>
-                  </span>
-                </a>
-              ))}
-            </div>
-            <p className={list.status} role="status">
-              {visible.length ? "" : noResultsLabel}
-            </p>
+            <ResultsList
+              items={visible}
+              active={active}
+              selection={selection}
+              rowsRef={rowsRef}
+              resultsLabel={resultsLabel}
+              noResultsLabel={noResultsLabel}
+              enterLabel={enterLabel}
+              onHover={(i) => !opening && setActive(i)}
+              onActivate={(e, item) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                void activate(item);
+              }}
+            />
           </section>
         </div>
       </div>

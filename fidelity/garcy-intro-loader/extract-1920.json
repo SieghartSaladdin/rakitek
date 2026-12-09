@@ -139,7 +139,7 @@
       "gap": "normal",
       "display": "block",
       "visible": true,
-      "text": "northwind*studio northwind*studio"
+      "text": "northwind*studio"
     },
     "actions": {
       "selector": "[data-rk-preview-stage] [class*='__actions']",
@@ -197,7 +197,7 @@
     },
     "notes": {
       "selector": "[data-rk-preview-stage] [class*='__notes']",
-      "x": 963.9,
+      "x": 963.8,
       "y": 470.1,
       "width": 48,
       "height": 16,
@@ -224,7 +224,7 @@
     },
     "art": {
       "selector": "[data-rk-preview-stage] [class*='__art']",
-      "x": 1029.8,
+      "x": 1029.7,
       "y": 470.3,
       "width": 52.5,
       "height": 15.6,

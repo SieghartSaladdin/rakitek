@@ -1,20 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GarcyStageShell } from "@registry/templates/garcy-stage-shell/component";
 import { GarcySiteChrome } from "@registry/sections/garcy-site-chrome/component";
-import { GarcyIntroLoader } from "@registry/sections/garcy-intro-loader/component";
-import { GarcyNotificationStack } from "@registry/sections/garcy-notification-stack/component";
-import { GarcyTornadoGallery } from "@registry/sections/garcy-tornado-gallery/component";
-import { GarcyProjectDome } from "@registry/sections/garcy-project-dome/component";
-import { GarcyApproachStory } from "@registry/sections/garcy-approach-story/component";
-import { GarcyStudioFinale } from "@registry/sections/garcy-studio-finale/component";
 import { GarcyCommandPalette } from "@registry/ui/garcy-command-palette/component";
 import { GarcyContactWindow } from "@registry/ui/garcy-contact-window/component";
 import { GARCY_STUDIO_DEMO_DATA, type GarcyStudioDemoData } from "./demo-data";
-
-const SCENES = ["intro", "messages", "moments", "work", "approach", "studio"] as const;
-type Scene = (typeof SCENES)[number];
+import { setupSceneInput, type ScenePhase } from "./scene-input";
+import { SceneView, SCENES, type Scene, type SceneEntry, type SceneHandles } from "./scene-view";
 
 export interface GarcyStudioDemoPageProps {
   data?: GarcyStudioDemoData;
@@ -22,15 +15,36 @@ export interface GarcyStudioDemoPageProps {
   initialScene?: Scene;
 }
 
+type Shown = { scene: Scene; key: number; entry: SceneEntry };
+const isScene = (value: string): value is Scene => (SCENES as readonly string[]).includes(value);
+
 export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScene = "intro" }: GarcyStudioDemoPageProps) {
-  const [scene, setScene] = useState<Scene>(initialScene);
+  const [shown, setShown] = useState<Shown>({ scene: initialScene, key: 0, entry: "start" });
+  const [exiting, setExiting] = useState<Shown | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [disrupting, setDisrupting] = useState(false);
+  const handles = useRef<SceneHandles>({ stack: null, tornado: null, story: null });
+  const shownRef = useRef(shown);
+  shownRef.current = shown;
+  const inputRef = useRef<ReturnType<typeof setupSceneInput> | null>(null);
+  const exitTimer = useRef(0);
+  const dialogOpen = searchOpen || contactOpen;
+
+  /** Swap scenes; the outgoing one can stay mounted for `holdMs` (above or below by its own z-index) while it fades. */
+  const go = (scene: Scene, entry: SceneEntry = "start", holdMs = 0) => {
+    const previous = shownRef.current;
+    window.clearTimeout(exitTimer.current);
+    setExiting(holdMs ? previous : null);
+    if (holdMs) exitTimer.current = window.setTimeout(() => setExiting(null), holdMs);
+    setShown({ scene, key: previous.key + 1, entry });
+    history.replaceState(null, "", `#${scene}`);
+  };
 
   useEffect(() => {
     const read = () => {
       const hash = window.location.hash.replace("#", "");
-      if ((SCENES as readonly string[]).includes(hash)) setScene(hash as Scene);
+      if (isScene(hash) && hash !== shownRef.current.scene) go(hash);
       if (hash === "contact") setContactOpen(true);
     };
     read();
@@ -38,23 +52,85 @@ export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScen
     return () => window.removeEventListener("hashchange", read);
   }, []);
 
-  const go = (next: Scene) => {
-    setScene(next);
-    history.replaceState(null, "", `#${next}`);
-  };
+  useEffect(() => {
+    const phase = (): ScenePhase => {
+      const scene = shownRef.current.scene;
+      if (scene === "messages") return handles.current.stack?.isReady() ? "ready" : "arriving";
+      return ({ intro: "intro", moments: "next", work: "projects", approach: "story", studio: "final" } as const)[scene];
+    };
+    const input = setupSceneInput({
+      phase,
+      canContinueMoment: () => Boolean(handles.current.tornado?.canProceed()),
+      storyAtEnd: () => Boolean(handles.current.story?.atEnd()),
+      storyAtTop: () => Boolean(handles.current.story?.atTop()),
+      exitIntro: () => handles.current.stack?.proceed(),
+      continuePortfolio: () => handles.current.tornado?.proceed(),
+      continueFinal: () => handles.current.story?.proceed(false),
+      returnToTestimonials: () => {
+        if (shownRef.current.scene !== "studio") return;
+        go("approach", "resume");
+        input.resetForward();
+      },
+      returnToPortfolioFromStory: () => {
+        if (shownRef.current.scene === "approach") go("work", "start", 1400);
+      },
+    });
+    inputRef.current = input;
+    return input.dispose;
+  }, []);
+
+  // Like the original, the tornado imagery starts decoding as soon as the visitor enters.
+  useEffect(() => {
+    data.moments.images.forEach(({ src }) => {
+      const image = new Image();
+      image.decoding = "async";
+      image.src = src;
+    });
+  }, [data.moments.images]);
+
+  useEffect(() => {
+    if (!dialogOpen) return;
+    setDisrupting(true);
+    const timer = window.setTimeout(() => setDisrupting(false), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+    return () => window.clearTimeout(timer);
+  }, [dialogOpen]);
+
   const { brand } = data;
+  const transitions = {
+    onEnter: () => go("messages", "fromIntro", 750),
+    onReady: () => inputRef.current?.resetIntro(),
+    toMoments: () => go("moments"),
+    toWork: () => go("work"),
+    backToMoments: () => {
+      go("moments", "resume", 500);
+      inputRef.current?.resetMoment();
+    },
+    toApproach: () => go("approach", "fromWork", 500),
+    toStudio: () => go("studio"),
+  };
+  const view = (s: Shown, leaving: boolean) => (
+    <SceneView key={`${s.scene}:${s.key}`} scene={s.scene} entry={s.entry} leaving={leaving} data={data} handles={handles} paused={dialogOpen} on={transitions} />
+  );
 
   return (
     <GarcyStageShell
       mode="stage"
       ariaLabel={brand.name}
+      spotlight
+      spotlightTone={shown.scene === "work" ? "deep" : "soft"}
+      dimmed={dialogOpen}
+      disrupting={disrupting}
       chrome={
-        scene !== "intro" && (
+        shown.scene !== "intro" && (
           <GarcySiteChrome
             layout="overlay"
             logoLabel={brand.wordmark}
-            logoHref="#intro"
+            logoHref="#messages"
             logoAriaLabel={`${brand.name}, replay intro`}
+            onLogoClick={(event) => {
+              event.preventDefault();
+              go("messages");
+            }}
             commandBar={{ onSearch: () => setSearchOpen(true), onContact: () => setContactOpen(true), onMenu: () => setSearchOpen(true) }}
             tracks={data.tracks}
             sinceLabel={brand.since}
@@ -75,45 +151,14 @@ export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScen
             onSelect={(item) => {
               const target = item.href.replace("#", "");
               if (target === "contact") setContactOpen(true);
-              else if ((SCENES as readonly string[]).includes(target)) go(target as Scene);
+              else if (isScene(target)) go(target);
             }}
           />
           <GarcyContactWindow open={contactOpen} onClose={() => setContactOpen(false)} services={data.services} />
         </>
       }
     >
-      {scene === "intro" && (
-        <GarcyIntroLoader layout="scene" imageSrc={data.intro.imageSrc} introLines={data.intro.lines} wordmark={brand.wordmark} lottieSrc={data.intro.lottieSrc} sinceLabel={brand.since} onEnter={() => go("messages")} />
-      )}
-      {scene === "messages" && (
-        <GarcyNotificationStack layout="scene" start="mount" title={data.messages.title} messages={data.messages.items} videoSrc={data.messages.videoSrc} posterSrc={data.messages.posterSrc} onContinue={() => go("moments")} />
-      )}
-      {scene === "moments" && (
-        <GarcyTornadoGallery layout="scene" start="mount" images={data.moments.images} headline={["We design", { insert: "for", after: "that moment." }]} onContinue={() => go("work")} />
-      )}
-      {scene === "work" && <GarcyProjectDome layout="scene" projects={data.projects} onBack={() => go("moments")} onContinue={() => go("approach")} />}
-      {scene === "approach" && (
-        <GarcyApproachStory
-          layout="scene"
-          paragraphs={data.story.paragraphs}
-          title={["For those", { before: "who", insert: "don’t", after: "want" }, "to play it safe."]}
-          logos={data.story.logos}
-          testimonials={data.story.testimonials}
-          onContinue={() => go("studio")}
-        />
-      )}
-      {scene === "studio" && (
-        <GarcyStudioFinale
-          layout="scene"
-          copy={data.finale.copy}
-          titleLines={data.finale.titleLines}
-          markText={brand.since.replace(/ since \d+$/i, "")}
-          studioName={brand.name}
-          addressLines={data.finale.address}
-          copyright={data.finale.copyright}
-          team={data.finale.team}
-        />
-      )}
+      {[...(exiting ? [view(exiting, true)] : []), view(shown, false)]}
     </GarcyStageShell>
   );
 }

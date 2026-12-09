@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { EnterActions } from "./actions";
 import { ambientMosaic, ditherFrame } from "./dither";
+import { entrySpotlight } from "./spotlight";
 import styles from "./styles.module.css";
 import { Wordmark } from "./wordmark";
 
@@ -30,6 +32,8 @@ export interface GarcyIntroLoaderProps {
   onEnter?: (primary: boolean) => void;
   /** Minimum loading reveal time in ms. */
   minLoadMs?: number;
+  /** Dithered light that follows the mouse over the still once the buttons are shown. */
+  spotlight?: boolean;
 }
 
 export function GarcyIntroLoader({
@@ -53,11 +57,14 @@ export function GarcyIntroLoader({
   showSecondary = true,
   onEnter,
   minLoadMs = 1600,
+  spotlight = true,
 }: GarcyIntroLoaderProps) {
   const rootRef = useRef<HTMLElement | null>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const ditherRef = useRef<HTMLCanvasElement | null>(null);
-  const [progress, setProgress] = useState(0);
+  const spotRef = useRef<HTMLCanvasElement | null>(null);
+  const sourceRef = useRef<HTMLImageElement | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [ready, setReady] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
@@ -75,41 +82,49 @@ export function GarcyIntroLoader({
       image.removeAttribute("crossorigin");
       image.src = imageSrc;
     };
+    sourceRef.current = image;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let loaded = false;
+    let assetsReady = false;
     let lastStep = -1;
     let frame = 0;
-    let stopAmbient = () => undefined as void;
-    const timeout = window.setTimeout(() => (loaded = true), 4500);
-    Promise.allSettled([visible.decode(), document.fonts.ready]).then(() => (loaded = true));
+    const timeout = window.setTimeout(() => (assetsReady = true), 4500);
+    Promise.allSettled([visible.decode(), document.fonts.ready]).then(() => (assetsReady = true));
     const start = performance.now();
     const tick = (now: number) => {
       const visual = Math.min(1, (now - start) / (reduced ? 100 : minLoadMs));
-      const p = Math.min(visual, loaded ? 1 : 0.95 * visual);
-      setProgress(p);
+      const p = Math.min(visual, assetsReady ? 1 : 0.95 * visual);
       const step = Math.min(2, Math.floor(p * 3));
       if (!reduced && image.naturalWidth && step !== lastStep) {
         ditherFrame(canvas, image, root, [4, 3, 2][step], [6, 12, 24][step], focal);
         canvas.style.opacity = "1";
         lastStep = step;
       }
-      if (loaded && visual === 1) {
-        setReady(true);
-        canvas.style.opacity = "0";
-        if (!reduced) stopAmbient = ambientMosaic(canvas, image, root, focal);
-        return;
-      }
+      if (assetsReady && visual === 1) return setLoaded(true);
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(timeout);
-      stopAmbient();
     };
   }, [imageSrc, focal, minLoadMs]);
 
+  // Buttons are up: the reveal canvas hands over to the ambient mosaic and the cursor light.
+  useEffect(() => {
+    const root = rootRef.current, canvas = ditherRef.current, spot = spotRef.current, image = sourceRef.current;
+    if (!ready || leaving || !root || !canvas || !image) return;
+    canvas.style.opacity = "0";
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stopAmbient = reduced ? () => undefined : ambientMosaic(canvas, image, root, focal);
+    const stopSpot = spotlight && spot ? entrySpotlight(root, spot, image, focal) : () => undefined;
+    return () => {
+      stopAmbient();
+      stopSpot();
+    };
+  }, [ready, leaving, focal, spotlight]);
+
   const enter = (primary: boolean) => {
+    if (leaving) return;
     setLeaving(true);
     onEnter?.(primary);
   };
@@ -118,7 +133,7 @@ export function GarcyIntroLoader({
     <section
       ref={rootRef}
       id={id}
-      className={[styles.entry, styles[layout], ready ? styles.ready : "", leaving ? styles.leaving : ""].filter(Boolean).join(" ")}
+      className={[styles.entry, styles[layout], loaded ? styles.loaded : "", ready ? styles.ready : "", leaving ? styles.leaving : ""].filter(Boolean).join(" ")}
       aria-label={wordmarkLabel ?? wordmark}
       style={{ ["--focal" as string]: `${focal * 100}%` }}
     >
@@ -142,36 +157,23 @@ export function GarcyIntroLoader({
         </p>
       )}
       <canvas ref={ditherRef} className={styles.dither} aria-hidden="true" />
+      {spotlight && <canvas ref={spotRef} className={styles.spot} aria-hidden="true" />}
       <div className={styles.center}>
-        <Wordmark text={wordmark} label={wordmarkLabel ?? wordmark} lottieSrc={lottieSrc} progress={progress} play={ready} />
+        <Wordmark text={wordmark} label={wordmarkLabel ?? wordmark} lottieSrc={lottieSrc} play={loaded} onDone={() => setReady(true)} />
         {!ready && (
           <p className={styles.status} role="status">
             {statusLabel}
           </p>
         )}
         {ready && (
-          <div className={styles.actions}>
-            <button className={styles.primary} type="button" aria-label={primaryAriaLabel} onClick={() => enter(true)}>
-              <span>{primaryLabel}</span>
-              {primaryNotes.length > 0 && (
-                <span className={styles.notes}>
-                  {primaryNotes.map((note) => (
-                    <span key={note}>{note}</span>
-                  ))}
-                </span>
-              )}
-              <svg className={styles.art} width="52.5" height="15.6" viewBox="0 0 52.5 15.6" fill="currentColor" aria-hidden="true">
-                {[5, 10, 14, 8, 12, 15, 9, 6, 11, 13, 7, 4].map((h, i) => (
-                  <rect key={i} x={i * 4.5} y={(15.6 - h) / 2} width="1.6" height={h} rx=".8" />
-                ))}
-              </svg>
-            </button>
-            {showSecondary && (
-              <button className={styles.secondary} type="button" onClick={() => enter(false)}>
-                {secondaryLabel}
-              </button>
-            )}
-          </div>
+          <EnterActions
+            primaryLabel={primaryLabel}
+            primaryNotes={primaryNotes}
+            primaryAriaLabel={primaryAriaLabel}
+            secondaryLabel={secondaryLabel}
+            showSecondary={showSecondary}
+            onEnter={enter}
+          />
         )}
       </div>
     </section>

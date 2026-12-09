@@ -10,7 +10,7 @@
   "vibes": ["cinematic"],
   "recommendedStyles": ["garcy-glass-noir"],
   "dependencies": ["lottie-web"],
-  "composes": [],
+  "composes": ["ui/garcy-glass-button"],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "tags": ["hero", "loader", "intro", "dither", "canvas", "lottie", "organism"]
 }

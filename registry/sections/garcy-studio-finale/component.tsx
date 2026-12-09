@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SpinMark } from "./mark";
-import { revealCards } from "./pixel-cards";
+import { pixelRevealWords } from "@registry/ui/garcy-pixel-headline/component";
+import { draggableStrip, revealCards } from "./pixel-cards";
 import styles from "./styles.module.css";
 
 export interface GarcyTeamMember {
@@ -32,13 +33,42 @@ export interface GarcyStudioFinaleProps {
   team?: GarcyTeamMember[];
   showTeam?: boolean;
   teamLabel?: string;
+  /** Stage timings in ms after the scene starts: title, spinning mark, team cards. */
+  titleAtMs?: number;
+  markAtMs?: number;
+  teamAtMs?: number;
+}
+
+/** Every word becomes a span so the pixel reveal can follow the real wrapping. */
+function Words({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\s+)/).map((token, i) =>
+        token.trim() ? (
+          <span key={i} data-pixel-word="">
+            {token}
+          </span>
+        ) : (
+          token
+        ),
+      )}
+    </>
+  );
 }
 
 function TitleLine({ line }: { line: string }) {
   const parts = line.split(/(\*[^*]+\*)/);
   return (
     <>
-      {parts.map((part, i) => (part.startsWith("*") ? <em key={i}>{part.slice(1, -1)}</em> : part))}
+      {parts.map((part, i) =>
+        part.startsWith("*") ? (
+          <em key={i}>
+            <Words text={part.slice(1, -1)} />
+          </em>
+        ) : (
+          <Words key={i} text={part} />
+        ),
+      )}
     </>
   );
 }
@@ -59,40 +89,56 @@ export function GarcyStudioFinale({
   team = [],
   showTeam = true,
   teamLabel = "Meet the studio. Swipe or use arrow keys.",
+  titleAtMs = 1600,
+  markAtMs = 3500,
+  teamAtMs = 3900,
 }: GarcyStudioFinaleProps) {
   const rootRef = useRef<HTMLElement | null>(null);
+  const copyRef = useRef<HTMLDivElement | null>(null);
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const stripRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [stage, setStage] = useState(0);
+
+  useEffect(() => (stripRef.current ? draggableStrip(stripRef.current) : undefined), []);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timers: number[] = [];
-    let stop = () => undefined as void;
+    const cleanups: (() => void)[] = [];
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, reduced ? 0 : ms));
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       setStage(1);
-      timers.push(window.setTimeout(() => setStage(2), reduced ? 0 : 1200), window.setTimeout(() => setStage(3), reduced ? 0 : 3500));
-      stop = revealCards([...(trackRef.current?.children ?? [])] as HTMLElement[], reduced);
+      if (copyRef.current) cleanups.push(pixelRevealWords(copyRef.current, { duration: 1000, stagger: 90, reduced }));
+      later(() => {
+        setStage(2);
+        if (titleRef.current) cleanups.push(pixelRevealWords(titleRef.current, { duration: 1800, reduced }));
+      }, titleAtMs);
+      later(() => setStage(3), markAtMs);
+      later(() => cleanups.push(revealCards([...(trackRef.current?.children ?? [])] as HTMLElement[], reduced)), teamAtMs);
     });
     observer.observe(root);
     return () => {
       observer.disconnect();
       timers.forEach(clearTimeout);
-      stop();
+      cleanups.forEach((fn) => fn());
     };
-  }, []);
+  }, [titleAtMs, markAtMs, teamAtMs]);
 
   return (
     <section ref={rootRef} id={id} className={[styles.finale, styles[layout], stage >= 2 ? styles.titleReady : "", stage >= 3 ? styles.markReady : ""].filter(Boolean).join(" ")} aria-label={ariaLabel}>
-      <div className={styles.copy}>
+      <div ref={copyRef} className={styles.copy}>
         {copy.map((text) => (
-          <p key={text}>{text}</p>
+          <p key={text}>
+            <Words text={text} />
+          </p>
         ))}
       </div>
-      <h2 className={styles.title}>
+      <h2 ref={titleRef} className={styles.title}>
         {titleLines.map((line, i) => (
           <span key={line}>
             {i > 0 && <br />}
@@ -112,7 +158,7 @@ export function GarcyStudioFinale({
       </address>
       {copyright && <p className={styles.copyright}>{copyright}</p>}
       {showTeam && team.length > 0 && (
-        <div className={styles.strip} tabIndex={0} aria-label={teamLabel}>
+        <div ref={stripRef} className={styles.strip} tabIndex={0} aria-label={teamLabel}>
           <div ref={trackRef} className={styles.track}>
             {team.map((member, i) => (
               <article className={styles.card} key={`${member.imageSrc}-${i}`}>

@@ -72,11 +72,6 @@
   inset: 0;
   background: color-mix(in srgb, var(--rk-bg) 20%, black);
   pointer-events: none;
-  transition: opacity 1400ms ease;
-}
-
-.started .reveal {
-  opacity: 0;
 }
 
 .stack {

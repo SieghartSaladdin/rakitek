@@ -41,3 +41,69 @@ export function drop(cards: (HTMLElement | null)[]) {
       }),
   );
 }
+
+/** The whole opening screen drops below the stage once the cards have started falling. */
+export function dropScreen(root: HTMLElement) {
+  const r = reduced();
+  return settle(
+    root.animate(r ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,105%,0)" }], {
+      duration: r ? 180 : 1100,
+      delay: r ? 0 : 850,
+      easing: "cubic-bezier(.76,0,.24,1)",
+      fill: "forwards",
+    }),
+  );
+}
+
+/** Fade the reveal layer off the reel once the video shows its first frame (3s fallback keeps the poster). */
+export function revealReel(layer: HTMLElement, video: HTMLVideoElement | null, duration = 1400) {
+  let done = false;
+  let animation: Animation | undefined;
+  const reveal = () => {
+    if (done) return;
+    done = true;
+    animation = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced() ? 180 : duration, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+  };
+  const timer = window.setTimeout(reveal, 3000);
+  const poster = video?.getAttribute("poster");
+  if (reduced() || !video) reveal();
+  else if (!video.getAttribute("src")) {
+    // No reel: the poster is the first frame.
+    if (!poster) reveal();
+    else {
+      const still = new Image();
+      still.src = poster;
+      still.decode().then(reveal, reveal);
+    }
+  }
+  else if (typeof video.requestVideoFrameCallback === "function") video.requestVideoFrameCallback(reveal);
+  else if (video.readyState >= 2) reveal();
+  else video.addEventListener("loadeddata", reveal, { once: true });
+  return () => {
+    done = true;
+    window.clearTimeout(timer);
+    video?.removeEventListener("loadeddata", reveal);
+    animation?.cancel();
+  };
+}
+
+/**
+ * Delivery clock: advances only while the page is visible and `running()` is true (capped at
+ * 100ms per frame), calls `deliver(n)` at first + n * between, and `ready()` after the last card settles.
+ */
+export function deliveryClock(count: number, first: number, between: number, settleMs: number, running: () => boolean, deliver: (n: number) => void, ready: () => void) {
+  let elapsed = 0;
+  let delivered = 0;
+  let last = performance.now();
+  let frame = 0;
+  const readyAt = first + (count - 1) * between + settleMs;
+  const tick = (now: number) => {
+    if (!document.hidden && running()) elapsed += Math.min(now - last, 100);
+    last = now;
+    if (delivered < count && elapsed >= first + delivered * between) deliver(++delivered);
+    if (delivered === count && elapsed >= readyAt) return ready();
+    frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(frame);
+}

@@ -10,7 +10,7 @@
   "vibes": ["cinematic", "editorial"],
   "recommendedStyles": ["garcy-glass-noir"],
   "dependencies": [],
-  "composes": [],
+  "composes": ["ui/garcy-pixel-headline", "ui/garcy-project-tile"],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "tags": ["about", "team", "contact", "footer", "badge", "pixel", "organism"]
 }

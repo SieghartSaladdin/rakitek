@@ -1,3 +1,5 @@
+import { pixelCard, type PixelCard } from "@registry/ui/garcy-project-tile/component";
+
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 const ease = (n: number) => {
   const t = clamp(n);
@@ -17,7 +19,10 @@ export interface RunwayParts {
 /** Scroll-driven staging: copy highlights then shrinks, title appears, logos rise, testimonial cards sweep in. */
 export function runRunway({ scroller, viewport, copy, title, wall, rail, onProgress }: RunwayParts) {
   const words = [...copy.querySelectorAll<HTMLElement>("[data-word]")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let scale = 1, frame = 0;
+  // The first four testimonial cards resolve from a coarse mosaic as they sweep in.
+  let pixels: PixelCard[] | null = null;
   const fit = () => {
     copy.style.transform = "";
     copy.style.fontSize = "";
@@ -45,10 +50,16 @@ export function runRunway({ scroller, viewport, copy, title, wall, rail, onProgr
     if (rail) {
       rail.style.opacity = String(clamp((p - 2.78) / 0.12));
       rail.inert = p < 2.8;
-      [...(rail.firstElementChild?.children ?? [])].slice(0, 4).forEach((card, i) => {
+      const cards = [...(rail.firstElementChild?.firstElementChild?.children ?? [])].slice(0, 4) as HTMLElement[];
+      if (p > 2.0 && !pixels) {
+        pixels = cards.map(pixelCard);
+        Promise.all(pixels.map((px) => px.prepare())).then(render);
+      }
+      cards.forEach((card, i) => {
         const c = clamp((p - 2.8 - i * 0.045) / 0.4);
-        (card as HTMLElement).style.transform = `translateX(${(1 - ease(c)) * innerWidth * 1.05}px)`;
-        (card as HTMLElement).style.opacity = String(Math.min(1, c * 5));
+        card.style.transform = `translateX(${(1 - ease(c)) * innerWidth * 1.05}px)`;
+        card.style.opacity = String(Math.min(1, c * 5));
+        pixels?.[i]?.set(reduced ? 1 : c ** 1.8);
       });
     }
     onProgress(p);
@@ -64,5 +75,6 @@ export function runRunway({ scroller, viewport, copy, title, wall, rail, onProgr
     cancelAnimationFrame(frame);
     scroller.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", fit);
+    pixels?.forEach((px) => px.dispose());
   };
 }

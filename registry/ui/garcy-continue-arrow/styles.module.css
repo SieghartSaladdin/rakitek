@@ -35,6 +35,28 @@
   pointer-events: none;
 }
 
+.pixels {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--rk-highlight);
+  border: 0 solid var(--rk-accent-fg);
+}
+
+.pulsing .pixels {
+  opacity: 1;
+}
+
+.arrow.lit {
+  background: var(--rk-highlight);
+  color: var(--rk-accent-fg);
+}
+
 .float:not(:disabled) {
   animation:
     next-ready 950ms cubic-bezier(0.2, 0.8, 0.3, 1),

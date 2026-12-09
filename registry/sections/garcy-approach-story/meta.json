@@ -10,7 +10,7 @@
   "vibes": ["cinematic", "editorial"],
   "recommendedStyles": ["garcy-glass-noir"],
   "dependencies": [],
-  "composes": ["ui/garcy-pixel-headline", "ui/garcy-continue-arrow", "sections/garcy-client-logo-wall", "sections/garcy-testimonial-rail"],
+  "composes": ["ui/garcy-pixel-headline", "ui/garcy-continue-arrow", "sections/garcy-client-logo-wall", "sections/garcy-testimonial-rail", "ui/garcy-project-tile"],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "tags": ["story", "manifesto", "scroll", "sticky", "logos", "testimonials", "organism"]
 }

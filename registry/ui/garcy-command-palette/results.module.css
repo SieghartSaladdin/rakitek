@@ -120,6 +120,24 @@
   opacity: 0;
 }
 
+.opening .results {
+  animation: menu-expand 0.7s 0.15s both;
+}
+
+.opening .floppy {
+  animation: disk-arrival 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes disk-arrival {
+  from { transform: translateY(180px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes menu-expand {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
 @media (max-width: 700px) {
   .results {
     max-height: min(380px, calc(100dvh - 194px));
