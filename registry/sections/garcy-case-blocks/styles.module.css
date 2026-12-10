@@ -6,6 +6,10 @@
   background: var(--rk-paper, var(--rk-fg));
 }
 
+.page {
+  margin: 0;
+}
+
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;

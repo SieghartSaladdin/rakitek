@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T17:30:51.883Z",
+  "generatedAt": "2026-12-10T05:02:31.206Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -4306,7 +4306,7 @@
         "offerings"
       ],
       "name": "Garcy Case Blocks",
-      "description": "Edge-to-edge case-study body on a paper ground: rounded media and dark text panels in fixed-ratio rows (text-left, text-right, portraits, compact), large muted statement paragraphs, blocks that resolve out of pixels as they scroll in, and a footer with closing copy, frosted back pill, mono facts and credits.",
+      "description": "Edge-to-edge case-study body on a paper ground: rounded media and dark text panels in fixed-ratio rows (text-left, text-right, portraits, compact), large muted statement paragraphs, blocks that resolve out of a pixel mosaic and rise 100px as they scroll in, and a footer with closing copy, frosted back pill, mono facts and credits.",
       "styling": "css-modules",
       "vibes": [
         "editorial",
@@ -4316,7 +4316,9 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [],
+      "composes": [
+        "ui/garcy-project-tile"
+      ],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "tags": [
         "case-study",
@@ -7651,7 +7653,7 @@
       "category": "agency",
       "roles": [],
       "name": "Garcy Studio Demo Page",
-      "description": "Single-screen design studio site that plays like a sequence of scenes: dithered intro loader, arriving message notifications over a reel, 3D tornado of work, barrel-warped project dome, scroll-staged manifesto with logos and testimonials, and a studio finale, with frosted chrome, Ctrl/Command+K search palette, contact window and hash deep links.",
+      "description": "Single-screen design studio site that plays like a sequence of scenes: dithered intro loader, arriving message notifications over a reel, 3D tornado of work, barrel-warped project dome whose tiles zoom into scrolling case pages, scroll-staged manifesto with logos and testimonials, and a studio finale, with frosted chrome, Ctrl/Command+K search palette, contact window and hash deep links.",
       "styling": "css-modules",
       "vibes": [
         "cinematic"
@@ -7671,6 +7673,8 @@
         "sections/garcy-project-dome",
         "sections/garcy-approach-story",
         "sections/garcy-studio-finale",
+        "sections/garcy-case-hero",
+        "sections/garcy-case-blocks",
         "sections/garcy-client-logo-wall",
         "sections/garcy-testimonial-rail",
         "ui/garcy-command-palette",
@@ -7688,7 +7692,16 @@
       ],
       "componentPath": "registry/pages/garcy-studio-demo-page/component.tsx",
       "previewPath": "registry/pages/garcy-studio-demo-page/preview.tsx",
+      "stylesPath": "registry/pages/garcy-studio-demo-page/styles.module.css",
       "extraFiles": [
+        {
+          "name": "case-scene.tsx",
+          "path": "registry/pages/garcy-studio-demo-page/case-scene.tsx"
+        },
+        {
+          "name": "demo-cases.ts",
+          "path": "registry/pages/garcy-studio-demo-page/demo-cases.ts"
+        },
         {
           "name": "demo-data.ts",
           "path": "registry/pages/garcy-studio-demo-page/demo-data.ts"

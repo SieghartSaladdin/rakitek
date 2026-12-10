@@ -12,14 +12,18 @@ hover and pointer behaviour of the original engine (`src/engine/**`, `src/styles
 
 | | Before | After |
 | --- | ---: | ---: |
-| `same` | 15 | 55 |
-| `different` | 18 | 1 (#7, intentional) |
+| `same` | 15 | 59 |
+| `different` | 18 | 2 (#7, #62, intentional) |
 | `missing` | 24 | 1 (#57) |
-| Rows | 57 | 57 |
+| Rows | 57 | 62 |
+
+Rows 58-62 (open project → case page) were added on `fix/garcy-case-scene`; their "Before" is
+`48e7575`, where clicking a tile zoomed into it and then left an empty black stage.
 
 Not identical after the fix:
 
 - **#7 text wordmark**: the original wordmark is an authored brand Lottie. With `lottieSrc` the extract now plays a Lottie exactly like the original (frame-75 bounds, bottom-dot correction, play once, then buttons, then hover pixelation). The neutral demo has no brand Lottie, so the text fallback mirrors its beat instead: empty while loading, a dot drops and bounces, then bursts into the word, 3040 ms total (76 frames at 25 fps), then the buttons arrive.
+- **#62 case chrome**: the original hides its audio controls on a case page. The extract hides the spotlight, joy label and motion toggle the same way, but keeps the audio dock, because removing it would unmount the players and stop the music. The neutral demo has no audio, so nothing shows.
 - **#57 motion toggle**: the chrome pause button does not yet freeze the scenes. The original pauses the tornado spin, dome inertia, carousel inertia and the finale mark through a scene-wide `setPaused`. That needs a `paused` prop on every scene section and was left out of this pass.
 
 Known measurement noise: the original hides the stage until its engine boots (about 300-500 ms of
@@ -90,6 +94,11 @@ offsets from navigation can differ by that boot time. The extract frames were ta
 | 55 | Contact: TV raster on open + `contact-form-in` .65 s | contact-window | different (no raster) | same |
 | 56 | Contact steps: fade up and out 140 ms, next step grows from the old height and fades up 360 ms; Enter advances from any field; success check 850 ms | contact-window | different (fade-in only, also on open; Enter relied on native submit) | same |
 | 57 | Motion toggle pauses every scene | site-chrome + scenes | missing | missing |
+| 58 | Open project → case page: after the zoom (#28) the phase becomes `case`, the route `project/<slug>` is pushed and the case page starts; its three hero blocks stay hidden until snapshotted, then resolve from a 28 px mosaic (block `28(1−p)²`, 1400 ms) while rising from `translateY(100px)`, opacity .3 (1100 ms `cubic-bezier(.16,1,.3,1)`); the cover is decoded during the zoom (`app.ts openProject`, `project-pages.ts start/reveal`) | page `case` scene (`case-scene.tsx`, `#case/<slug>` pushed) + case-hero + case-blocks `caseRevealer` | missing (zoom ended on a blank stage) | same |
+| 59 | Case body: blocks snapshot 75% of a screen ahead, reveal at 1% visibility with the same mosaic + rise, inside the case scroller (`project-pages.ts` observers) | case-blocks `revealOnScroll` | different (900 ms canvas pixelation, no rise, 8% threshold) | same |
+| 60 | Close: fixed Back pill (20, 58), "Back to projects" and Escape hide the case at once and restart the dome (tiles fly in); the browser back button returns to the dome; there is no next-project link (`closeProject`, `project-pages.ts back`) | page `closeCase` + case-hero `fixedBack` + hash links | missing | same |
+| 61 | Case phase input: scene wheel, swipe and key gestures are ignored so the page scrolls natively (wheel, PageDown, Space) (`scene-input.ts` `phase === "case"`) | page `scene-input.ts` | missing | same |
+| 62 | Case phase chrome: spotlight, joy label, motion toggle and audio controls hidden from the zoom on; logo and command bar stay (`case.css`) | page `onCase` → stage-shell `spotlight`, site-chrome `showSinceLabel` / `showMotionToggle` | missing | different: the audio dock stays visible (hiding it would unmount the players and stop playback); the neutral demo has no dock |
 
 Reduced motion follows the original everywhere: reveals finish at once, exits become 150-180 ms fades,
 the spotlight layers are hidden, the ambient mosaic and wordmark burst do not run.
@@ -107,6 +116,8 @@ after the action (`motion/<scenario>-<label>.jpg`).
 | Tornado rise, headline reveal; wheel → tornado leave → dome | `motion/moment-rise.jpg`, `motion/moment-leave.jpg` |
 | Dome arrival, deep spotlight, Continue → story | `motion/projects-arrive.jpg`, `motion/projects-lens.jpg`, `motion/projects-leave.jpg` |
 | Open project zoom | `motion/project-open.jpg` |
+| Zoom → case page: hero mosaic + rise, then scroll reveal | `motion/case-enter.jpg` |
+| Case Back pill → dome restarts (tiles fly in) | `motion/case-close.jpg` |
 | Back: dome → tornado, story ↑ → dome | `motion/back-dome-to-moment.jpg`, `motion/back-story-to-dome.jpg` |
 | Story copy, title unfold, cards, wheel → depart → finale | `motion/approach-copy.jpg`, `motion/approach-title.jpg`, `motion/approach-cards-*.jpg`, `motion/approach-depart.jpg` |
 | Finale timeline, wheel ↑ → testimonials | `motion/studio-final.jpg`, `motion/studio-back.jpg` |

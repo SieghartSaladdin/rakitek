@@ -5,12 +5,12 @@
   "category": "case-study",
   "roles": ["story", "offerings"],
   "name": "Garcy Case Blocks",
-  "description": "Edge-to-edge case-study body on a paper ground: rounded media and dark text panels in fixed-ratio rows (text-left, text-right, portraits, compact), large muted statement paragraphs, blocks that resolve out of pixels as they scroll in, and a footer with closing copy, frosted back pill, mono facts and credits.",
+  "description": "Edge-to-edge case-study body on a paper ground: rounded media and dark text panels in fixed-ratio rows (text-left, text-right, portraits, compact), large muted statement paragraphs, blocks that resolve out of a pixel mosaic and rise 100px as they scroll in, and a footer with closing copy, frosted back pill, mono facts and credits.",
   "styling": "css-modules",
   "vibes": ["editorial", "cinematic"],
   "recommendedStyles": ["garcy-glass-noir"],
   "dependencies": [],
-  "composes": [],
+  "composes": ["ui/garcy-project-tile"],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "tags": ["case-study", "story", "media", "grid", "pixel", "portfolio", "organism"]
 }

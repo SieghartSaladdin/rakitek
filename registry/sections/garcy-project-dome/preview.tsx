@@ -18,6 +18,7 @@ export default function GarcyProjectDomePreview() {
       showControls={true}
       onBack={() => undefined}
       onContinue={() => undefined}
+      onProjectPress={() => undefined}
       onProjectOpen={() => undefined}
       projects={[
         { name: "Harbor Rowing Club", services: ["Branding", "Website design", "Strategy"], imageSrc: img("photo-1586023492125-27b2c045efd7"), href: "#harbor" },

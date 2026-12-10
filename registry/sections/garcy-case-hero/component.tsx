@@ -29,6 +29,8 @@ export interface GarcyCaseHeroProps {
   backLabel?: string;
   backHref?: string;
   showBack?: boolean;
+  /** Pin the back pill to the viewport so it stays put while a host page scrolls. */
+  fixedBack?: boolean;
 }
 
 export function GarcyCaseHero({
@@ -50,11 +52,12 @@ export function GarcyCaseHero({
   backLabel = "Back",
   backHref = "#work",
   showBack = true,
+  fixedBack = false,
 }: GarcyCaseHeroProps) {
   return (
     <section id={id} className={`${styles.wrap} ${styles[layout]}`} aria-label={title}>
       {showBack && (
-        <a className={styles.back} href={backHref}>
+        <a className={`${styles.back} ${fixedBack ? styles.fixedBack : ""}`} href={backHref}>
           <span aria-hidden="true">{"←"}</span> <span>{backLabel}</span>
         </a>
       )}
