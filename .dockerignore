@@ -10,3 +10,4 @@ anti-slop
 .env
 .env.*
 npm-debug.log*
+apps/web/public/local-fonts

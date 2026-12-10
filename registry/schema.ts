@@ -22,6 +22,22 @@ export const StyleMetaSchema = z.object({
     mono: z.string(),
     googleFontsUrl: z.string().url(),
   }),
+  /**
+   * Fonts the source site really uses. Commercial ones are never committed: they live in the
+   * git-ignored apps/web/public/local-fonts/<style-id>/ and load only with ?rkFonts=original
+   * (fidelity measurement). The public build uses `substitute`.
+   */
+  originalFonts: z
+    .array(
+      z.object({
+        family: z.string(),
+        role: z.enum(["display", "body", "mono", "accent"]),
+        license: z.enum(["commercial", "open"]),
+        foundry: z.string().optional(),
+        substitute: z.string(),
+      }),
+    )
+    .default([]),
   palettePreview: z.object({
     bg: z.string(),
     surface: z.string(),
@@ -90,6 +106,10 @@ export const ComponentMetaSchema = z.object({
   dependencies: z.array(z.string()).default([]),
   composes: z.array(ComposesRefSchema).default([]),
   sourceRef: z.string().min(2),
+  /** Files copied verbatim from the source project (paths relative to the component folder / sourceRef). */
+  copiedFrom: z
+    .array(z.object({ file: z.string(), source: z.union([z.string(), z.array(z.string()).min(1)]) }))
+    .default([]),
   tags: z.array(z.string()).default([]),
 });
 

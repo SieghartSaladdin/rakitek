@@ -5,6 +5,7 @@ import { checkUtilityClasses } from "./lint-utility-classes";
 import { checkRegistryImports } from "./lint-imports";
 import { checkReuse } from "./lint-reuse";
 import { checkLintSuppressions } from "./lint-suppressions";
+import { checkSourceParity, copiedFiles } from "./lint-source-parity";
 
 interface LintIssue {
   rule: string;
@@ -97,6 +98,8 @@ function checkSourceFiles(issues: LintIssue[]) {
     path.join(ROOT, "packages", "mcp", "src"),
   ];
   const exts = new Set([".ts", ".tsx", ".css"]);
+  // Verbatim source copies keep the source's file size and comments (see rakitek/source-parity).
+  const copies = copiedFiles(ROOT);
 
   for (const base of targets) {
     for (const file of walkFiles(base, exts)) {
@@ -104,7 +107,9 @@ function checkSourceFiles(issues: LintIssue[]) {
       const raw = fs.readFileSync(file, "utf8");
       const lines = raw.split(/\r?\n/);
 
-      if (lines.length > MAX_LINES) {
+      const isCopy = copies.has(rPath);
+
+      if (lines.length > MAX_LINES && !isCopy) {
         issues.push({
           rule: "rakitek/max-file-lines",
           file: rPath,
@@ -125,7 +130,7 @@ function checkSourceFiles(issues: LintIssue[]) {
       lines.forEach((line, idx) => {
         const lineNo = idx + 1;
 
-        if (isUiCopyFile && line.includes("\u2014")) {
+        if (isUiCopyFile && !isCopy && line.includes("\u2014")) {
           issues.push({
             rule: "antislop/no-em-dash (R-02)",
             file: rPath,
@@ -180,7 +185,7 @@ function checkSourceFiles(issues: LintIssue[]) {
           });
         }
 
-        if (BANNER_COMMENT_RE.test(line)) {
+        if (BANNER_COMMENT_RE.test(line) && !isCopy) {
           issues.push({
             rule: "antislop/no-decorative-comment-banner",
             file: rPath,
@@ -202,6 +207,9 @@ function main() {
   checkUtilityClasses(ROOT, issues);
   checkReuse(ROOT, issues);
   checkLintSuppressions(ROOT, issues);
+  const notices: string[] = [];
+  checkSourceParity(ROOT, issues, { notices });
+  notices.forEach((n) => console.log(n));
 
   if (issues.length === 0) {
     console.log("[rakitek lint] PASS: 0 issues.");

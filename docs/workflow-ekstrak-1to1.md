@@ -63,17 +63,36 @@ Jalankan penerima lokal sekali di terminal terpisah: `npm run fidelity:sink`. Pe
 5. **Scrollbar disembunyikan otomatis.** `rkSettle`/`rkNormalize` dan `fidelity:capture` menyembunyikan scrollbar di kedua sisi, karena lebar scrollbar berbeda antar Chrome (15px, 10px, atau 0) dan dulu membuat FAIL palsu seperti `1905 vs 1910`. Selalu panggil `await rkSettle(...)` atau `await rkNormalize()` sebelum `rkMeasure`. JSON tanpa `"normalized": true` dianggap capture lama dan diberi WARN oleh pembanding.
 6. Tidak perlu mengecek font secara manual. `rkMeasure` melaporkan `fontRendered`, yaitu font yang **benar-benar dipakai browser**, bukan yang tertulis di CSS. Ikuti `fontRendered` itu saat memilih token font.
 
-## 3. Tulis komponen
+## 3. Salin komponen (bukan tulis ulang)
 
-- Ikuti aturan di `AGENTS.md`: token `--rk-*`, tanpa hex, tanpa hardcode brand, dan teks lewat props dengan default yang netral.
-- Pakai **CSS Modules** untuk komponen high-fidelity supaya nilai px dan rumus `min(vw, vh)` bisa disalin persis dari aslinya.
-- Salin rumus ukuran responsif persis seperti aslinya, misalnya `font-size: min(1.80556vw, 3.20988vh)` di `@media (min-width: 1024px)`.
-- Kalau aslinya punya bug visual (misal ikon close 0px, backdrop tersembunyi oleh `div:empty`), tiru **tampilannya**, tapi pertahankan fungsi aksesibilitas (tombol close tetap ada, Escape menutup). Catat perbedaan ini di laporan.
-- `preview.tsx` harus mereproduksi keadaan yang sama dengan screenshot asli (jumlah item, teks, mata uang).
+Ekstrak = **menyalin kode REA apa adanya**, lalu mengganti seminimal mungkin. Menulis ulang dari nol dilarang karena timing, easing, dan detail efek pasti meleset (kejadian Garcy: algoritmanya sama, tapi orkestrasi yang ditulis ulang membuat teks muncul 0,8-1 detik lebih awal).
+
+1. **Pilih file source per komponen mengikuti batas modulnya.** Salin modul engine/efek/komponen dan CSS-nya ke folder komponen. Kalau CSS-nya bagian dari stylesheet besar, salin potongan aturan yang dipakai komponen itu, urutannya tetap.
+2. **Yang boleh diubah, hanya ini:**
+   | Boleh | Contoh |
+   |---|---|
+   | Path aset | foto/video/audio brand -> Unsplash atau aset netral, lewat props |
+   | Teks brand | copy, nama klien, logo -> props dengan default netral |
+   | Warna | `#0a0a0a` -> `var(--rk-bg)`; nilai token di `tokens.css` = nilai asli |
+   | Font | `font-family` -> token `--rk-font-*` (lihat Font di bawah) |
+   | Scoping | `document.querySelector`/listener global -> elemen root komponen |
+   | Import | `../dom` -> `./dom` (helper bersama ikut disalin ke folder ini) |
+   | Hapus | analytics, tracking, kode khusus brand yang tidak dipakai |
+   Durasi, easing, delay, urutan animasi, ukuran, dan algoritma efek **tidak boleh diubah**. Jangan juga merapikan format (prettier, memecah baris), karena perbandingan dilakukan per baris.
+3. **`component.tsx` cukup pembungkus tipis:** props, markup, lalu memasang engine salinan ke elemen root lewat `useEffect` dan membersihkannya saat unmount. Logika animasi tetap di file salinan.
+4. **Catat salinannya di `meta.json`:** `"copiedFrom": [{ "file": "pixel-text.ts", "source": "src/engine/effects/pixel-text.ts" }]` (`source` relatif ke folder `sourceRef`, boleh array kalau satu file menggabungkan beberapa potongan). Lint `rakitek/source-parity` membandingkan setiap salinan dengan source: minimal 85% baris harus sama setelah perubahan yang diizinkan dinormalkan, tidak boleh ada angka baru/berubah, dan minimal 50% kode folder harus berasal dari salinan. Komponen lama yang belum disalin ulang tercatat di `scripts/source-parity-legacy.json`; hapus id-nya dari sana saat komponen itu diekstrak ulang.
+5. Aturan lain tetap berlaku: token `--rk-*` tanpa hex, teks lewat props, kontras dan fokus. File salinan dikecualikan dari batas jumlah baris dan aturan gaya komentar.
+6. Kalau source punya pengatur global (misalnya satu `app.ts` yang mengatur semua scene), jangan dipotong paksa jadi section; salin ke template atau page.
+7. `preview.tsx` harus mereproduksi keadaan yang sama dengan screenshot asli (jumlah item, teks, mata uang).
+
+**Font.** Font asli dipakai untuk mengukur, tapi tidak pernah di-commit atau di-deploy:
+- Salin file font dari source ke `apps/web/public/local-fonts/<style-id>/` (di-gitignore dan dockerignore), lengkap dengan `fonts.css` berisi `@font-face` dan override token: `:root [data-rk-style="<style-id>"] { --rk-font-display: "Nama Asli", <pengganti>; ... }`.
+- Ukur ekstrak dengan `?rkFonts=original` di URL preview, sehingga perbandingan 1:1 memakai font yang sama persis.
+- Build publik memakai font gratis pengganti di `tokens.css`. Catat font asli di `meta.json` style: `"originalFonts": [{ "family", "role", "license", "foundry", "substitute" }]`.
 
 ## 4. Ukur hasil ekstrak dengan label yang sama
 
-1. Buka `http://localhost:3005/preview/<ui|section>/<id>` di viewport yang sama.
+1. Buka `http://localhost:3005/preview/<ui|section>/<id>?rkFonts=original` di viewport yang sama (font asli dari `local-fonts/`).
 2. Panggil `rkMeasure` dengan **label yang sama** dan selector versi rakitek. Nama kelas CSS Modules di build berbentuk `<hash>_namaKelas`, jadi pakai `[class$="_namaKelas"]`, atau `[class*="_namaKelas "]` kalau elemennya punya lebih dari satu kelas.
 3. Tunggu animasi buka (transition) selesai sebelum mengukur. Kalau `visible: false` atau posisi `x` berada di luar layar, berarti elemennya masih bergerak, jadi ukur ulang.
 4. Simpan ke `fidelity/<id>/extract-<lebar>.json`.
@@ -91,7 +110,7 @@ npm run fidelity -- fidelity/<id>/original-1024.json fidelity/<id>/extract-1024.
 
 **Samakan lebar kontainer.** Kalau di web asli section dibatasi oleh layout halaman (misalnya `width: calc(100vw - 90px)` untuk rail navbar), samakan dulu sebelum mengukur, contohnya `#hero{width:100% !important}`. Catat hal ini di REPORT. Yang dibandingkan adalah komponennya, bukan layout halamannya.
 
-**Font pengganti.** Kalau font asli berbayar, pilih font gratis yang **lebar hurufnya** paling mendekati, bukan yang bentuknya paling mirip. Ukur dengan canvas `measureText` untuk beberapa kandidat. Lebar yang mirip membuat baris teks turun di tempat yang sama, sehingga tinggi elemen ikut sama.
+**Font pengganti (build publik).** Pengukuran memakai font asli lewat `?rkFonts=original`. Untuk `tokens.css` publik, pilih font gratis yang **lebar hurufnya** paling mendekati, bukan yang bentuknya paling mirip. Ukur dengan canvas `measureText` untuk beberapa kandidat. Lebar yang mirip membuat baris teks turun di tempat yang sama, sehingga tinggi elemen ikut sama.
 
 Masukkan **semua** elemen yang terlihat ke daftar ukur, termasuk elemen kecil seperti isian progress bar, ikon, dan badge. Elemen yang tidak diukur tidak akan ketahuan bedanya.
 
@@ -130,6 +149,7 @@ User cukup membuka `REPORT.md` atau screenshotnya. Kalau user masih harus mengam
 
 ## Kesalahan yang sering terjadi (jangan diulang)
 
+- Menulis ulang komponen dari nol padahal kode REA-nya tersedia. Salin, lalu ubah hanya yang ada di tabel bagian 3.
 - Menebak gaya dari nama kelas atau desain umum, bukan mengukur aslinya. Contohnya progress bar dibuat merah aksen padahal aslinya hitam.
 - Menambah elemen yang tidak ada di aslinya (subtitle item, backdrop blur, pill radius).
 - Menghilangkan elemen yang ada di aslinya (thumbnail produk, kode mata uang "CAD").

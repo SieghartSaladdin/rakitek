@@ -20,6 +20,9 @@ export function StandalonePreview({
   const searchParams = useSearchParams();
   const styleId = searchParams.get("style") ?? defaultStyleId;
   const isThumb = searchParams.get("thumb") === "1";
+  // Fidelity measurement only: the source site's licensed fonts live in the git-ignored
+  // public/local-fonts/<style>/ folder on the extractor's machine and never ship publicly.
+  const originalFonts = searchParams.get("rkFonts") === "original";
   const measureRef = useRef<HTMLDivElement>(null);
   const [PreviewComp, setPreviewComp] = useState<ComponentType | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -101,6 +104,7 @@ export function StandalonePreview({
         fontFamily: "var(--rk-font-body)",
       }}
     >
+      {originalFonts && <link rel="stylesheet" href={`/local-fonts/${styleId}/fonts.css`} />}
       <div
         ref={measureRef}
         data-rk-preview-stage={kind}

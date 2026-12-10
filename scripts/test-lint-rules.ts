@@ -7,6 +7,7 @@ import { checkRegistryImports, type ImportLintIssue } from "./lint-imports";
 import { checkUtilityClasses } from "./lint-utility-classes";
 import { checkReuse } from "./lint-reuse";
 import { checkLintSuppressions } from "./lint-suppressions";
+import { testSourceParity } from "./test-lint-source-parity";
 
 function writeFile(root: string, relPath: string, content: string) {
   const full = path.join(root, relPath);
@@ -14,7 +15,7 @@ function writeFile(root: string, relPath: string, content: string) {
   fs.writeFileSync(full, content, "utf8");
 }
 
-function makeFixture(
+export function makeFixture(
   files: Record<string, string>,
 ): { root: string; run: () => ImportLintIssue[]; cleanup: () => void } {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "rakitek-lint-test-"));
@@ -235,7 +236,9 @@ function runTests() {
     }
   }
 
-  console.log("[rakitek lint-rules test] All 8 synthetic lint rule assertions passed.");
+  testSourceParity(makeFixture);
+
+  console.log("[rakitek lint-rules test] All 9 synthetic lint rule assertions passed.");
 }
 
 runTests();

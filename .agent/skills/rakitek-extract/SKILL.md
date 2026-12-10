@@ -15,11 +15,19 @@ Use this skill whenever the user says things like:
 ## Target Repository
 - Default Rakitek root: `C:\Users\Fafnir\Documents\rea-web\rakitek`
 
+## Copy-First Rule (mandatory, read before anything else)
+Extraction means **copying the REA source code as is**, not rewriting it from scratch. Rewrites drift in timing, easing and effect details even when the algorithm looks the same.
+- Copy each component's source modules (engine, effects, component files) and its CSS rules verbatim into the component folder, cut along the source's own module boundaries. A global orchestrator (one `app.ts` driving every scene) goes into a template or page, not into forced sections.
+- Allowed edits only: asset paths (brand photos/video/audio -> Unsplash or neutral assets via props), brand text (copy, client names, logos -> props with neutral defaults), colours (hex -> `var(--rk-*)` with the token value equal to the original), `font-family` -> `--rk-font-*`, scoping (`document`/global listeners -> the component root), `../` imports -> copied local helpers, and deleting analytics/brand-only code. Never change durations, easing, delays, animation order, sizes or effect algorithms, and never reformat copied code.
+- `component.tsx` is a thin wrapper: props, markup, then mount the copied engine on the root in `useEffect` and clean it up on unmount.
+- List every copy in `meta.json` `copiedFrom: [{ "file": "<path in component folder>", "source": "<path relative to sourceRef>" }]`. Lint `rakitek/source-parity` compares each copy with its source (>= 85% identical lines after normalising the allowed edits, no new or changed numbers, >= 50% of the folder's code from copies). Ids in `scripts/source-parity-legacy.json` are pre-rule rewrites; remove an id from that list when you re-extract it.
+- Fonts: copy the source's font files to the git-ignored `apps/web/public/local-fonts/<style-id>/` with a `fonts.css` (`@font-face` + `:root [data-rk-style="<style-id>"] { --rk-font-*: "Original", <substitute>; }`) and measure extracts with `?rkFonts=original`, so fidelity compares identical fonts. Commercial fonts are never committed or deployed: `tokens.css` uses the closest free substitute and the style `meta.json` records `originalFonts`.
+
 ## Step-by-Step Extraction Procedure
 
 ### 0. Atomic Audit (Before Writing Any Component)
 Read the source project's `package.json`, `globals.css` / theme CSS, `src/app/page.tsx`, and all component folders. Produce a concrete **Atomic Classification Map** before coding:
-- **Website Style DNA** (`registry/styles/<style-id>/`): surface/bg/fg/accent palette, display + body + mono font pairing (verified via browser `fontRendered` with open Google Fonts equivalents), border radii, easing curve, overall vibe.
+- **Website Style DNA** (`registry/styles/<style-id>/`): surface/bg/fg/accent palette copied from the source CSS values, display + body + mono font pairing (original fonts in `local-fonts/` for measurement, open Google Fonts substitutes in `tokens.css`, see Copy-First Rule), border radii, easing curve, overall vibe.
 - **Atoms** (`registry/ui/<id>/`, `level: "atom"`): indivisible primitives (`button`, `badge`, `ticker`, `icon-button`).
 - **Molecules** (`registry/ui/<id>/`, `level: "molecule"`): small cohesive units combining 2-3 atoms (`input` + submit, `card`, `slider-controls`, `search-bar`).
 - **Organisms** (`registry/sections/<id>/`, or `registry/ui/<id>/` for standalone `drawer`/`modal`, `level: "organism"`): complete functional blocks or page sections (`navbar`, `hero`, `quiz`, `showcase`, `faq`, `pricing`, `footer`).
@@ -34,19 +42,19 @@ Read the source project's `package.json`, `globals.css` / theme CSS, `src/app/pa
 
 ### 1. Extract Website Style (Optional if new style)
 Create `registry/styles/<style-id>/`:
-- `meta.json` — valid against `StyleMetaSchema` (`id`, `name`, `vibe`, `description`, `sourceRef`, `fonts` with `googleFontsUrl`, `palettePreview`, `tags`).
+- `meta.json` — valid against `StyleMetaSchema` (`id`, `name`, `vibe`, `description`, `sourceRef`, `fonts` with `googleFontsUrl`, `originalFonts`, `palettePreview`, `tags`).
 - `tokens.css` — scoped under `[data-rk-style="<style-id>"]` defining all required `--rk-*` variables:
   `--rk-bg`, `--rk-surface`, `--rk-surface-elevated`, `--rk-fg`, `--rk-fg-muted`, `--rk-accent`, `--rk-accent-fg`, `--rk-highlight`, `--rk-border`, `--rk-border-strong`, `--rk-font-display`, `--rk-font-body`, `--rk-font-mono`, `--rk-display-transform`, `--rk-display-tracking`, `--rk-radius-sm`, `--rk-radius-md`, `--rk-radius-lg`, `--rk-radius-pill`, `--rk-shadow`, `--rk-ease`.
 
 ### 2. Extract High-Fidelity, White-Label UI Components & Sections
 For each extracted component, create `registry/ui/<id>/`, `registry/sections/<id>/`, `registry/templates/<id>/`, or `registry/pages/<id>/` containing:
 1. `meta.json` — valid against `ComponentMetaSchema` (`id` MUST match folder name, `kind`: `"ui"` or `"section"`, `level`: `"atom" | "molecule" | "organism"`, `composes`: array of `"<folder>/<id>"` matching actual `@registry/<folder>/<id>/component` imports or `[]`, `styling`: `"css-modules"` | `"tailwind"` | `"hybrid"`, `dependencies`: original motion/interaction libraries such as `["gsap"]`, `["swiper", "gsap"]`, `["motion"]`, `["three"]`, `["matter-js"]`; sections also need `roles`: what the section communicates on any site, from `navigation | hero | offerings | about | process | story | stats | proof | engagement | signup | contact | footer | cart`, e.g. a coffee product rail is `["offerings"]` so `plan_page` can offer it for a company's services). A component may only import components with the same or lower `level`, and local helpers must stay in the same folder via `./`.
-2. `styles.module.css` (Recommended for CSS-heavy / custom-motion / editorial websites) — **1:1 Source-Faithful Geometry Rule:** NEVER paraphrase or invent generic replacement grids from memory. Read the exact source TSX and CSS stylesheet rules (`grid-template-columns`, `grid-column` tracks, `vw`/`vh` display scale, `aspect-ratio`, `border-radius`, `box-shadow`, easing curves, keyframes, and hover transitions) and port them faithfully into `styles.module.css`, replacing ONLY hardcoded hex colors and proprietary font names with `var(--rk-*)` tokens and `color-mix(in srgb, var(--rk-...) ..., ...)`.
+2. `styles.module.css` — the source CSS rules for this component **copied verbatim** (same order, same values), replacing ONLY hex colors and proprietary font names with `var(--rk-*)` tokens. Listed in `copiedFrom`.
 3. `component.tsx` — MUST follow the Rakitek Styling-Agnostic Contract:
    - **Preserve native mechanics:** Keep real animation/interaction engines (`gsap`, `swiper`, `three`, `matter-js`, etc.) when present in the source website; never dumb down complex motion into static placeholders.
    - **Zero brand leftovers:** No original brand names, copyrighted copy, private CDN URLs, or obfuscated/Webflow CSS classes. Expose clean optional media props (`backgroundImage`, `imageSrc`, `galleryImages`) with graceful token-styled fallbacks.
    - **Token-only styling:** CSS Modules (`styles.module.css`), Tailwind, or Hybrid — all colors, fonts, radii, and easing MUST reference `var(--rk-*)` CSS variables (zero hardcoded hex literals in both `.tsx` and `.module.css`).
-   - **Readable & AI-editable:** Clean TypeScript props interface with sensible defaults, `<= 250` lines per file.
+   - **Readable & AI-editable:** Clean TypeScript props interface with sensible defaults. New wrapper files stay `<= 250` lines; files listed in `copiedFrom` keep the source's size.
    - **No scroll conflicts:** Never instantiate `Lenis` inside a component.
    - **Reusable outside the source site** (users adapt sections only through props, so every gap here becomes a dead end for them). Defaults must reproduce the original 1:1:
      - `id?: string` on the root element, so navigation can link to the section.
@@ -59,7 +67,7 @@ For each extracted component, create `registry/ui/<id>/`, `registry/sections/<id
 ### 3. Measure 1:1 Browser Fidelity, Auto-Sync, Lint & Verify
 Follow [docs/workflow-ekstrak-1to1.md](../../../docs/workflow-ekstrak-1to1.md) strictly for every extracted component:
 1. Measure the live original website (`1920x980` and `1024x768`, plus `375x812` if responsive) using `scripts/fidelity/measure.js` (via `npm run fidelity:sink` or `npm run fidelity:capture -- <job.json>`) and save JSON + screenshots under `fidelity/<id>/`.
-2. Build & restart the showcase server, then measure `/preview/<kind>/<id>` with the exact same labels and viewports.
+2. Build & restart the showcase server, then measure `/preview/<kind>/<id>?rkFonts=original` with the exact same labels and viewports.
 3. Run `npm run fidelity -- fidelity/<id>/original-1920.json fidelity/<id>/extract-1920.json` and `1024` until `0 FAIL`, and document every intentional WARN + side-by-side screenshots in `fidelity/<id>/REPORT.md`.
 4. Run the single gate inside `C:\Users\Fafnir\Documents\rea-web\rakitek` until it exits 0:
 ```bash
