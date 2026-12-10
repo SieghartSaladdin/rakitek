@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { GarcyContinueArrow } from "@registry/ui/garcy-continue-arrow/component";
 import { GarcyNotificationCard } from "@registry/ui/garcy-notification-card/component";
-import { arrive, drop } from "./motion";
+import { arrive, deliveryClock, drop, dropScreen, revealReel } from "./motion";
 import styles from "./styles.module.css";
 
 export interface GarcyStackMessage {
@@ -13,7 +13,15 @@ export interface GarcyStackMessage {
   timestamp?: string;
 }
 
+/** Lets a host drive the scene from its own gestures (wheel, swipe, keys). */
+export interface GarcyNotificationStackHandle {
+  /** Same as clicking the stack: drop the cards (and the screen) away, then call onContinue. */
+  proceed: () => void;
+  isReady: () => boolean;
+}
+
 export interface GarcyNotificationStackProps {
+  ref?: Ref<GarcyNotificationStackHandle>;
   id?: string;
   layout?: "standalone" | "scene";
   /** Screen-reader heading of the scene. */
@@ -30,13 +38,26 @@ export interface GarcyNotificationStackProps {
   readyLabel?: string;
   continueLabel?: string;
   showContinue?: boolean;
+  /** Pause after the last card lands before the stack becomes clickable. */
+  settleMs?: number;
+  /** Image held over the reel until its first video frame paints, then faded away. */
+  revealImageSrc?: string;
+  revealFadeMs?: number;
+  /** After the cards fall, the whole screen drops below the stage. */
+  exitDrop?: boolean;
+  /** Stops the delivery clock (e.g. while a dialog is open). */
+  paused?: boolean;
+  /** Touch: the first tap fans the stack out, the next tap continues. */
+  pinnedLabel?: string;
   /** Called after the cards drop away. */
   onContinue?: () => void;
+  onReady?: () => void;
 }
 
 const CARD_HEIGHT = 103.142;
 
 export function GarcyNotificationStack({
+  ref,
   id,
   layout = "standalone",
   title,
@@ -51,15 +72,31 @@ export function GarcyNotificationStack({
   readyLabel = "Continue. Hover or focus to fan out the messages.",
   continueLabel = "Continue",
   showContinue = true,
+  settleMs = 600,
+  revealImageSrc,
+  revealFadeMs = 1400,
+  exitDrop = true,
+  paused = false,
+  pinnedLabel = "Messages expanded. Tap a message to continue.",
   onContinue,
+  onReady,
 }: GarcyNotificationStackProps) {
   const rootRef = useRef<HTMLElement | null>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const revealRef = useRef<HTMLDivElement | null>(null);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+  const readyRef = useRef(onReady);
+  readyRef.current = onReady;
+  const touchRef = useRef(false);
   const [started, setStarted] = useState(start === "mount");
   const [count, setCount] = useState(0);
+  const [settled, setSettled] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [pinned, setPinned] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const ready = count === messages.length && count > 0;
+  const ready = settled && count > 0;
 
   useEffect(() => {
     if (started || !rootRef.current) return;
@@ -74,10 +111,17 @@ export function GarcyNotificationStack({
   }, [started]);
 
   useEffect(() => {
-    if (!started) return;
-    const timers = messages.map((_, i) => window.setTimeout(() => setCount(i + 1), firstDelayMs + i * intervalMs));
-    return () => timers.forEach(clearTimeout);
-  }, [started, messages, firstDelayMs, intervalMs]);
+    if (!started || !messages.length) return;
+    const stopReveal = revealRef.current ? revealReel(revealRef.current, videoRef.current, revealFadeMs) : () => undefined;
+    const stopClock = deliveryClock(messages.length, firstDelayMs, intervalMs, settleMs, () => !pausedRef.current, setCount, () => {
+      setSettled(true);
+      readyRef.current?.();
+    });
+    return () => {
+      stopReveal();
+      stopClock();
+    };
+  }, [started, messages, firstDelayMs, intervalMs, settleMs, revealFadeMs]);
 
   useEffect(() => {
     if (count > 0) arrive(cardRefs.current[count - 1]);
@@ -86,10 +130,12 @@ export function GarcyNotificationStack({
   const proceed = useCallback(async () => {
     if (!ready || leaving) return;
     setLeaving(true);
-    setExpanded(false);
-    await drop(cardRefs.current.slice(0, count));
+    const cards = drop(cardRefs.current.slice(0, count));
+    const screen = exitDrop && rootRef.current ? dropScreen(rootRef.current) : Promise.resolve();
+    await Promise.all([cards, screen]);
     onContinue?.();
-  }, [ready, leaving, count, onContinue]);
+  }, [ready, leaving, count, exitDrop, onContinue]);
+  useImperativeHandle(ref, () => ({ proceed: () => void proceed(), isReady: () => ready && !leaving }), [proceed, ready, leaving]);
 
   const reach = ((count - 1) * (CARD_HEIGHT + cardGap)) / 2;
   return (
@@ -100,29 +146,51 @@ export function GarcyNotificationStack({
       aria-label={title}
     >
       <h2 className={styles.srOnly}>{title}</h2>
-      {(videoSrc || posterSrc) && <video className={styles.reel} src={videoSrc} poster={posterSrc} muted loop playsInline autoPlay={Boolean(videoSrc)} preload="metadata" aria-hidden="true" />}
+      {(videoSrc || posterSrc) && <video ref={videoRef} className={styles.reel} src={videoSrc} poster={posterSrc} muted loop playsInline autoPlay={Boolean(videoSrc)} preload="metadata" aria-hidden="true" />}
       <div className={styles.shade} aria-hidden="true" />
       <div className={styles.dither} aria-hidden="true" />
-      <div className={styles.reveal} aria-hidden="true" />
+      <div
+        ref={revealRef}
+        className={styles.reveal}
+        aria-hidden="true"
+        style={revealImageSrc ? { background: `url("${revealImageSrc}") var(--focal, 50%) center / cover` } : undefined}
+      />
       <div
         className={styles.stack}
         role="button"
         tabIndex={leaving ? -1 : 0}
-        aria-label={ready ? readyLabel : arrivingLabel}
+        aria-label={pinned ? pinnedLabel : ready ? readyLabel : arrivingLabel}
         aria-expanded={expanded}
         aria-disabled={!ready}
         data-ready={ready}
         data-expanded={expanded}
         style={{ ["--fan-reach" as string]: `${reach}px` }}
         onPointerEnter={(e) => e.pointerType === "mouse" && ready && !leaving && setExpanded(true)}
-        onPointerLeave={() => setExpanded(false)}
-        onFocus={() => ready && !leaving && setExpanded(true)}
-        onBlur={() => setExpanded(false)}
-        onClick={() => void proceed()}
+        onPointerLeave={(e) => !pinned && document.activeElement !== e.currentTarget && !leaving && setExpanded(false)}
+        onPointerDown={(e) => (touchRef.current = e.pointerType === "touch")}
+        onFocus={(e) => e.currentTarget.matches(":focus-visible") && ready && !leaving && setExpanded(true)}
+        onBlur={() => {
+          setPinned(false);
+          if (!leaving) setExpanded(false);
+        }}
+        onClick={(e) => {
+          if (!ready || leaving || !(e.target as Element).closest("li")) return;
+          const touch = touchRef.current || matchMedia("(hover: none), (max-width: 520px)").matches;
+          if (touch && !pinned) {
+            setPinned(true);
+            setExpanded(true);
+            return;
+          }
+          void proceed();
+        }}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             void proceed();
+          }
+          if (e.key === "Escape") {
+            setPinned(false);
+            setExpanded(false);
           }
         }}
       >
@@ -156,7 +224,7 @@ export function GarcyNotificationStack({
       </p>
       {showContinue && (
         <div className={styles.continue}>
-          <GarcyContinueArrow ready={ready && !leaving} ariaLabel={continueLabel} onClick={() => void proceed()} />
+          <GarcyContinueArrow ready={ready} ariaLabel={continueLabel} onClick={() => void proceed()} />
         </div>
       )}
     </section>

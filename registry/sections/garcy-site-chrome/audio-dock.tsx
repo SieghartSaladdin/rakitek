@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { PulseButton } from "./pulse-button";
 import styles from "./styles.module.css";
 
 export interface GarcyAudioTrack {
@@ -41,8 +42,7 @@ export function AudioDock({ tracks, groupLabel, playLabel, pauseLabel }: { track
       {tracks.slice(0, 2).map((track, i) => (
         <div className={styles.channel} key={track.src}>
           <ChannelIcon icon={track.icon ?? (i === 0 ? "speaker" : "waveform")} />
-          <button
-            type="button"
+          <PulseButton
             className={`${styles.play} ${playing === i ? styles.playing : ""}`}
             aria-pressed={playing === i}
             aria-label={`${playing === i ? pauseLabel : playLabel} ${track.label}`}
@@ -57,7 +57,7 @@ export function AudioDock({ tracks, groupLabel, playLabel, pauseLabel }: { track
                 <path d="M.6 1.1v9.2c0 .5.5.8.9.5l8-4.6c.4-.2.4-.8 0-1L1.5.6C1.1.3.6.6.6 1.1z" stroke="currentColor" strokeWidth="1.1" />
               </svg>
             )}
-          </button>
+          </PulseButton>
           <audio
             ref={(node) => {
               refs.current[i] = node;

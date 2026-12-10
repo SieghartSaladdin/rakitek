@@ -10,7 +10,7 @@
   "vibes": ["cinematic", "minimal"],
   "recommendedStyles": ["garcy-glass-noir"],
   "dependencies": [],
-  "composes": ["ui/garcy-command-bar"],
+  "composes": ["ui/garcy-command-bar", "ui/garcy-glass-button"],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "tags": ["navigation", "header", "chrome", "audio", "command-k", "glass", "organism"]
 }

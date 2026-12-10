@@ -1,4 +1,5 @@
-import { clamp, flightOffset, quadMatrix, tileMetrics, wrapPosition, type Point } from "./dome-math";
+import { clamp, quadMatrix, tileMetrics, wrapPosition, type Point } from "./dome-math";
+import { departTiles, tileFlight, zoomIntoTile } from "./exit";
 
 export interface DomeTile {
   card: HTMLElement;
@@ -7,13 +8,19 @@ export interface DomeTile {
   line: number;
 }
 
+export interface DomeControl {
+  leave: () => Promise<void>;
+  open: (card: HTMLElement) => Promise<void>;
+  dispose: () => void;
+}
+
 /** Infinite barrel-warped gallery: drag, wheel or arrow keys pan a wrapped grid; the cursor pushes tiles apart like a lens. */
-export function runDome(root: HTMLElement, surface: HTMLElement, tiles: DomeTile[], columns: number, rows: number, onPress: (card: HTMLElement) => void) {
+export function runDome(root: HTMLElement, surface: HTMLElement, tiles: DomeTile[], columns: number, rows: number, onPress: (card: HTMLElement) => void): DomeControl {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let x = 0, y = 0, tx = 0, ty = 0, vx = 0, vy = 0, cx = 0, cy = 0, ctx = 0, cty = 0, lens = 0, lensTarget = 0;
   let width = 0, height = 0, left = 0, top = 0, m = tileMetrics(1);
   let pointer: number | null = null, dragX = 0, dragY = 0, dragTX = 0, dragTY = 0, distance = 0, pressed: HTMLElement | null = null;
-  let frame = 0, last = 0, running = false;
+  let frame = 0, last = 0, running = false, active = true;
 
   function measure() {
     const b = root.getBoundingClientRect();
@@ -76,7 +83,7 @@ export function runDome(root: HTMLElement, surface: HTMLElement, tiles: DomeTile
     if (running) frame = requestAnimationFrame(tick);
   }
   const wake = () => {
-    if (running) return;
+    if (running || !active) return;
     running = true;
     last = performance.now();
     frame = requestAnimationFrame(tick);
@@ -87,7 +94,7 @@ export function runDome(root: HTMLElement, surface: HTMLElement, tiles: DomeTile
   };
   const offs = [
     on(surface, "pointerdown", (e) => {
-      if (e.button !== 0) return;
+      if (!active || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       pressed = (e.target as Element).closest<HTMLElement>("[data-dome-tile]");
       distance = 0; pointer = e.pointerId; dragX = e.clientX; dragY = e.clientY; dragTX = tx; dragTY = ty; vx = vy = 0;
       surface.setPointerCapture(pointer);
@@ -104,7 +111,7 @@ export function runDome(root: HTMLElement, surface: HTMLElement, tiles: DomeTile
     }),
     on(surface, "pointerleave", () => { lensTarget = 0; wake(); }),
     on(surface, "pointerup", () => {
-      if (pressed && distance < 7) onPress(pressed);
+      if (active && pressed && distance < 7) onPress(pressed);
       pointer = null; pressed = null;
       delete root.dataset.dragging;
       wake();
@@ -112,13 +119,15 @@ export function runDome(root: HTMLElement, surface: HTMLElement, tiles: DomeTile
     on(surface, "click", (e) => { if ((e.target as Element).closest("a") && !e.metaKey && !e.ctrlKey) e.preventDefault(); }),
     on(surface, "dragstart", (e) => e.preventDefault()),
     on(root, "wheel", (e) => {
-      if (e.ctrlKey) return;
+      if (!active || e.ctrlKey) return;
       e.preventDefault();
+      e.stopPropagation();
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1;
       tx -= e.deltaX * unit; ty -= e.deltaY * unit; vx = vy = 0;
       wake();
     }, { passive: false }),
     on(root, "keydown", (e) => {
+      if (!active) return;
       const tile = (e.target as Element).closest<HTMLElement>("[data-dome-tile]");
       if (tile && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onPress(tile); return; }
       const step = { ArrowLeft: [0.7, 0], ArrowRight: [-0.7, 0], ArrowUp: [0, 0.7], ArrowDown: [0, -0.7], PageUp: [0, 0.7], PageDown: [0, -0.7] }[e.key];
@@ -133,16 +142,38 @@ export function runDome(root: HTMLElement, surface: HTMLElement, tiles: DomeTile
   window.addEventListener("resize", resize);
   measure();
   paint();
-  if (!reduced) {
-    for (const t of tiles) {
-      if (t.card.style.visibility !== "visible") continue;
-      const { dx, dy } = flightOffset(t.card);
-      t.card.animate([{ translate: `${dx}px ${dy}px`, rotate: `${(Math.random() - 0.5) * 70}deg`, opacity: 0 }, { translate: "0 0", rotate: "0deg", opacity: 1 }], { duration: 1450, delay: Math.random() * 160, easing: "cubic-bezier(.2,.7,.25,1)", fill: "backwards" });
-    }
-  }
-  return () => {
+  const visible = () => tiles.filter((t) => t.card.style.visibility === "visible").map((t) => t.card);
+  // Tiles fly in from beyond the edges; the gallery takes focus once they have landed.
+  root.inert = true;
+  const arrivals = reduced ? [surface.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 })] : visible().map((card) => tileFlight(card, true, 1450, "cubic-bezier(.2,.7,.25,1)"));
+  Promise.all(arrivals.map((a) => a.finished.catch(() => undefined))).then(() => {
+    if (!active) return;
+    root.inert = false;
+    root.focus({ preventScroll: true });
+  });
+  const stop = () => {
+    active = false;
+    running = false;
     cancelAnimationFrame(frame);
-    offs.forEach((off) => off());
-    window.removeEventListener("resize", resize);
+    arrivals.forEach((a) => a.cancel());
+    root.inert = true;
+  };
+  return {
+    leave: async () => {
+      const cards = visible();
+      stop();
+      await departTiles(cards, reduced);
+    },
+    open: async (card) => {
+      const cards = visible();
+      stop();
+      await zoomIntoTile(root, surface, card, cards, reduced);
+    },
+    dispose: () => {
+      stop();
+      root.inert = false;
+      offs.forEach((off) => off());
+      window.removeEventListener("resize", resize);
+    },
   };
 }

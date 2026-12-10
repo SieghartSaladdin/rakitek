@@ -20,12 +20,21 @@ async function paintLit(el: HTMLElement, probe: HTMLCanvasElement, source: HTMLC
     const range = document.createRange();
     range.selectNodeContents(node);
     const box = range.getBoundingClientRect();
+    // Wrap the text so a zero-height marker measures the real alphabetic baseline, then unwrap.
+    const wrap = document.createElement("span");
+    const marker = document.createElement("span");
+    wrap.style.cssText = "padding:0;margin:0;border:0";
+    marker.style.cssText = "display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline";
+    node.before(wrap);
+    wrap.append(node, marker);
+    const baseline = marker.getBoundingClientRect().top;
+    wrap.replaceWith(node);
     paint.font = `${s.fontStyle} ${s.fontWeight} ${parseFloat(s.fontSize) * 2}px ${s.fontFamily}`;
     paint.letterSpacing = s.letterSpacing === "normal" ? "0px" : `${parseFloat(s.letterSpacing) * 2}px`;
     paint.fillStyle = ink;
-    paint.textBaseline = "middle";
+    paint.textBaseline = "alphabetic";
     const upper = s.textTransform === "uppercase" ? text.toUpperCase() : text;
-    paint.fillText(upper, (box.left - r.left) * 2, (box.top + box.height / 2 - r.top) * 2);
+    paint.fillText(upper, (box.left - r.left) * 2, (baseline - r.top) * 2);
   }
   for (const svg of el.querySelectorAll("svg")) {
     const box = svg.getBoundingClientRect();
@@ -108,9 +117,7 @@ export function usePixelPulse(
       };
       frame = requestAnimationFrame(tick);
     };
-    const onEnter = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") void start();
-    };
+    const onEnter = () => void start();
     const onFocus = () => {
       if (el.matches(":focus-visible")) void start();
     };

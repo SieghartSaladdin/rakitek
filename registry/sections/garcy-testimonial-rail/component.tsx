@@ -13,7 +13,7 @@ export interface GarcyTestimonialRailProps {
   layout?: "standalone" | "embedded";
   items: GarcyRailItem[];
   label?: string;
-  /** First cards sweep in from the right when the rail scrolls into view. */
+  /** First cards sweep in from the right when the rail scrolls into view; false leaves card motion to the parent scene. */
   entrance?: boolean;
   className?: string;
 }
@@ -47,7 +47,7 @@ export function GarcyTestimonialRail({
   const rail = (
     <div
       ref={railRef}
-      className={[styles.rail, shown ? styles.shown : "", className ?? ""].filter(Boolean).join(" ")}
+      className={[styles.rail, shown ? styles.shown : "", entrance ? "" : styles.driven, className ?? ""].filter(Boolean).join(" ")}
       tabIndex={0}
       role="region"
       aria-label={label}

@@ -3,6 +3,8 @@
 import { forwardRef, type CSSProperties, type MouseEventHandler } from "react";
 import styles from "./styles.module.css";
 
+export { pixelCard, type PixelCard } from "./pixel-card";
+
 export interface GarcyProjectTileProps {
   name: string;
   services?: string[];

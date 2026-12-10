@@ -50,6 +50,10 @@
   transform: none;
 }
 
+.driven .card {
+  transition: none;
+}
+
 @media (max-width: 699px) {
   .track {
     padding-inline: 24px;

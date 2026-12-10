@@ -9,11 +9,19 @@ interface Item {
   spin: number;
 }
 
+export interface TornadoControl {
+  /** Cards fly up and off the stage; resolves when they are gone. */
+  leave: () => Promise<void>;
+  dispose: () => void;
+}
+
+const settle = (a: Animation) => a.finished.then(() => undefined, () => undefined);
+
 /**
- * 3D tornado of cards: they rise, assemble into a rotating helix, and can be dragged
- * (yaw/tilt/pan), wheeled horizontally, or steered with arrow keys. Returns a dispose fn.
+ * 3D tornado of cards: once the images decode (2s cap) they rise, assemble into a rotating
+ * helix, and can be dragged (yaw/tilt/pan), wheeled horizontally, or steered with arrow keys.
  */
-export function runTornado(scene: HTMLElement, gallery: HTMLElement, onExplore: () => void) {
+export function runTornado(scene: HTMLElement, gallery: HTMLElement, onExplore: () => void, onStart: () => void, formed = false): TornadoControl {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items: Item[] = [...gallery.children].map((card, index) => ({
     card: card as HTMLElement,
@@ -22,7 +30,7 @@ export function runTornado(scene: HTMLElement, gallery: HTMLElement, onExplore: 
     spin: (Math.random() - 0.5) * 110,
   }));
   let angle = 0, yaw = 0, targetYaw = 0, tilt = 0, targetTilt = 0, pan = 0, targetPan = 0, velocity = 0;
-  let flight = reduced ? 3600 : 0, last = performance.now(), frame = 0, dragging = false, pointer: number | null = null;
+  let flight = reduced || formed ? 3600 : 0, last = performance.now(), frame = 0, dragging = false, pointer: number | null = null, active = false;
   let lastX = 0, lastY = 0;
   const panLimit = () => scene.clientHeight * 0.3;
 
@@ -48,6 +56,7 @@ export function runTornado(scene: HTMLElement, gallery: HTMLElement, onExplore: 
     }
   }
   function tick(now: number) {
+    if (!active) return;
     if (document.hidden) {
       frame = requestAnimationFrame(tick);
       return;
@@ -72,7 +81,7 @@ export function runTornado(scene: HTMLElement, gallery: HTMLElement, onExplore: 
     onExplore();
   };
   const down = (e: PointerEvent) => {
-    if (e.button !== 0 || (e.target as Element).closest("button")) return;
+    if (!active || e.button !== 0 || (e.target as Element).closest("button")) return;
     dragging = true;
     pointer = e.pointerId;
     velocity = 0;
@@ -98,13 +107,14 @@ export function runTornado(scene: HTMLElement, gallery: HTMLElement, onExplore: 
     delete scene.dataset.dragging;
   };
   const wheel = (e: WheelEvent) => {
-    if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) return;
+    if (!active || e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) return;
     e.preventDefault();
+    e.stopPropagation();
     targetYaw += (e.deltaX + e.deltaY) * 0.1;
     explore();
   };
   const key = (e: KeyboardEvent) => {
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home"].includes(e.key)) return;
+    if (!active || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home"].includes(e.key)) return;
     e.preventDefault();
     if (e.key === "ArrowLeft") targetYaw -= 24;
     if (e.key === "ArrowRight") targetYaw += 24;
@@ -121,9 +131,41 @@ export function runTornado(scene: HTMLElement, gallery: HTMLElement, onExplore: 
   scene.addEventListener("wheel", wheel, { passive: false });
   scene.addEventListener("keydown", key);
   window.addEventListener("resize", position);
-  position();
-  frame = requestAnimationFrame(tick);
-  return () => {
+  let disposed = false;
+  const decoded = Promise.allSettled(items.map(({ card }) => card.querySelector("img")?.decode()));
+  (formed ? Promise.resolve() : Promise.race([decoded, new Promise((r) => setTimeout(r, 2000))])).then(() => {
+    if (disposed) return;
+    active = true;
+    last = performance.now();
+    position();
+    onStart();
+    frame = requestAnimationFrame(tick);
+  });
+  const leave = async () => {
+    active = false;
+    cancelAnimationFrame(frame);
+    const height = scene.clientHeight;
+    await Promise.all(
+      items.map(({ card, index, scatter, spin }) => {
+        const from = card.style.transform;
+        return settle(
+          card.animate(
+            reduced
+              ? [{ opacity: 1 }, { opacity: 0 }]
+              : [
+                  { transform: from, opacity: 1 },
+                  { transform: `${from} translate3d(${scatter * 180}px,40px,0) rotateZ(${spin * 0.1}deg)`, opacity: 1, offset: 0.15 },
+                  { transform: `${from} translate3d(${scatter * 1800}px,${-height * 3}px,0) rotateZ(${spin * 3}deg)`, opacity: 0 },
+                ],
+            { duration: reduced ? 180 : 1500, delay: reduced ? 0 : index * 22, easing: "cubic-bezier(.55,0,.8,.4)", fill: "forwards" },
+          ),
+        );
+      }),
+    );
+  };
+  const dispose = () => {
+    disposed = true;
+    active = false;
     cancelAnimationFrame(frame);
     scene.removeEventListener("pointerdown", down);
     scene.removeEventListener("pointermove", move);
@@ -134,4 +176,5 @@ export function runTornado(scene: HTMLElement, gallery: HTMLElement, onExplore: 
     scene.removeEventListener("keydown", key);
     window.removeEventListener("resize", position);
   };
+  return { leave, dispose };
 }

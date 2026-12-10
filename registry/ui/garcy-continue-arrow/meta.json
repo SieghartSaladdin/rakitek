@@ -9,7 +9,7 @@
   "vibes": ["cinematic", "minimal"],
   "recommendedStyles": ["garcy-glass-noir"],
   "dependencies": [],
-  "composes": [],
+  "composes": ["ui/garcy-glass-button"],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "tags": ["button", "scroll-cue", "continue", "canvas", "pixel", "atom"]
 }

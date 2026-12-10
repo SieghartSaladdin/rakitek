@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:33:57.187Z",
+  "generatedAt": "2026-12-09T17:30:51.883Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -1060,7 +1060,8 @@
       "dependencies": [],
       "composes": [
         "ui/garcy-floppy-disk",
-        "ui/garcy-keycap-button"
+        "ui/garcy-keycap-button",
+        "ui/garcy-project-tile"
       ],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "tags": [
@@ -1076,6 +1077,18 @@
       "previewPath": "registry/ui/garcy-command-palette/preview.tsx",
       "stylesPath": "registry/ui/garcy-command-palette/styles.module.css",
       "extraFiles": [
+        {
+          "name": "motion.ts",
+          "path": "registry/ui/garcy-command-palette/motion.ts"
+        },
+        {
+          "name": "raster.ts",
+          "path": "registry/ui/garcy-command-palette/raster.ts"
+        },
+        {
+          "name": "results-list.tsx",
+          "path": "registry/ui/garcy-command-palette/results-list.tsx"
+        },
         {
           "name": "results.module.css",
           "path": "registry/ui/garcy-command-palette/results.module.css"
@@ -1104,6 +1117,7 @@
       ],
       "dependencies": [],
       "composes": [
+        "ui/garcy-command-palette",
         "ui/garcy-glass-button",
         "ui/garcy-keycap-button"
       ],
@@ -1164,7 +1178,9 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [],
+      "composes": [
+        "ui/garcy-glass-button"
+      ],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "tags": [
         "button",
@@ -1358,7 +1374,13 @@
       ],
       "componentPath": "registry/ui/garcy-person-chip/component.tsx",
       "previewPath": "registry/ui/garcy-person-chip/preview.tsx",
-      "stylesPath": "registry/ui/garcy-person-chip/styles.module.css"
+      "stylesPath": "registry/ui/garcy-person-chip/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "play-pixels.ts",
+          "path": "registry/ui/garcy-person-chip/play-pixels.ts"
+        }
+      ]
     },
     {
       "id": "garcy-pixel-headline",
@@ -1395,6 +1417,10 @@
         {
           "name": "raster.ts",
           "path": "registry/ui/garcy-pixel-headline/raster.ts"
+        },
+        {
+          "name": "words.ts",
+          "path": "registry/ui/garcy-pixel-headline/words.ts"
         }
       ]
     },
@@ -1427,7 +1453,13 @@
       ],
       "componentPath": "registry/ui/garcy-project-tile/component.tsx",
       "previewPath": "registry/ui/garcy-project-tile/preview.tsx",
-      "stylesPath": "registry/ui/garcy-project-tile/styles.module.css"
+      "stylesPath": "registry/ui/garcy-project-tile/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "pixel-card.ts",
+          "path": "registry/ui/garcy-project-tile/pixel-card.ts"
+        }
+      ]
     },
     {
       "id": "garcy-testimonial-card",
@@ -4233,7 +4265,8 @@
         "ui/garcy-pixel-headline",
         "ui/garcy-continue-arrow",
         "sections/garcy-client-logo-wall",
-        "sections/garcy-testimonial-rail"
+        "sections/garcy-testimonial-rail",
+        "ui/garcy-project-tile"
       ],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "tags": [
@@ -4252,6 +4285,10 @@
         {
           "name": "copy.tsx",
           "path": "registry/sections/garcy-approach-story/copy.tsx"
+        },
+        {
+          "name": "depart.ts",
+          "path": "registry/sections/garcy-approach-story/depart.ts"
         },
         {
           "name": "runway.ts",
@@ -4398,7 +4435,9 @@
       "dependencies": [
         "lottie-web"
       ],
-      "composes": [],
+      "composes": [
+        "ui/garcy-glass-button"
+      ],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "tags": [
         "hero",
@@ -4414,8 +4453,24 @@
       "stylesPath": "registry/sections/garcy-intro-loader/styles.module.css",
       "extraFiles": [
         {
+          "name": "actions.module.css",
+          "path": "registry/sections/garcy-intro-loader/actions.module.css"
+        },
+        {
+          "name": "actions.tsx",
+          "path": "registry/sections/garcy-intro-loader/actions.tsx"
+        },
+        {
           "name": "dither.ts",
           "path": "registry/sections/garcy-intro-loader/dither.ts"
+        },
+        {
+          "name": "logo-pixels.ts",
+          "path": "registry/sections/garcy-intro-loader/logo-pixels.ts"
+        },
+        {
+          "name": "spotlight.ts",
+          "path": "registry/sections/garcy-intro-loader/spotlight.ts"
         },
         {
           "name": "wordmark.tsx",
@@ -4509,6 +4564,10 @@
         {
           "name": "dome.ts",
           "path": "registry/sections/garcy-project-dome/dome.ts"
+        },
+        {
+          "name": "exit.ts",
+          "path": "registry/sections/garcy-project-dome/exit.ts"
         }
       ]
     },
@@ -4598,7 +4657,8 @@
       ],
       "dependencies": [],
       "composes": [
-        "ui/garcy-command-bar"
+        "ui/garcy-command-bar",
+        "ui/garcy-glass-button"
       ],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "tags": [
@@ -4617,6 +4677,10 @@
         {
           "name": "audio-dock.tsx",
           "path": "registry/sections/garcy-site-chrome/audio-dock.tsx"
+        },
+        {
+          "name": "pulse-button.tsx",
+          "path": "registry/sections/garcy-site-chrome/pulse-button.tsx"
         }
       ]
     },
@@ -4641,7 +4705,10 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [],
+      "composes": [
+        "ui/garcy-pixel-headline",
+        "ui/garcy-project-tile"
+      ],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "tags": [
         "about",
@@ -7162,7 +7229,13 @@
       ],
       "componentPath": "registry/templates/garcy-stage-shell/component.tsx",
       "previewPath": "registry/templates/garcy-stage-shell/preview.tsx",
-      "stylesPath": "registry/templates/garcy-stage-shell/styles.module.css"
+      "stylesPath": "registry/templates/garcy-stage-shell/styles.module.css",
+      "extraFiles": [
+        {
+          "name": "spotlight.ts",
+          "path": "registry/templates/garcy-stage-shell/spotlight.ts"
+        }
+      ]
     },
     {
       "id": "kinetic-story-template",
@@ -7623,6 +7696,14 @@
         {
           "name": "demo-media.ts",
           "path": "registry/pages/garcy-studio-demo-page/demo-media.ts"
+        },
+        {
+          "name": "scene-input.ts",
+          "path": "registry/pages/garcy-studio-demo-page/scene-input.ts"
+        },
+        {
+          "name": "scene-view.tsx",
+          "path": "registry/pages/garcy-studio-demo-page/scene-view.tsx"
         }
       ]
     },

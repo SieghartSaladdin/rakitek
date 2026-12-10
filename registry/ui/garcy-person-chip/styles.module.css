@@ -70,6 +70,23 @@
   inset: 0;
 }
 
+.playPixels {
+  position: absolute;
+  inset: 0;
+  width: 45px;
+  height: 45px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.play[data-pixel-hover] .playPixels {
+  opacity: 1;
+}
+
+.play[data-pixel-hover] .playKey svg {
+  opacity: 0;
+}
+
 .playLines {
   display: block;
   font: 500 9.354px/1.2 var(--rk-font-body);

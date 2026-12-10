@@ -4,6 +4,8 @@ import { useRef, type MouseEventHandler, type ReactNode } from "react";
 import { usePixelPulse } from "./pixel-pulse";
 import styles from "./styles.module.css";
 
+export { usePixelPulse } from "./pixel-pulse";
+
 export type GarcyGlassTone = "smoke" | "mist" | "ghost" | "frost" | "veil";
 export type GarcyGlassIcon = "arrow-right" | "arrow-left" | "calendar" | "none";
 

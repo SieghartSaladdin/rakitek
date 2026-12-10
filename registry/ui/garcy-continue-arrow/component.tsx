@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type MouseEventHandler } from "react";
+import { usePixelPulse } from "@registry/ui/garcy-glass-button/component";
 import styles from "./styles.module.css";
 
 export interface GarcyContinueArrowProps {
@@ -11,6 +12,8 @@ export interface GarcyContinueArrowProps {
   onClick?: MouseEventHandler<HTMLButtonElement>;
   /** "float" keeps the gentle idle float after the entrance bounce. */
   motion?: "float" | "none";
+  /** Hover/focus pixel pulse into the highlight colour. */
+  pixelHover?: boolean;
   className?: string;
 }
 
@@ -22,10 +25,13 @@ export function GarcyContinueArrow({
   glyph = "↓",
   onClick,
   motion = "float",
+  pixelHover = true,
   className,
 }: GarcyContinueArrowProps) {
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pulseRef = useRef<HTMLCanvasElement | null>(null);
+  const { lit, pulsing } = usePixelPulse(buttonRef, pulseRef, pixelHover && ready);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -76,7 +82,7 @@ export function GarcyContinueArrow({
   return (
     <button
       ref={buttonRef}
-      className={[styles.arrow, motion === "float" ? styles.float : "", className ?? ""].filter(Boolean).join(" ")}
+      className={[styles.arrow, motion === "float" ? styles.float : "", lit ? styles.lit : "", pulsing ? styles.pulsing : "", className ?? ""].filter(Boolean).join(" ")}
       type="button"
       aria-label={ariaLabel}
       disabled={!ready}
@@ -84,6 +90,7 @@ export function GarcyContinueArrow({
     >
       <span aria-hidden="true">{glyph}</span>
       <canvas ref={canvasRef} className={styles.canvas} width={SIZE} height={SIZE} aria-hidden="true" />
+      <canvas ref={pulseRef} className={styles.pixels} aria-hidden="true" />
     </button>
   );
 }

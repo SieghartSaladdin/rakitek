@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { GarcyContinueArrow } from "@registry/ui/garcy-continue-arrow/component";
 import { GarcyPixelHeadline, type GarcyHeadlineLine } from "@registry/ui/garcy-pixel-headline/component";
-import { runTornado } from "./tornado";
+import { runTornado, type TornadoControl } from "./tornado";
 import styles from "./styles.module.css";
 
 export interface GarcyTornadoImage {
@@ -11,7 +11,15 @@ export interface GarcyTornadoImage {
   alt?: string;
 }
 
+/** Lets a host continue the scene from its own gestures. */
+export interface GarcyTornadoGalleryHandle {
+  /** Same as the continue arrow: fly the cards away, then call onContinue. No-op until the headline has landed. */
+  proceed: () => void;
+  canProceed: () => boolean;
+}
+
 export interface GarcyTornadoGalleryProps {
+  ref?: Ref<GarcyTornadoGalleryHandle>;
   id?: string;
   layout?: "standalone" | "scene";
   images: GarcyTornadoImage[];
@@ -24,14 +32,19 @@ export interface GarcyTornadoGalleryProps {
   showHint?: boolean;
   continueLabel?: string;
   showContinue?: boolean;
-  /** Time after the headline starts before the continue arrow unlocks. */
-  continueDelayMs?: number;
+  /** Delay between the cards taking off and the headline reveal. */
+  headlineDelayMs?: number;
+  /** Continue flies the cards up and off before onContinue. */
+  exitAnimation?: boolean;
+  /** Coming back from a later scene: start fully formed with the headline settled. */
+  resume?: boolean;
   onContinue?: () => void;
   /** Start when the section scrolls into view, or right away. */
   start?: "visible" | "mount";
 }
 
 export function GarcyTornadoGallery({
+  ref,
   id,
   layout = "standalone",
   images,
@@ -43,7 +56,9 @@ export function GarcyTornadoGallery({
   showHint = true,
   continueLabel = "Continue",
   showContinue = true,
-  continueDelayMs = 4300,
+  headlineDelayMs = 1300,
+  exitAnimation = true,
+  resume = false,
   onContinue,
   start = "visible",
 }: GarcyTornadoGalleryProps) {
@@ -51,7 +66,10 @@ export function GarcyTornadoGallery({
   const galleryRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(start === "mount");
   const [explored, setExplored] = useState(false);
-  const [formed, setFormed] = useState(false);
+  const [flying, setFlying] = useState(false);
+  const [formed, setFormed] = useState(resume);
+  const [leaving, setLeaving] = useState(false);
+  const controlRef = useRef<TornadoControl | null>(null);
 
   useEffect(() => {
     if (active || !sceneRef.current) return;
@@ -69,20 +87,28 @@ export function GarcyTornadoGallery({
     const scene = sceneRef.current;
     const gallery = galleryRef.current;
     if (!active || !scene || !gallery) return;
-    const dispose = runTornado(scene, gallery, () => setExplored(true));
-    const timer = window.setTimeout(() => setFormed(true), 1300 + continueDelayMs);
+    const control = runTornado(scene, gallery, () => setExplored(true), () => setFlying(true), resume);
+    controlRef.current = control;
     return () => {
-      dispose();
-      window.clearTimeout(timer);
+      control.dispose();
+      controlRef.current = null;
     };
-  }, [active, images, continueDelayMs]);
+  }, [active, images, resume]);
+
+  const proceed = useCallback(async () => {
+    if (!formed || leaving) return;
+    setLeaving(true);
+    if (exitAnimation) await controlRef.current?.leave();
+    onContinue?.();
+  }, [formed, leaving, exitAnimation, onContinue]);
+  useImperativeHandle(ref, () => ({ proceed: () => void proceed(), canProceed: () => formed && !leaving }), [proceed, formed, leaving]);
 
   const helpId = id ? `${id}-help` : undefined;
   return (
     <section
       ref={sceneRef}
       id={id}
-      className={[styles.scene, styles[layout], active ? styles.active : "", explored ? styles.explored : ""].filter(Boolean).join(" ")}
+      className={[styles.scene, styles[layout], flying ? styles.active : "", explored ? styles.explored : "", leaving ? styles.leaving : ""].filter(Boolean).join(" ")}
       aria-label={ariaLabel}
       aria-describedby={helpId}
       tabIndex={0}
@@ -97,7 +123,7 @@ export function GarcyTornadoGallery({
       )}
       {showContinue && (
         <div className={styles.continue}>
-          <GarcyContinueArrow ready={formed} ariaLabel={continueLabel} onClick={onContinue} />
+          <GarcyContinueArrow ready={formed} ariaLabel={continueLabel} onClick={() => void proceed()} />
         </div>
       )}
       <div className={styles.tornado} aria-hidden="true">
@@ -110,7 +136,15 @@ export function GarcyTornadoGallery({
         </div>
       </div>
       <div className={styles.title}>
-        {active && <GarcyPixelHeadline lines={headline} insertWidth={headlineInsertWidth} reveal="mount" delayMs={1300} />}
+        {flying && (
+          <GarcyPixelHeadline
+            lines={headline}
+            insertWidth={headlineInsertWidth}
+            reveal={resume ? "none" : "mount"}
+            delayMs={headlineDelayMs}
+            onComplete={() => setFormed(true)}
+          />
+        )}
       </div>
     </section>
   );

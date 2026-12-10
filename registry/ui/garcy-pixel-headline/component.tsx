@@ -4,6 +4,8 @@ import { createElement, useCallback, useEffect, useRef, useState, type CSSProper
 import { pixelReveal } from "./raster";
 import styles from "./styles.module.css";
 
+export { pixelRevealWords, type PixelWordsOptions } from "./words";
+
 export type GarcyHeadlineLine = string | { before?: string; insert: string; after?: string };
 
 export interface GarcyPixelHeadlineProps {
@@ -23,12 +25,18 @@ export interface GarcyPixelHeadlineProps {
   holdMs?: number;
   /** Hovering hides the insert; leaving replays the reveal. */
   replayOnHover?: boolean;
+  /** flip: the insert widens and flips up together; unfold: the gap opens first, the word flips in `unfoldDelayMs` later. */
+  insertMotion?: "flip" | "unfold";
+  unfoldDelayMs?: number;
+  /** Called `completeDelayMs` after the insert has landed (or after the words, without an insert). */
+  onComplete?: () => void;
+  completeDelayMs?: number;
   ariaLabel?: string;
   className?: string;
 }
 
-type Phase = "idle" | "pixels" | "text" | "insert";
-const PHASE_CLASS: Record<Phase, string> = { idle: "phaseIdle", pixels: "phasePixels", text: "phaseText", insert: "phaseInsert" };
+type Phase = "idle" | "pixels" | "text" | "space" | "insert";
+const PHASE_CLASS: Record<Phase, string> = { idle: "phaseIdle", pixels: "phasePixels", text: "phaseText", space: "phaseSpace", insert: "phaseInsert" };
 const flat = (line: GarcyHeadlineLine) => (typeof line === "string" ? line : [line.before, line.insert, line.after].filter(Boolean).join(" "));
 
 export function GarcyPixelHeadline({
@@ -42,6 +50,10 @@ export function GarcyPixelHeadline({
   durationMs = 1900,
   holdMs = 1500,
   replayOnHover = true,
+  insertMotion = "flip",
+  unfoldDelayMs = 250,
+  onComplete,
+  completeDelayMs = 850,
   ariaLabel,
   className,
 }: GarcyPixelHeadlineProps) {
@@ -50,25 +62,35 @@ export function GarcyPixelHeadline({
   const runRef = useRef(0);
   const [phase, setPhase] = useState<Phase>(reveal === "none" ? "insert" : "idle");
   const hasInsert = lines.some((line) => typeof line !== "string");
+  const completeRef = useRef(onComplete);
+  completeRef.current = onComplete;
 
   const run = useCallback(async () => {
     const root = rootRef.current;
     const canvas = canvasRef.current;
     const id = ++runRef.current;
+    const live = () => id === runRef.current;
+    const later = (fn: () => void, ms: number) => window.setTimeout(() => live() && fn(), ms);
     if (!root || !canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPhase("insert");
+      completeRef.current?.();
       return;
     }
     setPhase("pixels");
     await document.fonts.ready;
-    await pixelReveal(root, canvas, durationMs, () => id !== runRef.current);
-    if (id !== runRef.current) return;
+    await pixelReveal(root, canvas, durationMs, () => !live());
+    if (!live()) return;
     setPhase("text");
-    if (!hasInsert) return;
-    window.setTimeout(() => {
-      if (id === runRef.current) setPhase("insert");
+    if (!hasInsert) return void later(() => completeRef.current?.(), completeDelayMs);
+    later(() => {
+      if (insertMotion === "flip") setPhase("insert");
+      else {
+        setPhase("space");
+        later(() => setPhase("insert"), unfoldDelayMs);
+      }
+      later(() => completeRef.current?.(), (insertMotion === "flip" ? 0 : unfoldDelayMs) + completeDelayMs);
     }, holdMs);
-  }, [durationMs, holdMs, hasInsert]);
+  }, [durationMs, holdMs, hasInsert, insertMotion, unfoldDelayMs, completeDelayMs]);
 
   useEffect(() => {
     if (reveal === "none") return;
@@ -96,7 +118,7 @@ export function GarcyPixelHeadline({
   }, [reveal, delayMs, run]);
 
   const onEnter = (e: React.PointerEvent) => {
-    if (!replayOnHover || e.pointerType !== "mouse" || phase !== "insert" || !hasInsert) return;
+    if (!replayOnHover || e.pointerType !== "mouse" || (phase !== "insert" && phase !== "space") || !hasInsert) return;
     runRef.current++;
     setPhase("text");
   };
@@ -113,7 +135,7 @@ export function GarcyPixelHeadline({
         rootRef.current = node;
       },
       id,
-      className: [styles.title, styles[PHASE_CLASS[phase]], className ?? ""].filter(Boolean).join(" "),
+      className: [styles.title, styles[PHASE_CLASS[phase]], insertMotion === "unfold" ? styles.unfold : "", className ?? ""].filter(Boolean).join(" "),
       style,
       "aria-label": ariaLabel ?? lines.map(flat).join(" "),
       onPointerEnter: onEnter,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { screenRaster } from "@registry/ui/garcy-command-palette/component";
 import { GarcyGlassButton } from "@registry/ui/garcy-glass-button/component";
 import { GarcyKeycapButton } from "@registry/ui/garcy-keycap-button/component";
 import { BackButton, BudgetStep, Intro, NextButton, ServiceStep, SuccessStep } from "./steps";
@@ -25,6 +26,8 @@ export interface GarcyContactWindowProps {
   escLabel?: string;
   /** Step to show when opened (1 details, 2 service, 3 budget, 4 note, 5 sent). */
   initialStep?: 1 | 2 | 3 | 4 | 5;
+  /** Selector of the screen re-rastered behind the opening dialog. */
+  rasterSelector?: string;
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,10 +44,13 @@ export function GarcyContactWindow({
   closeLabel = "Close contact form",
   escLabel = "esc",
   initialStep = 1,
+  rasterSelector = "main",
 }: GarcyContactWindowProps) {
   const copy = { ...DEFAULT_COPY, ...copyOverride };
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
+  const rasterRef = useRef<HTMLCanvasElement | null>(null);
+  const morphRef = useRef<number | null>(null);
   const [step, setStep] = useState<number>(initialStep);
   const [values, setValues] = useState({ name: "", email: "", note: "" });
   const [serviceIndex, setServiceIndex] = useState(0);
@@ -61,23 +67,42 @@ export function GarcyContactWindow({
     if (open && !dialog.open) {
       if (step === 5) setStep(1);
       dialog.showModal();
+      const raster = rasterRef.current;
+      const stopRaster = raster ? screenRaster(document.querySelector<HTMLElement>(rasterSelector), raster, getComputedStyle(raster).color) : () => undefined;
       setOpening(true);
       const t = window.setTimeout(() => setOpening(false), 850);
-      return () => window.clearTimeout(t);
+      return () => {
+        window.clearTimeout(t);
+        stopRaster();
+      };
     }
     if (!open && dialog.open) dialog.close();
-  }, [open, step]);
+  }, [open, step, rasterSelector]);
 
+  // Morph between steps: the new step grows from the old height while fading up (360ms).
   useEffect(() => {
     const form = formRef.current;
     if (!form || !open) return;
     form.querySelector<HTMLElement>("[data-autofocus], input:not([tabindex='-1']), textarea")?.focus({ preventScroll: true });
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      form.animate([{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0 0" }], { duration: 360, easing: "cubic-bezier(.22,1,.36,1)" });
-    }
+    const from = morphRef.current;
+    morphRef.current = null;
+    form.inert = false;
+    form.getAnimations().forEach((a) => a.cancel());
+    if (from === null || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const to = form.getBoundingClientRect().height;
+    form.animate([{ height: `${from}px`, opacity: 0, translate: "0 8px" }, { height: `${to}px`, opacity: 1, translate: "0 0" }], { duration: 360, easing: "cubic-bezier(.22,1,.36,1)" });
   }, [step, open]);
 
-  const go = (next: number) => setStep(next);
+  /** The current step fades up and out (140ms) before the next one renders. */
+  const go = async (next: number) => {
+    const form = formRef.current;
+    if (!form || morphRef.current !== null || matchMedia("(prefers-reduced-motion: reduce)").matches) return setStep(next);
+    morphRef.current = form.getBoundingClientRect().height;
+    form.inert = true;
+    const out = form.animate([{ opacity: 1 }, { opacity: 0, translate: "0 -8px" }], { duration: 140, easing: "ease-in", fill: "forwards" });
+    await out.finished.catch(() => undefined);
+    setStep(next);
+  };
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
@@ -107,12 +132,20 @@ export function GarcyContactWindow({
       ref={dialogRef}
       className={[shell.dialog, opening ? shell.opening : ""].filter(Boolean).join(" ")}
       aria-label={dialogLabel}
+      onKeyDown={(e) => {
+        // Enter advances from any field (not from the note, a button or a link), like the native form submit.
+        const tag = (e.target as Element).tagName;
+        if (e.key !== "Enter" || ["TEXTAREA", "BUTTON", "A"].includes(tag)) return;
+        e.preventDefault();
+        formRef.current?.requestSubmit();
+      }}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
       }}
       onClose={() => open && onClose()}
     >
+      <canvas ref={rasterRef} className={shell.raster} aria-hidden="true" />
       <div className={shell.tv} aria-hidden="true" />
       <div className={shell.close}>
         <GarcyKeycapButton variant="escape" keyLabel={escLabel} ariaLabel={closeLabel} onClick={onClose} />

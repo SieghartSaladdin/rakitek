@@ -50,8 +50,9 @@ export function ambientMosaic(canvas: HTMLCanvasElement, image: HTMLImageElement
   let target = 0.45;
   let amount = 0;
   let duration = 2600;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const tick = (now: number) => {
-    if (!document.hidden && image.naturalWidth > 0 && now - previous > 65) {
+    if (!document.hidden && !reduced.matches && image.naturalWidth > 0 && now - previous > 65) {
       previous = now;
       if (!changed) changed = now;
       const p = Math.min(1, (now - changed) / duration);
@@ -66,12 +67,35 @@ export function ambientMosaic(canvas: HTMLCanvasElement, image: HTMLImageElement
       else {
         const levels = Math.max(1, Math.round(18 * (1 - amount) ** 2));
         const mono = levels <= 2 ? 1 : Math.max(0, (amount - 0.65) / 0.35);
-        ditherFrame(canvas, image, stage, Math.max(2, Math.round(2 + amount * 10)), levels, focal, { mono });
+        const block = Math.max(2, Math.round(2 + amount * 10));
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (ctx) {
+          canvas.width = Math.ceil(Math.min(stage.clientWidth, 1440) / block);
+          canvas.height = Math.ceil((canvas.width * stage.clientHeight) / stage.clientWidth);
+          drawCover(ctx, image, canvas, focal);
+          try {
+            const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            orderedDither(pixels, levels, { mono });
+            ctx.putImageData(pixels, 0, 0);
+          } catch {
+            /* cross-origin image without CORS: keep the plain mosaic */
+          }
+        }
         canvas.style.opacity = String(Math.min(1, amount * 5));
       }
     }
     frame = requestAnimationFrame(tick);
   };
+  const visibility = () => {
+    if (document.hidden) canvas.style.opacity = "0";
+    else previous = performance.now();
+  };
+  document.addEventListener("visibilitychange", visibility);
+  canvas.dataset.ambient = "";
   frame = requestAnimationFrame(tick);
-  return () => cancelAnimationFrame(frame);
+  return () => {
+    cancelAnimationFrame(frame);
+    document.removeEventListener("visibilitychange", visibility);
+    delete canvas.dataset.ambient;
+  };
 }

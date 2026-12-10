@@ -51,7 +51,6 @@
   text-transform: var(--rk-display-transform);
   opacity: 0;
   transform: translateX(-50%);
-  transition: opacity 600ms ease;
 }
 
 .title em {
@@ -158,13 +157,6 @@
   overflow: hidden;
   border-radius: var(--rk-radius-md);
   opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 400ms ease, transform 900ms var(--rk-ease);
-}
-
-.card[data-revealed] {
-  opacity: 1;
-  transform: none;
 }
 
 .card > img {
@@ -250,10 +242,6 @@
 @media (prefers-reduced-motion: reduce) {
   .mark {
     animation: none;
-    transition: none;
-  }
-
-  .card {
     transition: none;
   }
 }

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GarcyGlassButton } from "@registry/ui/garcy-glass-button/component";
 import { GarcyProjectTile } from "@registry/ui/garcy-project-tile/component";
-import { runDome, type DomeTile } from "./dome";
+import { runDome, type DomeControl, type DomeTile } from "./dome";
 import { gridCell, poolSize, tileMetrics } from "./dome-math";
 import styles from "./styles.module.css";
 
@@ -30,6 +30,10 @@ export interface GarcyProjectDomeProps {
   onContinue?: () => void;
   /** Called instead of following the project link. */
   onProjectOpen?: (project: GarcyDomeProject) => void;
+  /** Continue flies the tiles out and opening a project zooms into its tile before the callbacks run. */
+  exitAnimation?: boolean;
+  /** false fades the whole gallery out (500ms), e.g. while a host swaps scenes beneath it. */
+  visible?: boolean;
 }
 
 export function GarcyProjectDome({
@@ -46,11 +50,21 @@ export function GarcyProjectDome({
   onBack,
   onContinue,
   onProjectOpen,
+  exitAnimation = true,
+  visible = true,
 }: GarcyProjectDomeProps) {
   const rootRef = useRef<HTMLElement | null>(null);
   const surfaceRef = useRef<HTMLDivElement | null>(null);
   const tileRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const [pool, setPool] = useState<{ columns: number; rows: number; scale: number } | null>(null);
+  const [shown, setShown] = useState(false);
+  const controlRef = useRef<DomeControl | null>(null);
+  const busyRef = useRef(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setShown(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -84,16 +98,28 @@ export function GarcyProjectDome({
     const tiles: DomeTile[] = cells
       .map((cell, i) => ({ card: tileRefs.current[i] as HTMLElement, image: tileRefs.current[i]?.querySelector("img") ?? null, column: cell.column, line: cell.line }))
       .filter((t) => t.card);
-    return runDome(root, surface, tiles, pool.columns, pool.rows, (card) => {
+    const control = runDome(root, surface, tiles, pool.columns, pool.rows, async (card) => {
       const project = cells[Number(card.dataset.index)]?.project;
-      if (!project) return;
+      if (!project || busyRef.current) return;
+      busyRef.current = true;
+      if (exitAnimation) await control.open(card);
       if (onProjectOpen) onProjectOpen(project);
       else window.location.assign(project.href);
     });
-  }, [pool, cells, onProjectOpen]);
+    controlRef.current = control;
+    busyRef.current = false;
+    return () => control.dispose();
+  }, [pool, cells, onProjectOpen, exitAnimation]);
+
+  const next = async () => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    if (exitAnimation) await controlRef.current?.leave();
+    onContinue?.();
+  };
 
   return (
-    <section ref={rootRef} id={id} className={`${styles.projects} ${styles[layout]}`} aria-label={title} aria-describedby={id ? `${id}-help` : undefined} tabIndex={0}>
+    <section ref={rootRef} id={id} className={`${styles.projects} ${styles[layout]} ${shown && visible ? styles.shown : ""} ${visible ? "" : styles.hiding}`} aria-label={title} aria-describedby={id ? `${id}-help` : undefined} tabIndex={0}>
       <h2 className={styles.srOnly}>{title}</h2>
       <p id={id ? `${id}-help` : undefined} className={styles.srOnly}>
         {helpText}
@@ -123,7 +149,7 @@ export function GarcyProjectDome({
       {showControls && (
         <nav className={styles.controls} aria-label={navLabel}>
           <GarcyGlassButton label={backLabel} tone="smoke" icon="arrow-left" iconPosition="start" onClick={onBack} />
-          <GarcyGlassButton label={continueLabel} tone="mist" icon="arrow-right" onClick={onContinue} />
+          <GarcyGlassButton label={continueLabel} tone="mist" icon="arrow-right" onClick={() => void next()} />
         </nav>
       )}
     </section>
