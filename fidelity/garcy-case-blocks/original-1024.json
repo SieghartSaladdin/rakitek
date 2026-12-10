@@ -9,7 +9,7 @@
     "row": {
       "selector": ".case-page:not([hidden]) .case-row",
       "x": 4,
-      "y": 4,
+      "y": 0,
       "width": 1016,
       "height": 430,
       "fontFamily": "Restart Soft",
@@ -36,7 +36,7 @@
     "panel": {
       "selector": ".case-page:not([hidden]) .case-row .case-panel",
       "x": 4,
-      "y": 4,
+      "y": 0,
       "width": 436.3,
       "height": 430,
       "fontFamily": "Restart Soft",
@@ -63,7 +63,7 @@
     "panelText": {
       "selector": ".case-page:not([hidden]) .case-row .case-panel p",
       "x": 121.3,
-      "y": 34,
+      "y": 30,
       "width": 289,
       "height": 140,
       "fontFamily": "Restart Soft",
@@ -90,7 +90,7 @@
     "panelHeading": {
       "selector": ".case-page:not([hidden]) .case-row .case-panel h2",
       "x": 34,
-      "y": 356,
+      "y": 352,
       "width": 353,
       "height": 48,
       "fontFamily": "Restart Soft",
@@ -117,7 +117,7 @@
     "rowMedia": {
       "selector": ".case-page:not([hidden]) .case-row .case-wide",
       "x": 444.3,
-      "y": 4,
+      "y": 0,
       "width": 575.7,
       "height": 430,
       "fontFamily": "Restart Soft",
@@ -144,7 +144,7 @@
     "wide": {
       "selector": ".case-page:not([hidden]) > .case-wide",
       "x": 4,
-      "y": 438,
+      "y": 434,
       "width": 1016,
       "height": 574,
       "fontFamily": "Restart Soft",
@@ -171,7 +171,7 @@
     "paragraph": {
       "selector": ".case-page:not([hidden]) > .case-paragraph",
       "x": 4,
-      "y": 1015.9,
+      "y": 1011.9,
       "width": 1016,
       "height": 704,
       "fontFamily": "Restart Soft",
@@ -198,7 +198,7 @@
     "paragraphText": {
       "selector": ".case-page:not([hidden]) > .case-paragraph p",
       "x": 62,
-      "y": 1127.9,
+      "y": 1123.9,
       "width": 639,
       "height": 480,
       "fontFamily": "Restart Soft",
@@ -225,7 +225,7 @@
     "portraitRow": {
       "selector": ".case-page:not([hidden]) .case-row.portraits",
       "x": 4,
-      "y": 3347.8,
+      "y": 3343.8,
       "width": 1016,
       "height": 677.8,
       "fontFamily": "Restart Soft",
@@ -252,7 +252,7 @@
     "portrait": {
       "selector": ".case-page:not([hidden]) .case-row.portraits .case-block",
       "x": 4,
-      "y": 3347.8,
+      "y": 3343.8,
       "width": 506,
       "height": 677.8,
       "fontFamily": "Restart Soft",
@@ -279,7 +279,7 @@
     "returnBtn": {
       "selector": ".case-page:not([hidden]) .case-return",
       "x": 62,
-      "y": 4783.6,
+      "y": 4779.6,
       "width": 203,
       "height": 63,
       "fontFamily": "Restart Soft",

@@ -28,3 +28,8 @@
 - color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
 
 Tiles are warped with `matrix3d`; the tile nearest the stage centre is compared (same algorithm, same viewport, so the same quad).
+
+Re-measured on `fix/garcy-case-scene`: the dome now calls `onProjectPress` before the zoom, and
+when no `onProjectOpen` is given and the project link is a same-page hash nobody handles, it
+undoes the zoom and runs the gallery again (tiles fly back in, like the original `closeProject`
+-> `dome.start()`), instead of staying zoomed into an empty stage. Layout is unchanged.

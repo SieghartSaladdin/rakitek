@@ -10,8 +10,8 @@
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 11 | **0** | 30 |
-| 1024x768 | 11 | **0** | 30 |
+| 1920x980 | 11 | **0** | 26 |
+| 1024x768 | 11 | **0** | 26 |
 
 ## Screenshot berdampingan
 
@@ -29,3 +29,10 @@
 - borderTop/borderBottom: 0px borders inherit the token text colour.
 
 Both sides are scrolled through once so every block is revealed, then the first row is scrolled to the top.
+
+Re-measured on `fix/garcy-case-scene` after the reveal was ported from the original
+`project-pages.ts`: blocks snapshot 75% of a screen ahead (inside the nearest scrolling ancestor),
+reveal at 1% visibility through the shared `pixelCard` mosaic (1400 ms) while rising 100px
+(1100 ms), and a new `layout="page"` drops the 4px paper margin so the body sits edge to edge
+inside a host case page (as in the original). `caseRevealer` is exported for hosts that stage
+other case blocks, e.g. the demo page's case hero.

@@ -26,3 +26,7 @@
 - text: white-label sample copy instead of the original brand copy.
 - color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
 - borderTop/borderBottom: 0px borders inherit the token text colour.
+
+Re-measured on `fix/garcy-case-scene` after adding `fixedBack` (default `false`): a host page can
+pin the Back pill to the viewport at (20, 58) like the original `.case-back { position: fixed }`,
+so it stays put while the case page scrolls. The standalone preview is unchanged.

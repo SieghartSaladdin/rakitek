@@ -8,6 +8,7 @@ import { GarcyContactWindow } from "@registry/ui/garcy-contact-window/component"
 import { GARCY_STUDIO_DEMO_DATA, type GarcyStudioDemoData } from "./demo-data";
 import { setupSceneInput, type ScenePhase } from "./scene-input";
 import { SceneView, SCENES, type Scene, type SceneEntry, type SceneHandles } from "./scene-view";
+import type { GarcyDomeProject } from "@registry/sections/garcy-project-dome/component";
 
 export interface GarcyStudioDemoPageProps {
   data?: GarcyStudioDemoData;
@@ -15,8 +16,10 @@ export interface GarcyStudioDemoPageProps {
   initialScene?: Scene;
 }
 
-type Shown = { scene: Scene; key: number; entry: SceneEntry };
+type Shown = { scene: Scene; key: number; entry: SceneEntry; slug?: string };
 const isScene = (value: string): value is Scene => (SCENES as readonly string[]).includes(value);
+/** `#case/<slug>` (or `case/<slug>`) -> slug. */
+const caseSlug = (href: string) => /^#?case\/(.+)$/.exec(href)?.[1];
 
 export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScene = "intro" }: GarcyStudioDemoPageProps) {
   const [shown, setShown] = useState<Shown>({ scene: initialScene, key: 0, entry: "start" });
@@ -24,6 +27,10 @@ export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScen
   const [searchOpen, setSearchOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [disrupting, setDisrupting] = useState(false);
+  /** A project tile was pressed and the dome is zooming into it. */
+  const [opening, setOpening] = useState(false);
+  const dataRef = useRef(data);
+  dataRef.current = data;
   const handles = useRef<SceneHandles>({ stack: null, tornado: null, story: null });
   const shownRef = useRef(shown);
   shownRef.current = shown;
@@ -32,18 +39,29 @@ export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScen
   const dialogOpen = searchOpen || contactOpen;
 
   /** Swap scenes; the outgoing one can stay mounted for `holdMs` (above or below by its own z-index) while it fades. */
-  const go = (scene: Scene, entry: SceneEntry = "start", holdMs = 0) => {
+  const go = (scene: Scene, entry: SceneEntry = "start", holdMs = 0, slug?: string) => {
     const previous = shownRef.current;
     window.clearTimeout(exitTimer.current);
     setExiting(holdMs ? previous : null);
     if (holdMs) exitTimer.current = window.setTimeout(() => setExiting(null), holdMs);
-    setShown({ scene, key: previous.key + 1, entry });
-    history.replaceState(null, "", `#${scene}`);
+    setOpening(false);
+    setShown({ scene, key: previous.key + 1, entry, slug });
+    // A case page gets its own history entry, so the browser back button returns to the dome.
+    const hash = slug ? `#case/${slug}` : `#${scene}`;
+    if (slug && window.location.hash !== hash) history.pushState(null, "", hash);
+    else history.replaceState(null, "", hash);
+  };
+  const openCase = (href: string) => {
+    const slug = caseSlug(href);
+    if (!slug || !dataRef.current.cases[slug]) return false;
+    if (shownRef.current.slug !== slug) go("case", "start", 0, slug);
+    return true;
   };
 
   useEffect(() => {
     const read = () => {
       const hash = window.location.hash.replace("#", "");
+      if (openCase(hash)) return;
       if (isScene(hash) && hash !== shownRef.current.scene) go(hash);
       if (hash === "contact") setContactOpen(true);
     };
@@ -56,7 +74,7 @@ export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScen
     const phase = (): ScenePhase => {
       const scene = shownRef.current.scene;
       if (scene === "messages") return handles.current.stack?.isReady() ? "ready" : "arriving";
-      return ({ intro: "intro", moments: "next", work: "projects", approach: "story", studio: "final" } as const)[scene];
+      return ({ intro: "intro", moments: "next", work: "projects", approach: "story", studio: "final", case: "case" } as const)[scene];
     };
     const input = setupSceneInput({
       phase,
@@ -107,16 +125,28 @@ export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScen
     },
     toApproach: () => go("approach", "fromWork", 500),
     toStudio: () => go("studio"),
+    pressProject: (project: GarcyDomeProject) => {
+      setOpening(true);
+      // Start decoding the case cover during the zoom, like the original resolves its deferred sources.
+      const cover = data.cases[caseSlug(project.href) ?? ""]?.hero.coverSrc;
+      if (cover) Object.assign(new Image(), { decoding: "async", src: cover });
+    },
+    openProject: (project: GarcyDomeProject) => {
+      if (!openCase(project.href)) setOpening(false);
+    },
+    // Like the original closeProject: the case page goes at once and the dome starts again.
+    closeCase: () => go("work"),
   };
+  const onCase = shown.scene === "case" || opening;
   const view = (s: Shown, leaving: boolean) => (
-    <SceneView key={`${s.scene}:${s.key}`} scene={s.scene} entry={s.entry} leaving={leaving} data={data} handles={handles} paused={dialogOpen} on={transitions} />
+    <SceneView key={`${s.scene}:${s.key}`} scene={s.scene} entry={s.entry} slug={s.slug} leaving={leaving} data={data} handles={handles} paused={dialogOpen} on={transitions} />
   );
 
   return (
     <GarcyStageShell
       mode="stage"
       ariaLabel={brand.name}
-      spotlight
+      spotlight={!onCase}
       spotlightTone={shown.scene === "work" ? "deep" : "soft"}
       dimmed={dialogOpen}
       disrupting={disrupting}
@@ -134,6 +164,8 @@ export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScen
             commandBar={{ onSearch: () => setSearchOpen(true), onContact: () => setContactOpen(true), onMenu: () => setSearchOpen(true) }}
             tracks={data.tracks}
             sinceLabel={brand.since}
+            showSinceLabel={!onCase}
+            showMotionToggle={!onCase}
           />
         )
       }
@@ -151,6 +183,7 @@ export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScen
             onSelect={(item) => {
               const target = item.href.replace("#", "");
               if (target === "contact") setContactOpen(true);
+              else if (openCase(item.href)) return;
               else if (isScene(target)) go(target);
             }}
           />

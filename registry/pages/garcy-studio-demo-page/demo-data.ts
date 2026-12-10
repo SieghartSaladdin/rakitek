@@ -7,6 +7,7 @@ import type { GarcyRailItem } from "@registry/sections/garcy-testimonial-rail/co
 import type { GarcyTeamMember } from "@registry/sections/garcy-studio-finale/component";
 import type { GarcyPaletteItem } from "@registry/ui/garcy-command-palette/component";
 import type { GarcyContactService } from "@registry/ui/garcy-contact-window/component";
+import { CASE_LABELS, DEMO_CASES, type GarcyCaseLabels, type GarcyDemoCase } from "./demo-cases";
 import { DEMO_MEDIA } from "./demo-media";
 
 export interface GarcyStudioDemoData {
@@ -15,7 +16,10 @@ export interface GarcyStudioDemoData {
   tracks: GarcyAudioTrack[];
   messages: { title: string; items: GarcyStackMessage[]; videoSrc?: string; posterSrc?: string };
   moments: { images: GarcyTornadoImage[] };
+  /** Each project's href is `#case/<slug>`; its case page lives under that slug. */
   projects: GarcyDomeProject[];
+  cases: Record<string, GarcyDemoCase>;
+  caseLabels: GarcyCaseLabels;
   story: { paragraphs: string[]; logos: GarcyLogo[]; testimonials: GarcyRailItem[] };
   finale: { copy: string[]; titleLines: string[]; address: string[]; copyright: string; team: GarcyTeamMember[] };
   palette: { pages: GarcyPaletteItem[]; index: GarcyPaletteItem[] };
@@ -44,6 +48,8 @@ export const GARCY_STUDIO_DEMO_DATA: GarcyStudioDemoData = {
   },
   moments: { images: DEMO_MEDIA.gallery.map((src) => ({ src, alt: "" })) },
   projects: DEMO_MEDIA.projects,
+  cases: DEMO_CASES,
+  caseLabels: CASE_LABELS,
   story: {
     paragraphs: [
       "You already know the *difference.*\nBetween a brand that fits and one that defines.",

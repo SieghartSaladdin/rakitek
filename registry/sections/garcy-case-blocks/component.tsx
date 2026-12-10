@@ -1,14 +1,18 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import { revealOnScroll } from "./reveal";
+import { caseRevealer, revealOnScroll } from "./reveal";
 import styles from "./styles.module.css";
 import type { GarcyCaseBlock, GarcyCaseFact, GarcyCaseMedia } from "./types";
 
 export type { GarcyCaseBlock, GarcyCaseFact, GarcyCaseMedia };
+/** The same mosaic-and-rise reveal, for hosts that stage other case blocks (e.g. a case hero). */
+export { caseRevealer };
 
 export interface GarcyCaseBlocksProps {
   id?: string;
+  /** standalone keeps a 4px paper margin; page sits edge to edge inside a scrolling case page. */
+  layout?: "standalone" | "page";
   ariaLabel?: string;
   blocks: GarcyCaseBlock[];
   /** Closing statement; blank lines become paragraph gaps. */
@@ -74,6 +78,7 @@ function Block({ block }: { block: GarcyCaseBlock }) {
 
 export function GarcyCaseBlocks({
   id,
+  layout = "standalone",
   ariaLabel = "Project story",
   blocks,
   closing,
@@ -88,7 +93,7 @@ export function GarcyCaseBlocks({
   useEffect(() => (rootRef.current ? revealOnScroll(rootRef.current, `.${styles.block}`) : undefined), [blocks]);
 
   return (
-    <section ref={rootRef} id={id} className={styles.blocks} aria-label={ariaLabel}>
+    <section ref={rootRef} id={id} className={`${styles.blocks} ${layout === "page" ? styles.page : ""}`} aria-label={ariaLabel}>
       {blocks.map((block, i) => (
         <Block key={i} block={block} />
       ))}

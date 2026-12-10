@@ -8,6 +8,7 @@ export default function GarcyCaseBlocksPreview() {
   return (
     <GarcyCaseBlocks
       id="case-story"
+      layout="standalone"
       ariaLabel="Project story"
       blocks={[
         {

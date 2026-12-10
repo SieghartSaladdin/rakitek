@@ -28,12 +28,21 @@ export interface GarcyProjectDomeProps {
   showControls?: boolean;
   onBack?: () => void;
   onContinue?: () => void;
+  /** Called when a tile is pressed, before the zoom into it starts. */
+  onProjectPress?: (project: GarcyDomeProject) => void;
   /** Called instead of following the project link. */
   onProjectOpen?: (project: GarcyDomeProject) => void;
   /** Continue flies the tiles out and opening a project zooms into its tile before the callbacks run. */
   exitAnimation?: boolean;
   /** false fades the whole gallery out (500ms), e.g. while a host swaps scenes beneath it. */
   visible?: boolean;
+}
+
+/** A link that only changes the hash keeps this document, so the zoomed-in gallery would stay on screen. */
+function samePageHash(href: string) {
+  const url = new URL(href, window.location.href);
+  const here = window.location;
+  return Boolean(url.hash) && url.origin === here.origin && url.pathname === here.pathname && url.search === here.search;
 }
 
 export function GarcyProjectDome({
@@ -49,6 +58,7 @@ export function GarcyProjectDome({
   showControls = true,
   onBack,
   onContinue,
+  onProjectPress,
   onProjectOpen,
   exitAnimation = true,
   visible = true,
@@ -60,6 +70,10 @@ export function GarcyProjectDome({
   const [shown, setShown] = useState(false);
   const controlRef = useRef<DomeControl | null>(null);
   const busyRef = useRef(false);
+  /** Bumped to run the gallery again (tiles fly back in) after a same-page link nobody handled. */
+  const [run, setRun] = useState(0);
+  const handlers = useRef({ onProjectPress, onProjectOpen });
+  handlers.current = { onProjectPress, onProjectOpen };
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setShown(true));
@@ -95,6 +109,11 @@ export function GarcyProjectDome({
     const root = rootRef.current;
     const surface = surfaceRef.current;
     if (!pool || !root || !surface) return;
+    // Undo a previous zoom (scale + drop); CSS fades and transitions stay untouched.
+    for (const animation of [...root.getAnimations(), ...surface.getAnimations()]) {
+      if (!(animation instanceof CSSTransition) && !(animation instanceof CSSAnimation)) animation.cancel();
+    }
+    surface.style.transformOrigin = "";
     const tiles: DomeTile[] = cells
       .map((cell, i) => ({ card: tileRefs.current[i] as HTMLElement, image: tileRefs.current[i]?.querySelector("img") ?? null, column: cell.column, line: cell.line }))
       .filter((t) => t.card);
@@ -102,14 +121,17 @@ export function GarcyProjectDome({
       const project = cells[Number(card.dataset.index)]?.project;
       if (!project || busyRef.current) return;
       busyRef.current = true;
+      const { onProjectPress: press, onProjectOpen: open } = handlers.current;
+      press?.(project);
       if (exitAnimation) await control.open(card);
-      if (onProjectOpen) onProjectOpen(project);
-      else window.location.assign(project.href);
+      if (open) return open(project);
+      window.location.assign(project.href);
+      if (samePageHash(project.href)) setRun((n) => n + 1);
     });
     controlRef.current = control;
     busyRef.current = false;
     return () => control.dispose();
-  }, [pool, cells, onProjectOpen, exitAnimation]);
+  }, [pool, cells, exitAnimation, run]);
 
   const next = async () => {
     if (busyRef.current) return;

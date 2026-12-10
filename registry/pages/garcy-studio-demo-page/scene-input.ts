@@ -1,4 +1,4 @@
-export type ScenePhase = "intro" | "arriving" | "ready" | "next" | "projects" | "story" | "final" | "busy";
+export type ScenePhase = "intro" | "arriving" | "ready" | "next" | "projects" | "story" | "final" | "case" | "busy";
 
 export interface SceneInputHost {
   phase: () => ScenePhase;
@@ -41,7 +41,8 @@ export function setupSceneInput(c: SceneInputHost) {
 
   const wheel = (event: WheelEvent) => {
     const phase = c.phase();
-    if (event.ctrlKey || dialogOpen() || phase === "projects" || phase === "busy") return;
+    // The dome pans and a case page scrolls natively, so neither takes scene gestures.
+    if (event.ctrlKey || dialogOpen() || phase === "projects" || phase === "case" || phase === "busy") return;
     const now = performance.now();
     if (phase === "final") {
       if (event.deltaY < -25 && vertical(event)) {
@@ -109,7 +110,7 @@ export function setupSceneInput(c: SceneInputHost) {
   const keydown = (event: KeyboardEvent) => {
     const phase = c.phase();
     const target = targetEl(event);
-    if (dialogOpen() || phase === "projects" || phase === "busy") return;
+    if (dialogOpen() || phase === "projects" || phase === "case" || phase === "busy") return;
     const onControl = Boolean(target?.closest("button,a,input,textarea"));
     if (phase === "final" && ["ArrowUp", "PageUp"].includes(event.key)) {
       event.preventDefault();

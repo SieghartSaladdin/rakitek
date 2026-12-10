@@ -1,0 +1,18 @@
+/* Case page: a paper sheet over the whole stage that scrolls on its own (scene gestures stay off). */
+.case {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  color: var(--rk-fg-muted);
+  background: var(--rk-paper, var(--rk-fg));
+  outline: none;
+}
+
+.case::-webkit-scrollbar {
+  display: none;
+}
+

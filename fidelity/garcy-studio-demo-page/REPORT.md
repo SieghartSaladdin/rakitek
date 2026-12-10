@@ -1,7 +1,7 @@
 # Fidelity Report: garcy-studio-demo-page
 
 - **Kind / Level:** `page` / `page`
-- **Composes:** `templates/garcy-stage-shell`, `sections/garcy-site-chrome`, `sections/garcy-intro-loader`, `sections/garcy-notification-stack`, `sections/garcy-tornado-gallery`, `sections/garcy-project-dome`, `sections/garcy-approach-story`, `sections/garcy-studio-finale`, `sections/garcy-client-logo-wall`, `sections/garcy-testimonial-rail`, `ui/garcy-command-palette`, `ui/garcy-contact-window`
+- **Composes:** `templates/garcy-stage-shell`, `sections/garcy-site-chrome`, `sections/garcy-intro-loader`, `sections/garcy-notification-stack`, `sections/garcy-tornado-gallery`, `sections/garcy-project-dome`, `sections/garcy-approach-story`, `sections/garcy-studio-finale`, `sections/garcy-case-hero`, `sections/garcy-case-blocks`, `sections/garcy-client-logo-wall`, `sections/garcy-testimonial-rail`, `ui/garcy-command-palette`, `ui/garcy-contact-window`
 - **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
 - **Live Extract Preview:** `http://localhost:3085/preview/page/garcy-studio-demo-page`
 - **Original state measured:** /studio/ (full stage: chrome + studio finale)
@@ -30,10 +30,22 @@
 
 ## Verifikasi 2 langkah
 
-1. **Data asli (assembly check):** copy dan media asli dari server sumber (`http://localhost:3081/assets/...`) plus dua track audio asli supaya dock audio ikut diukur. Hasil (ukur ulang setelah perbaikan motion): 14 elemen, **0 FAIL**, 17 WARN di 1920 dan 1024. Bukti: `step1-original-*.json/jpg` vs `step1-extract-*.json/jpg`. Jalur Lottie dicek di scene `#intro` dengan animasi uji inline.
-2. **Data netral:** `demo-data.ts` + `demo-media.ts` (Northwind, foto Unsplash, logo teks). Pasangan `original-*`/`extract-*` di folder ini adalah run netral (13 elemen, tanpa dock karena data netral tidak membawa audio): 0 FAIL. Semua scene (`#intro #messages #moments #work #approach #studio`) dicek di 1920, 1024 dan 375: `scrollWidth == innerWidth` di semua kasus (tanpa overflow horizontal), tanpa teks terpotong atau tumpang tindih yang mengganggu.
+Diukur ulang di `fix/garcy-case-scene` (scene `case` baru: klik tile di dome -> zoom -> halaman studi kasus).
 
-Scene dipilih lewat hash URL (`/preview/page/garcy-studio-demo-page#studio`).
+1. **Data asli (assembly check):** copy dan media asli dari server sumber (`http://localhost:3081/assets/...`) plus dua track audio asli, lewat modul data sementara (tidak di-commit).
+   - `/studio/` vs `#studio`: 14 elemen, **0 FAIL**, 17 WARN di 1920 dan 1024 (`step1-original-*` vs `step1-extract-*`).
+   - Case hero, `/projects/aomu/` vs `#case/aomu` (hero, cover, panel deskripsi, intro, fakta, judul, logo, pill Back fixed, region, logo + command bar chrome): 12 elemen, **0 FAIL**, 17 WARN di 1920 dan 1024 (`step1-case-hero-*`).
+   - Case body, baris pertama di-scroll ke atas setelah semua blok terungkap: 11 elemen, 2 FAIL, 21 WARN di 1920 dan 1024 (`step1-case-body-*`). Semua geometri blok, baris dan tombol cocok; dua FAIL adalah tinggi teks (`panelText` 140 vs 154, `panelHeading` 48 vs 72) karena Figtree lebih lebar dari Restart Soft sehingga copy asli AOMU turun satu baris lebih banyak. Ini batas font pengganti yang sama dengan di `garcy-case-blocks` (preview-nya memakai copy netral), bukan masalah perakitan; bukti ini tambahan dan tidak ikut gerbang.
+2. **Data netral:** `demo-data.ts` + `demo-media.ts` + `demo-cases.ts` (Northwind, foto Unsplash, sembilan studi kasus netral). Pasangan `original-*`/`extract-*` di folder ini adalah run netral `/studio/` (13 elemen, tanpa dock karena data netral tidak membawa audio): **0 FAIL**, 25 WARN di 1920 dan 1024. Scene `#case/harbor` dan `#case/quarry` dicek di 1920, 1024 dan 375 (atas, tengah, akhir setelah semua blok terungkap): `scrollWidth == innerWidth` dan tanpa overflow di region case, tanpa teks terpotong, tanpa blok yang tertinggal tersembunyi. Pill Back fixed menimpa konten saat di-scroll, sama seperti aslinya.
+
+Scene dipilih lewat hash URL (`/preview/page/garcy-studio-demo-page#studio`, `#case/<slug>`).
+
+## Scene case
+
+- Tile di dome dan hasil "Project" di palette membuka `#case/<slug>` (entri history baru, jadi tombol back browser kembali ke dome).
+- Hero muncul lewat mosaic + naik 100px seperti `project-pages.ts`; body terungkap saat di-scroll; cover di-decode selama zoom.
+- Back (pill fixed), "Back to projects" dan Escape menutup case dan menjalankan ulang dome (tile terbang masuk), seperti `closeProject`. Aslinya tidak punya link proyek berikutnya.
+- Gesture scene (wheel, swipe, tombol) diabaikan di fase `case`, jadi halaman scroll biasa.
 
 ## Motion
 

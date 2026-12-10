@@ -19,6 +19,7 @@ export default function GarcyCaseHeroPreview() {
       backLabel="Back"
       backHref="#work"
       showBack={true}
+      fixedBack={false}
     />
   );
 }

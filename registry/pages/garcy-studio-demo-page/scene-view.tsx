@@ -4,13 +4,15 @@ import type { MutableRefObject } from "react";
 import { GarcyIntroLoader } from "@registry/sections/garcy-intro-loader/component";
 import { GarcyNotificationStack, type GarcyNotificationStackHandle } from "@registry/sections/garcy-notification-stack/component";
 import { GarcyTornadoGallery, type GarcyTornadoGalleryHandle } from "@registry/sections/garcy-tornado-gallery/component";
-import { GarcyProjectDome } from "@registry/sections/garcy-project-dome/component";
+import { GarcyProjectDome, type GarcyDomeProject } from "@registry/sections/garcy-project-dome/component";
 import { GarcyApproachStory, type GarcyApproachStoryHandle } from "@registry/sections/garcy-approach-story/component";
 import { GarcyStudioFinale } from "@registry/sections/garcy-studio-finale/component";
+import { CaseScene } from "./case-scene";
 import type { GarcyStudioDemoData } from "./demo-data";
 
+/** Scenes reachable by their own hash; a case page is `#case/<slug>`. */
 export const SCENES = ["intro", "messages", "moments", "work", "approach", "studio"] as const;
-export type Scene = (typeof SCENES)[number];
+export type Scene = (typeof SCENES)[number] | "case";
 /** How a scene was entered: fresh, coming back from a later scene, or handed over from the loader / gallery. */
 export type SceneEntry = "start" | "resume" | "fromIntro" | "fromWork";
 export interface SceneHandles {
@@ -22,6 +24,8 @@ export interface SceneHandles {
 interface SceneViewProps {
   scene: Scene;
   entry: SceneEntry;
+  /** Case page shown by the `case` scene. */
+  slug?: string;
   /** Outgoing scene kept mounted while it fades. */
   leaving: boolean;
   data: GarcyStudioDemoData;
@@ -35,11 +39,14 @@ interface SceneViewProps {
     backToMoments: () => void;
     toApproach: () => void;
     toStudio: () => void;
+    pressProject: (project: GarcyDomeProject) => void;
+    openProject: (project: GarcyDomeProject) => void;
+    closeCase: () => void;
   };
 }
 
 /** One full-stage scene of the demo, wired to the page's scene transitions. */
-export function SceneView({ scene, entry, leaving, data, handles, paused, on }: SceneViewProps) {
+export function SceneView({ scene, entry, slug, leaving, data, handles, paused, on }: SceneViewProps) {
   const { brand } = data;
   const bind = <K extends keyof SceneHandles>(key: K) => (handle: SceneHandles[K]) => {
     if (!leaving) handles.current[key] = handle;
@@ -78,7 +85,21 @@ export function SceneView({ scene, entry, leaving, data, handles, paused, on }: 
     );
   }
   if (scene === "work") {
-    return <GarcyProjectDome layout="scene" projects={data.projects} visible={!leaving} onBack={on.backToMoments} onContinue={on.toApproach} />;
+    return (
+      <GarcyProjectDome
+        layout="scene"
+        projects={data.projects}
+        visible={!leaving}
+        onBack={on.backToMoments}
+        onContinue={on.toApproach}
+        onProjectPress={on.pressProject}
+        onProjectOpen={on.openProject}
+      />
+    );
+  }
+  if (scene === "case") {
+    const study = slug ? data.cases[slug] : undefined;
+    return study ? <CaseScene study={study} labels={data.caseLabels} backHref="#work" onClose={on.closeCase} /> : null;
   }
   if (scene === "approach") {
     return (
