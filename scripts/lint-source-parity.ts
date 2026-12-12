@@ -39,7 +39,8 @@ export function normaliseLine(raw: string): string {
   let s = raw.trim();
   s = s.replace(/'/g, '"');
   s = s.replace(/\b(from|import|require)\s*\(?\s*"[^"]*"/g, "$1 IMP");
-  s = s.replace(/"[^"]*(\/|\.(jpe?g|png|webp|avif|gif|svg|mp4|webm|mp3|json|woff2?|ttf|otf))[^"]*"/gi, "URL");
+  // One quoted string at a time, so a path check never spans two strings on a minified line.
+  s = s.replace(/"[^"]*"/g, (str) => (/\/|\.(jpe?g|png|webp|avif|gif|svg|mp4|webm|mp3|json|woff2?|ttf|otf)\b/i.test(str) ? "URL" : str));
   s = s.replace(/url\([^)]*\)/gi, "URL");
   s = s.replace(/font-family\s*:[^;]*/gi, "font-family:F");
   // Font families (source names or --rk-font-* tokens) inside `font:` shorthands and custom properties.

@@ -11,6 +11,10 @@ export function testCopyHygiene(makeFixture: MakeFixture) {
   same(".a{font:500 14px/18px 'Restart Soft',sans-serif}", ".a{font:500 14px/18px var(--rk-font-body)}");
   same(".b{font:10px 'ABC Diatype Mono',monospace;color:#fff}", ".b{font:10px var(--rk-font-mono),monospace;color:var(--rk-fg)}");
   same(":root{--mono:'ABC Diatype Mono',monospace}", ":root{--mono:var(--rk-font-mono)}");
+  same(
+    ".a,.b{font:500 11px/1 'Restart Soft';color:#fff}.c[data-step=\"5\"]{font:400 10px 'Restart Soft'}",
+    ".a,.b{font:500 11px/1 var(--rk-font-body);color:var(--rk-fg)}.c[data-step=\"5\"]{font:400 10px var(--rk-font-body)}",
+  );
   assert.notEqual(normaliseLine(".a{font:500 14px 'X',sans-serif}"), normaliseLine(".a{font:500 15px var(--rk-font-body)}"));
 
   const fx = makeFixture({
