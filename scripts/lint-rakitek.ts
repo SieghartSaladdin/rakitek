@@ -6,6 +6,7 @@ import { checkRegistryImports } from "./lint-imports";
 import { checkReuse } from "./lint-reuse";
 import { checkLintSuppressions } from "./lint-suppressions";
 import { checkSourceParity, copiedFiles } from "./lint-source-parity";
+import { checkCopyHygiene } from "./lint-copy-hygiene";
 
 interface LintIssue {
   rule: string;
@@ -119,7 +120,7 @@ function checkSourceFiles(issues: LintIssue[]) {
       }
 
       const isUiOrSectionSource =
-        /^registry\/(ui|sections|templates|pages)\/[^/]+\/(component\.tsx|styles\.module\.css)$/.test(
+        /^registry\/(ui|sections|templates|pages)\/[^/]+\/(.+\/)?(component\.tsx|[^/]+\.css)$/.test(
           rPath,
         );
       const isUiOrSectionComponent =
@@ -209,6 +210,7 @@ function main() {
   checkLintSuppressions(ROOT, issues);
   const notices: string[] = [];
   checkSourceParity(ROOT, issues, { notices });
+  checkCopyHygiene(ROOT, issues);
   notices.forEach((n) => console.log(n));
 
   if (issues.length === 0) {

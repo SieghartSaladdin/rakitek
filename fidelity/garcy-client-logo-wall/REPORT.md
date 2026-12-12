@@ -1,17 +1,28 @@
 # Fidelity Report: garcy-client-logo-wall
 
 - **Kind / Level:** `section` / `organism`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-client-logo-wall`
-- **Original state measured:** /#/clients (`.logo-wall`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-client-logo-wall?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/best-branding/` service-page client wall (`.service-logos`, the module with `rotateLogos`).
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `service-page.ts` <- `src/engine/service-page.ts`
+- `card-effects.ts` <- `src/engine/effects/card-effects.ts`
+- `pixel-text.ts` <- `src/engine/effects/pixel-text.ts`
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `logos.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/moment-story.css` + `src/styles/projects-final.css` + `src/styles/service.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 2 | **0** | 4 |
-| 1024x768 | 2 | **0** | 4 |
+| 1920x980 | 2 | **0** | 8 |
+| 1024x768 | 2 | **0** | 8 |
 
 ## Screenshot berdampingan
 
@@ -22,7 +33,6 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- x/y: the preview places the component in the showcase stage, not at its spot in the original scene (position is not part of the component).
-
-Logo images are not measured: their size follows each client's artwork, not the component. Preview uses neutral text logos.
+- x/y: the preview places the component on its own, not at its spot in the source scene (position is not part of the component).
+- color/backgroundColor: colours come from `--rk-*` tokens (exact values, through `color-mix`), reported as `color(srgb ...)` instead of `rgb(...)`.
+- borderTop/borderBottom: 0px borders report the inherited text colour, which follows the token colour.

@@ -140,6 +140,33 @@
       "display": "block",
       "visible": true,
       "text": "BRANDING FOR THOSE WHO don’t WANT TO PLAY IT SAFE."
+    },
+    "logos": {
+      "selector": ".service-logos",
+      "x": 111.5,
+      "y": 587,
+      "width": 1697,
+      "height": 60,
+      "fontFamily": "Restart Soft",
+      "fontRendered": "Restart Soft",
+      "fontSize": 16,
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "color": "rgb(231, 231, 231)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "paddingTop": 0,
+      "paddingRight": 0,
+      "paddingBottom": 0,
+      "paddingLeft": 0,
+      "borderTop": "0px rgb(231, 231, 231)",
+      "borderBottom": "0px rgb(231, 231, 231)",
+      "borderRadius": "0px",
+      "gap": "24px",
+      "display": "flex",
+      "visible": true,
+      "text": ""
     }
   }
 }

@@ -1,86 +1,62 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEventHandler } from "react";
-import { KeycapGlyph, type GarcyKeycapGlyph } from "./glyphs";
-import { usePixelPulse } from "./pixel-pulse";
-import styles from "./styles.module.css";
+import { useRef } from "react";
+import { ICONS } from "./assets";
+import { setupButtonPixels } from "./button-effects";
+import { $, reducedMotion } from "./dom";
+import { useEngine } from "./scope";
+import "./defaults.css";
+import "./keys.css";
 
-export type GarcyKeycapVariant = "shortcut" | "escape" | "accent" | "icon";
+export type GarcyKeycapVariant = "menu" | "search" | "contact";
 
 export interface GarcyKeycapButtonProps {
-  /** shortcut: modifier + key; escape: bottom-left key legend; accent: highlight key with a glyph; icon: dark key with a glyph. */
+  /** `menu`: acid-yellow key with a pictogram; `search`: black key with the platform shortcut (Command glyph or "ctrl") and K; `contact`: black mail key. */
   variant?: GarcyKeycapVariant;
-  /** Main key legend ("K", "esc"). */
-  keyLabel?: string;
-  /** Modifier legend; "auto" shows the command glyph on Apple platforms and "ctrl" elsewhere. */
-  modifier?: "auto" | "ctrl" | "command" | "none";
-  ctrlLabel?: string;
-  glyph?: GarcyKeycapGlyph;
-  ariaLabel: string;
-  href?: string;
-  onClick?: MouseEventHandler<HTMLElement>;
+  ariaLabel?: string;
+  /** Picture on the menu key. */
+  imageSrc?: string;
+  onClick?: () => void;
   disabled?: boolean;
-  pixelHover?: boolean;
-  className?: string;
+  /** Hover/focus pixel pulse (white for the menu key, yellow for the others) and the platform shortcut, as in the source. */
+  engine?: boolean;
 }
 
-export function GarcyKeycapButton({
-  variant = "shortcut",
-  keyLabel = "K",
-  modifier = "auto",
-  ctrlLabel = "ctrl",
-  glyph = "none",
-  ariaLabel,
-  href,
-  onClick,
-  disabled = false,
-  pixelHover = true,
-  className,
-}: GarcyKeycapButtonProps) {
-  const ref = useRef<HTMLElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { lit, pulsing } = usePixelPulse(ref, canvasRef, pixelHover && !disabled);
-  const [apple, setApple] = useState(modifier === "command");
-  useEffect(() => {
-    if (modifier === "auto") setApple(/Mac|iPhone|iPad|iPod/i.test(navigator.platform));
-    else setApple(modifier === "command");
-  }, [modifier]);
+const CLASS: Record<GarcyKeycapVariant, string> = { menu: "profile-button", search: "search-shortcut", contact: "contact" };
 
-  const classes = [styles.key, styles[variant], lit ? styles.lit : "", pulsing ? styles.pulsing : "", className ?? ""]
-    .filter(Boolean)
-    .join(" ");
-  const legend =
-    variant === "shortcut" ? (
-      <span className={styles.legend}>
-        {modifier !== "none" &&
-          (apple ? <KeycapGlyph name="command" className={styles.command} /> : <span>{ctrlLabel}</span>)}
-        <span>{keyLabel}</span>
-      </span>
-    ) : variant === "escape" ? (
-      <span>{keyLabel}</span>
-    ) : (
-      <KeycapGlyph name={glyph} className={styles.glyph} />
-    );
-  const content = (
-    <>
-      {legend}
-      <canvas ref={canvasRef} className={styles.pixels} aria-hidden="true" />
-    </>
-  );
-  const assign = (node: HTMLElement | null) => {
-    ref.current = node;
-  };
-  if (href) {
-    return (
-      <a ref={assign} className={classes} href={href} aria-label={ariaLabel} onClick={onClick}>
-        {content}
-      </a>
-    );
-  }
+/** One key of the source header tray. */
+function GarcyKeycapButtonMarkup({ variant = "search", ariaLabel = "Open studio search", imageSrc = ICONS.profile, onClick, disabled = false, engine = true }: GarcyKeycapButtonProps) {
+  const ref = useRef<HTMLButtonElement>(null);
+  useEngine(ref, (root) => {
+    if (!engine) return;
+    if (variant === "search") {
+      const apple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
+      $(".shortcut-command", root).hidden = !apple;
+      $(".shortcut-control", root).hidden = apple;
+    }
+    setupButtonPixels(reducedMotion());
+  });
   return (
-    <button ref={assign} className={classes} type="button" aria-label={ariaLabel} disabled={disabled} onClick={onClick}>
-      {content}
+    <button ref={ref} className={CLASS[variant]} type="button" aria-label={ariaLabel} onClick={onClick} disabled={disabled}>
+      {variant === "menu" && <img src={imageSrc} alt="" width={44} height={45} />}
+      {variant === "search" && (
+        <span className="shortcut-label">
+          <img className="shortcut-command" src={ICONS.command} alt="" width={11} height={11} />
+          <span className="shortcut-control" hidden>ctrl</span>
+          <span>K</span>
+        </span>
+      )}
+      {variant === "contact" && <img src={ICONS.contact} alt="" width={46} height={46} />}
     </button>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyKeycapButton(props: GarcyKeycapButtonProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyKeycapButtonMarkup {...props} />
+    </div>
   );
 }
 

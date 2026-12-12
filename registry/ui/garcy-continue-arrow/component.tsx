@@ -1,97 +1,53 @@
 "use client";
 
-import { useEffect, useRef, type MouseEventHandler } from "react";
-import { usePixelPulse } from "@registry/ui/garcy-glass-button/component";
-import styles from "./styles.module.css";
+import { useRef } from "react";
+import { setupArrowReveals, setupButtonPixels } from "./button-effects";
+import { reducedMotion } from "./dom";
+import { useEngine } from "./scope";
+import "./defaults.css";
+import "./continue.css";
 
 export interface GarcyContinueArrowProps {
-  /** The arrow only exists visually once the scene is ready; becoming ready materialises it coarse-to-fine and bounces it in. */
-  ready?: boolean;
-  ariaLabel: string;
-  glyph?: string;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
-  /** "float" keeps the gentle idle float after the entrance bounce. */
-  motion?: "float" | "none";
-  /** Hover/focus pixel pulse into the highlight colour. */
-  pixelHover?: boolean;
-  className?: string;
+  label?: string;
+  /** Hidden until its scene is ready; becoming available materialises the arrow and bounces it in. */
+  available?: boolean;
+  /** `story`: the low placement under the testimonial rail; `scene`: the shared 75px continue baseline. */
+  placement?: "story" | "scene";
+  onClick?: () => void;
+  /** Canvas arrow materialise and pixel pulse from the source engine. */
+  engine?: boolean;
 }
 
-const SIZE = 72;
-
-export function GarcyContinueArrow({
-  ready = true,
-  ariaLabel,
-  glyph = "↓",
-  onClick,
-  motion = "float",
-  pixelHover = true,
-  className,
-}: GarcyContinueArrowProps) {
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const pulseRef = useRef<HTMLCanvasElement | null>(null);
-  const { lit, pulsing } = usePixelPulse(buttonRef, pulseRef, pixelHover && ready);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const button = buttonRef.current;
-    if (!ready || !canvas || !button || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = canvas.getContext("2d");
-    const source = document.createElement("canvas");
-    const small = document.createElement("canvas");
-    source.width = source.height = SIZE;
-    const ink = source.getContext("2d");
-    const sample = small.getContext("2d");
-    if (!ctx || !ink || !sample) return;
-    ink.strokeStyle = getComputedStyle(button).color;
-    ink.lineWidth = 3;
-    ink.lineCap = "round";
-    ink.beginPath();
-    ink.moveTo(36, 21);
-    ink.lineTo(36, 50);
-    ink.moveTo(24, 39);
-    ink.lineTo(36, 51);
-    ink.lineTo(48, 39);
-    ink.stroke();
-    button.dataset.materializing = "true";
-    const start = performance.now();
-    let frame = 0;
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / 850);
-      const cells = Math.round(5 + 31 * p * p);
-      small.width = small.height = cells;
-      sample.drawImage(source, 0, 0, cells, cells);
-      ctx.clearRect(0, 0, SIZE, SIZE);
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(small, 0, 0, SIZE, SIZE);
-      if (p < 1) frame = requestAnimationFrame(tick);
-      else {
-        ctx.clearRect(0, 0, SIZE, SIZE);
-        delete button.dataset.materializing;
-      }
-    };
-    frame = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frame);
-      ctx.clearRect(0, 0, SIZE, SIZE);
-      delete button.dataset.materializing;
-    };
-  }, [ready]);
-
+/** The source's round scene-continue button. Place it in a positioned parent. */
+function GarcyContinueArrowMarkup({ label = "Continue to final screen", available = true, placement = "story", onClick, engine = true }: GarcyContinueArrowProps) {
+  const ref = useRef<HTMLButtonElement>(null);
+  useEngine(ref, () => {
+    if (!engine) return;
+    const reduced = reducedMotion();
+    setupButtonPixels(reduced);
+    setupArrowReveals(reduced);
+  });
+  const story = placement === "story";
   return (
     <button
-      ref={buttonRef}
-      className={[styles.arrow, motion === "float" ? styles.float : "", lit ? styles.lit : "", pulsing ? styles.pulsing : "", className ?? ""].filter(Boolean).join(" ")}
+      ref={ref}
+      className={`${story ? "story-continue " : ""}section-continue${story && available ? " available" : ""}`}
       type="button"
-      aria-label={ariaLabel}
-      disabled={!ready}
+      aria-label={label}
+      disabled={!story && !available}
       onClick={onClick}
     >
-      <span aria-hidden="true">{glyph}</span>
-      <canvas ref={canvasRef} className={styles.canvas} width={SIZE} height={SIZE} aria-hidden="true" />
-      <canvas ref={pulseRef} className={styles.pixels} aria-hidden="true" />
+      ↓
     </button>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyContinueArrow(props: GarcyContinueArrowProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyContinueArrowMarkup {...props} />
+    </div>
   );
 }
 

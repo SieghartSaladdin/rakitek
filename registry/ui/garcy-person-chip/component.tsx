@@ -1,83 +1,64 @@
 "use client";
 
-import { useEffect, useRef, type MouseEventHandler } from "react";
-import { pixelPlay } from "./play-pixels";
-import styles from "./styles.module.css";
+import { useRef } from "react";
+import { ICONS } from "./assets";
+import { reducedMotion } from "./dom";
+import { setupPixelPlay } from "./play-pixels";
+import { useEngine } from "./scope";
+import "./defaults.css";
+import "./chip.css";
 
 export interface GarcyPersonChipProps {
   name: string;
-  role?: string;
-  company?: string;
-  /** avatar: portrait + name; play: white play key + name, rendered as a button that opens a video. */
-  kind?: "avatar" | "play";
+  role: string;
+  company: string;
+  /** Portrait for a quote signature; without it the chip is a play key for a video testimonial. */
   avatarSrc?: string;
-  avatarAlt?: string;
-  onPlay?: MouseEventHandler<HTMLButtonElement>;
-  /** Accessible label of the play button, e.g. "Play Ana's testimonial". */
+  /** Video chips only. */
+  onPlay?: () => void;
   playLabel?: string;
-  /** Hover/focus pixel pulse on the play key. */
-  pixelHover?: boolean;
-  className?: string;
+  /** Pixel hover on the play key (`setupPixelPlay` from the source). */
+  engine?: boolean;
 }
 
-function Lines({ name, role, company, className }: { name: string; role?: string; company?: string; className: string }) {
-  return (
-    <span className={className}>
-      {name}
-      {role && <span className={styles.sub}>{role}</span>}
-      {company && <span className={styles.sub}>{company}</span>}
-    </span>
-  );
-}
-
-export function GarcyPersonChip({
-  name,
-  role,
-  company,
-  kind = "avatar",
-  avatarSrc,
-  avatarAlt = "",
-  onPlay,
-  playLabel,
-  pixelHover = true,
-  className,
-}: GarcyPersonChipProps) {
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
-  const svgRef = useRef<SVGSVGElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  useEffect(() => {
-    const button = buttonRef.current, svg = svgRef.current, canvas = canvasRef.current;
-    if (kind !== "play" || !pixelHover || !button || !svg || !canvas) return;
-    return pixelPlay(button, svg, canvas);
-  }, [kind, pixelHover]);
-  if (kind === "play") {
+/** Black attribution pill signing a testimonial: portrait or white play key, then name, role and company. Sits at the bottom-left of a positioned card. */
+function GarcyPersonChipMarkup({ name, role, company, avatarSrc, onPlay, playLabel = `Play ${name}'s testimonial`, engine = true }: GarcyPersonChipProps) {
+  const ref = useRef<HTMLButtonElement>(null);
+  useEngine(ref, (button) => {
+    if (engine) setupPixelPlay(button, reducedMotion());
+  });
+  if (avatarSrc) {
     return (
-      <button
-        ref={buttonRef}
-        type="button"
-        className={[styles.chip, styles.play, className ?? ""].filter(Boolean).join(" ")}
-        aria-label={playLabel ?? name}
-        onClick={onPlay}
-      >
-        <span className={styles.playKey} aria-hidden="true">
-          <svg ref={svgRef} width="45" height="45" viewBox="0 0 45 45" fill="none">
-            <rect width="45" height="45" rx="6" fill="currentColor" />
-            <path className={styles.playMark} d="M18.22 28V17l8.56 5.5z" />
-          </svg>
-          {pixelHover && <canvas ref={canvasRef} className={styles.playPixels} width={90} height={90} />}
-        </span>
-        <Lines name={name} role={role} company={company} className={styles.playLines} />
-      </button>
+      <div className="person">
+        <img src={avatarSrc} alt="" width={45} height={45} loading="lazy" />
+        <p>
+          {name}
+          <span>{role}</span>
+          <span>{company}</span>
+        </p>
+      </div>
     );
   }
   return (
-    <div className={[styles.chip, className ?? ""].filter(Boolean).join(" ")}>
-      {avatarSrc ? (
-        <img className={styles.avatar} src={avatarSrc} alt={avatarAlt} width={45} height={45} loading="lazy" />
-      ) : (
-        <span className={`${styles.avatar} ${styles.placeholder}`} aria-hidden="true" />
-      )}
-      <Lines name={name} role={role} company={company} className={styles.lines} />
+    <button ref={ref} className="person video-play" type="button" data-person={name} aria-label={playLabel} onClick={onPlay}>
+      <span className="play-square">
+        <img src={ICONS.play} alt="" width={45} height={45} />
+        <canvas className="play-pixels" width={90} height={90} aria-hidden="true" />
+      </span>
+      <span className="person-label">
+        {name}
+        <span>{role}</span>
+        <span>{company}</span>
+      </span>
+    </button>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyPersonChip(props: GarcyPersonChipProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyPersonChipMarkup {...props} />
     </div>
   );
 }

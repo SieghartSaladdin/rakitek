@@ -1,17 +1,26 @@
 # Fidelity Report: garcy-site-chrome
 
 - **Kind / Level:** `section` / `organism`
-- **Composes:** `ui/garcy-command-bar`
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-site-chrome`
-- **Original state measured:** /studio/ (logo, header actions, audio dock, since-line, motion toggle)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-site-chrome?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/studio/`: logo, key tray, audio dock, since-line, motion toggle.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `music.ts` <- `src/engine/scenes/music.ts`
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `chrome.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/moment-story.css` + `src/styles/projects-final.css` + `src/styles/case.css` + `src/styles/menu.css` + `src/styles/contact-floppy.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 8 | **0** | 10 |
-| 1024x768 | 8 | **0** | 10 |
+| 1920x980 | 8 | **0** | 0 |
+| 1024x768 | 8 | **0** | 0 |
 
 ## Screenshot berdampingan
 
@@ -22,8 +31,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- text: white-label sample copy instead of the original brand copy.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
-
-The Awwwards ribbon of the original is brand-specific and not extracted. The logo link keeps the UA `LinkText` colour like the original image link; the visible wordmark is `--rk-fg`.
+- Tidak ada.

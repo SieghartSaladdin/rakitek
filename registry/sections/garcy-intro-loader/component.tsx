@@ -1,182 +1,121 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { EnterActions } from "./actions";
-import { ambientMosaic, ditherFrame } from "./dither";
-import { entrySpotlight } from "./spotlight";
-import styles from "./styles.module.css";
-import { Wordmark } from "./wordmark";
+import { Fragment, useRef, type RefObject } from "react";
+import { ICONS } from "./assets";
+import { prepareEntry, setupSpotlight } from "./atmosphere";
+import { setupButtonPixels } from "./button-effects";
+import { ENTRY_LOGO, ENTRY_PRELOAD } from "./content";
+import { reducedMotion } from "./dom";
+import { useEngine } from "./scope";
+import "./defaults.css";
+import "./entry.css";
 
 export interface GarcyIntroLoaderProps {
   id?: string;
-  /** standalone renders its own rounded stage; scene fills a positioned parent. */
-  layout?: "standalone" | "scene";
-  imageSrc: string;
-  imageAlt?: string;
-  /** Horizontal focal point of the still, 0 (left) to 1 (right). */
-  focal?: number;
+  /** Still behind the dither reveal and the ambient mosaic. */
+  imageSrc?: string;
   introLines?: string[];
-  showIntro?: boolean;
   sinceLabel?: string;
-  showSince?: boolean;
-  wordmark?: string;
-  wordmarkLabel?: string;
-  lottieSrc?: string;
+  /** Wordmark across the bottom; `lottieSrc` plays an authored Lottie once before the buttons, like the source. */
+  logo?: { src: string; label: string; lottieSrc?: string };
   statusLabel?: string;
-  primaryLabel?: string;
-  primaryNotes?: string[];
-  primaryAriaLabel?: string;
+  enterLabel?: string;
+  enterNotes?: [string, string];
+  enterAriaLabel?: string;
   secondaryLabel?: string;
-  showSecondary?: boolean;
-  /** Called with true for the primary (sound on) choice and false for the secondary one. */
-  onEnter?: (primary: boolean) => void;
-  /** Minimum loading reveal time in ms. */
-  minLoadMs?: number;
-  /** Dithered light that follows the mouse over the still once the buttons are shown. */
-  spotlight?: boolean;
+  /** Up to five images decoded during the loading reveal (the source warms its next scene here). */
+  preload?: string[];
+  ariaLabel?: string;
+  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template or the demo page. */
+  stage?: boolean;
+  /** Mount the copied engine (`atmosphere.ts`). The demo page sets false and drives it from its own orchestrator. */
+  engine?: boolean;
+  /** Either button; the loader fades out once this settles. */
+  onEnter?: (sound: boolean) => void | Promise<void>;
 }
 
-export function GarcyIntroLoader({
+function GarcyIntroLoaderMarkup({
   id,
-  layout = "standalone",
-  imageSrc,
-  imageAlt = "",
-  focal = 0.5,
-  introLines = [],
-  showIntro = true,
+  imageSrc = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=75&auto=format&fit=crop",
+  introLines = ["A brand that feels like you.", "Something people stop for, mid-scroll and mid-street.", "That is what you are after."],
   sinceLabel = "Joy through design since 2008",
-  showSince = true,
-  wordmark = "studio*name",
-  wordmarkLabel,
-  lottieSrc,
+  logo = { src: ICONS.wordmark, label: "varsa studio" },
   statusLabel = "Getting things ready",
-  primaryLabel = "Enter studio",
-  primaryNotes = ["cookies on", "sound on"],
-  primaryAriaLabel,
+  enterLabel = "Enter studio",
+  enterNotes = ["cookies on", "sound on"],
+  enterAriaLabel = "Enter studio with cookies and sound",
   secondaryLabel = "Enter without cookies",
-  showSecondary = true,
+  preload = [],
+  ariaLabel = "Welcome to the studio",
+  stage = true,
+  engine = true,
   onEnter,
-  minLoadMs = 1600,
-  spotlight = true,
 }: GarcyIntroLoaderProps) {
-  const rootRef = useRef<HTMLElement | null>(null);
-  const imageRef = useRef<HTMLImageElement | null>(null);
-  const ditherRef = useRef<HTMLCanvasElement | null>(null);
-  const spotRef = useRef<HTMLCanvasElement | null>(null);
-  const sourceRef = useRef<HTMLImageElement | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [leaving, setLeaving] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const enter = useRef(onEnter);
+  enter.current = onEnter;
 
-  useEffect(() => {
-    const root = rootRef.current;
-    const visible = imageRef.current;
-    const canvas = ditherRef.current;
-    if (!root || !visible || !canvas) return;
-    // Pixel reads need a CORS-clean copy; without one the mosaic still draws, just undithered.
-    const image = new Image();
-    image.crossOrigin = "anonymous";
-    image.src = imageSrc;
-    image.onerror = () => {
-      image.onerror = null;
-      image.removeAttribute("crossorigin");
-      image.src = imageSrc;
-    };
-    sourceRef.current = image;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let assetsReady = false;
-    let lastStep = -1;
-    let frame = 0;
-    const timeout = window.setTimeout(() => (assetsReady = true), 4500);
-    Promise.allSettled([visible.decode(), document.fonts.ready]).then(() => (assetsReady = true));
-    const start = performance.now();
-    const tick = (now: number) => {
-      const visual = Math.min(1, (now - start) / (reduced ? 100 : minLoadMs));
-      const p = Math.min(visual, assetsReady ? 1 : 0.95 * visual);
-      const step = Math.min(2, Math.floor(p * 3));
-      if (!reduced && image.naturalWidth && step !== lastStep) {
-        ditherFrame(canvas, image, root, [4, 3, 2][step], [6, 12, 24][step], focal);
-        canvas.style.opacity = "1";
-        lastStep = step;
-      }
-      if (assetsReady && visual === 1) return setLoaded(true);
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(timeout);
-    };
-  }, [imageSrc, focal, minLoadMs]);
+  useEngine(ref, (root) => {
+    if (!engine) return;
+    ENTRY_PRELOAD.splice(0, ENTRY_PRELOAD.length, ...[...preload, logo.src, logo.src, logo.src, logo.src, logo.src].slice(0, 5));
+    Object.assign(ENTRY_LOGO, { src: logo.src, alt: logo.label, lottie: logo.lottieSrc ?? "data:," });
+    const frame = root.matches(".stage") ? root : (root.closest<HTMLElement>(".stage") ?? root);
+    const reduced = reducedMotion();
+    setupButtonPixels(reduced);
+    setupSpotlight(frame);
+    prepareEntry({ stage: frame, soundBytes: Promise.resolve(), onEnter: async (sound) => { await enter.current?.(sound); } });
+  });
 
-  // Buttons are up: the reveal canvas hands over to the ambient mosaic and the cursor light.
-  useEffect(() => {
-    const root = rootRef.current, canvas = ditherRef.current, spot = spotRef.current, image = sourceRef.current;
-    if (!ready || leaving || !root || !canvas || !image) return;
-    canvas.style.opacity = "0";
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const stopAmbient = reduced ? () => undefined : ambientMosaic(canvas, image, root, focal);
-    const stopSpot = spotlight && spot ? entrySpotlight(root, spot, image, focal) : () => undefined;
-    return () => {
-      stopAmbient();
-      stopSpot();
-    };
-  }, [ready, leaving, focal, spotlight]);
-
-  const enter = (primary: boolean) => {
-    if (leaving) return;
-    setLeaving(true);
-    onEnter?.(primary);
-  };
-
-  return (
-    <section
-      ref={rootRef}
-      id={id}
-      className={[styles.entry, styles[layout], loaded ? styles.loaded : "", ready ? styles.ready : "", leaving ? styles.leaving : ""].filter(Boolean).join(" ")}
-      aria-label={wordmarkLabel ?? wordmark}
-      style={{ ["--focal" as string]: `${focal * 100}%` }}
-    >
-      <img ref={imageRef} className={styles.image} src={imageSrc} alt={imageAlt} fetchPriority="high" />
-      {showIntro && introLines.length > 0 && (
-        <p className={styles.intro}>
-          {introLines.map((line, i) => (
-            <span key={line}>
-              {i > 0 && <br />}
-              {line}
+  const scene = (
+    <section ref={stage ? undefined : ref} id={id} className="entry" aria-label={ariaLabel}>
+      <img className="entry-image" src={imageSrc} alt="" fetchPriority="high" width={1920} height={1362} crossOrigin="anonymous" />
+      <p className="entry-intro">
+        {introLines.map((line, i) => (
+          <Fragment key={i}>
+            {i > 0 && <br />}
+            {line}
+          </Fragment>
+        ))}
+      </p>
+      <p className="entry-since">
+        <img src={ICONS.asterisk} alt="" />
+        {sinceLabel}
+      </p>
+      <canvas className="entry-dither" aria-hidden="true" />
+      <canvas className="entry-spotlight" aria-hidden="true" />
+      <div className="entry-center">
+        <div className="entry-logo" role="img" aria-label={logo.label}>
+          <img src={logo.src} alt="" />
+        </div>
+        <p className="entry-status" role="status">{statusLabel}</p>
+        <div className="entry-actions" hidden>
+          <button className="enter-sound" type="button" aria-label={enterAriaLabel}>
+            <span>{enterLabel}</span>
+            <span className="entry-choice-note">
+              <span>{enterNotes[0]}</span>
+              <span>{enterNotes[1]}</span>
             </span>
-          ))}
-        </p>
-      )}
-      {showSince && (
-        <p className={styles.since}>
-          <svg width="11" height="12" viewBox="0 0 10.6 11.72" fill="none" aria-hidden="true">
-            <path d="M5.32 0v11.72M.24 2.92l10.12 5.86M.24 8.78l10.12-5.86" stroke="currentColor" strokeWidth=".93" />
-          </svg>
-          {sinceLabel}
-        </p>
-      )}
-      <canvas ref={ditherRef} className={styles.dither} aria-hidden="true" />
-      {spotlight && <canvas ref={spotRef} className={styles.spot} aria-hidden="true" />}
-      <div className={styles.center}>
-        <Wordmark text={wordmark} label={wordmarkLabel ?? wordmark} lottieSrc={lottieSrc} play={loaded} onDone={() => setReady(true)} />
-        {!ready && (
-          <p className={styles.status} role="status">
-            {statusLabel}
-          </p>
-        )}
-        {ready && (
-          <EnterActions
-            primaryLabel={primaryLabel}
-            primaryNotes={primaryNotes}
-            primaryAriaLabel={primaryAriaLabel}
-            secondaryLabel={secondaryLabel}
-            showSecondary={showSecondary}
-            onEnter={enter}
-          />
-        )}
+            <img className="entry-sound-art" src={ICONS.equalizer} alt="" />
+          </button>
+          <button className="enter-silent" type="button">{secondaryLabel}</button>
+        </div>
       </div>
     </section>
+  );
+  if (!stage) return scene;
+  return (
+    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="loading">
+      {scene}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyIntroLoader(props: GarcyIntroLoaderProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyIntroLoaderMarkup {...props} />
+    </div>
   );
 }
 

@@ -5,11 +5,51 @@
   "category": "modal",
   "name": "Garcy Contact Window",
   "description": "Five-step frosted glass project enquiry dialog: details with icon fields and a book-a-call link, service picker with gliding selection, three-stop budget slider pill, optional project note, and a success step whose check mark resolves out of canvas pixels.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "minimal"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "minimal"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
-  "composes": ["ui/garcy-command-palette", "ui/garcy-glass-button", "ui/garcy-keycap-button"],
+  "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["modal", "contact", "form", "multi-step", "budget", "glass", "organism"]
+  "copiedFrom": [
+    {
+      "file": "contact.ts",
+      "source": "src/engine/menu/contact.ts"
+    },
+    {
+      "file": "menu-effects.ts",
+      "source": "src/engine/menu/menu-effects.ts"
+    },
+    {
+      "file": "button-effects.ts",
+      "source": "src/engine/effects/button-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "contact.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/projects-final.css",
+        "src/styles/menu.css",
+        "src/styles/contact-floppy.css"
+      ]
+    }
+  ],
+  "tags": [
+    "modal",
+    "contact",
+    "form",
+    "multi-step",
+    "budget",
+    "glass",
+    "organism"
+  ]
 }

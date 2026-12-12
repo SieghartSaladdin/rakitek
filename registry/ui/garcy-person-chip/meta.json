@@ -5,11 +5,41 @@
   "category": "badge",
   "name": "Garcy Person Chip",
   "description": "Compact black attribution pill pairing a 45px rounded portrait or white play key with stacked name, role and company in micro grotesk, used to sign quotes and video testimonials.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "minimal"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "minimal"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
   "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["badge", "attribution", "avatar", "testimonial", "video", "atom"]
+  "copiedFrom": [
+    {
+      "file": "play-pixels.ts",
+      "source": "src/engine/effects/pixel-text.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "chip.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/moment-story.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "badge",
+    "attribution",
+    "avatar",
+    "testimonial",
+    "video",
+    "atom"
+  ]
 }

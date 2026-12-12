@@ -1,171 +1,151 @@
 "use client";
 
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { GarcyContinueArrow } from "@registry/ui/garcy-continue-arrow/component";
-import { GarcyPixelHeadline, pixelRevealWords, type GarcyHeadlineLine } from "@registry/ui/garcy-pixel-headline/component";
-import { GarcyClientLogoWall, type GarcyLogo } from "@registry/sections/garcy-client-logo-wall/component";
-import { GarcyTestimonialRail, type GarcyRailItem } from "@registry/sections/garcy-testimonial-rail/component";
-import { StoryCopy } from "./copy";
-import { departStory } from "./depart";
-import { runRunway } from "./runway";
-import styles from "./styles.module.css";
+import { Fragment, useRef, type ReactNode, type RefObject } from "react";
+import { ICONS } from "./assets";
+import { CLIENT_LOGOS, LOGO_SRC, VIDEO_FULL, VIDEO_PORTRAIT } from "./content";
+import { DEMO_LOGOS, DEMO_PARAGRAPHS, DEMO_TESTIMONIALS } from "./demo-story";
+import { $, reducedMotion } from "./dom";
+import { scope, useEngine } from "./scope";
+import { TestimonialCard, type GarcyTestimonial } from "./testimonial-card";
+import "./defaults.css";
+import "./story.css";
 
-/** Lets a host continue or go back from its own gestures. */
-export interface GarcyApproachStoryHandle {
-  /** Fly the copy, title, logos and cards away, then call onContinue. Without `force` it waits for the end of the runway. */
-  proceed: (force?: boolean) => void;
-  atEnd: () => boolean;
-  atTop: () => boolean;
-}
+export type { GarcyTestimonial };
 
 export interface GarcyApproachStoryProps {
-  ref?: Ref<GarcyApproachStoryHandle>;
   id?: string;
-  layout?: "standalone" | "scene";
+  /** Approach copy, one string per paragraph: `*word*` is set in the italic accent, `\n` breaks the line. */
+  paragraphs?: string[];
+  /** Title around the word that unfolds into the middle line. */
+  title?: { first: string; before: string; insert: string; after: string; last: string };
+  /** Fifteen in the source: the first eleven sit on the wall, the rest rotate in through a pixel swap. */
+  logos?: { name: string; src: string }[];
+  testimonials?: GarcyTestimonial[];
   ariaLabel?: string;
-  /** Paragraphs; *word* renders as the italic accent and "\n" as a line break. */
-  paragraphs: string[];
-  title: GarcyHeadlineLine[];
-  titleInsertWidth?: number;
-  logos?: GarcyLogo[];
-  showLogos?: boolean;
   logosLabel?: string;
-  testimonials?: GarcyRailItem[];
-  showTestimonials?: boolean;
   testimonialsLabel?: string;
   continueLabel?: string;
-  showContinue?: boolean;
+  playLabel?: (person: string) => string;
+  closeLabel?: string;
+  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template or the demo page. */
+  stage?: boolean;
+  /** Mount the copied engine (`story.ts`). The demo page sets false and drives it from its own orchestrator. */
+  engine?: boolean;
+  /** After copy, logos and cards have flown away. Without it the story starts over. */
   onContinue?: () => void;
-  /** Start position in viewport heights (0 copy, 2.28 logos, 3.335 testimonials). */
-  initialProgress?: number;
-  /** Coming back from a later scene: start at the end with the title already settled. */
-  resume?: boolean;
-  /** Pixel reveal of the copy on start (per line, ms) and the stagger between lines. */
-  copyRevealMs?: number;
-  copyStaggerMs?: number;
-  /** Continue dissolves the scene upward before onContinue. */
-  exitAnimation?: boolean;
-  /** Fade the scene in (1400ms) on start; false shows it at once. */
-  fadeIn?: boolean;
-  /** false fades the scene out (1400ms). */
-  visible?: boolean;
 }
 
-export function GarcyApproachStory({
-  ref,
+function rich(text: string): ReactNode {
+  return text.split("\n").map((line, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      {line.split(/\*([^*]+)\*/).map((part, j) => (j % 2 ? <em key={j}>{part}</em> : part))}
+    </Fragment>
+  ));
+}
+
+function GarcyApproachStoryMarkup({
   id,
-  layout = "standalone",
+  paragraphs = DEMO_PARAGRAPHS,
+  title = { first: "For those", before: "who", insert: "don’t", after: "want", last: "to play it safe." },
+  logos = DEMO_LOGOS,
+  testimonials = DEMO_TESTIMONIALS,
   ariaLabel = "Our approach and client stories",
-  paragraphs,
-  title,
-  titleInsertWidth = 60,
-  logos = [],
-  showLogos = true,
   logosLabel = "Selected clients",
-  testimonials = [],
-  showTestimonials = true,
   testimonialsLabel = "Client testimonials. Drag or use left and right arrows.",
-  continueLabel = "Continue",
-  showContinue = true,
+  continueLabel = "Continue to final screen",
+  playLabel = (person) => `Play ${person}'s testimonial`,
+  closeLabel = "Close",
+  stage = true,
+  engine = true,
   onContinue,
-  initialProgress = 0,
-  resume = false,
-  copyRevealMs = 800,
-  copyStaggerMs = 95,
-  exitAnimation = true,
-  fadeIn = true,
-  visible = true,
 }: GarcyApproachStoryProps) {
-  const scrollerRef = useRef<HTMLElement | null>(null);
-  const viewportRef = useRef<HTMLDivElement | null>(null);
-  const copyRef = useRef<HTMLDivElement | null>(null);
-  const titleRef = useRef<HTMLDivElement | null>(null);
-  const wallRef = useRef<HTMLDivElement | null>(null);
-  const railRef = useRef<HTMLDivElement | null>(null);
-  const [progress, setProgress] = useState(initialProgress);
-  const [titleShown, setTitleShown] = useState(initialProgress > 1.75 || resume);
-  const [shown, setShown] = useState(!fadeIn);
-  const [leaving, setLeaving] = useState(false);
-  const progressRef = useRef(initialProgress);
+  const ref = useRef<HTMLElement>(null);
+  const done = useRef(onContinue);
+  done.current = onContinue;
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setShown(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  useEffect(() => {
-    const scroller = scrollerRef.current, viewport = viewportRef.current, copy = copyRef.current, titleEl = titleRef.current;
-    if (!scroller || !viewport || !copy || !titleEl) return;
-    scroller.scrollTop = resume ? scroller.scrollHeight - scroller.clientHeight : initialProgress * viewport.clientHeight;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const stop = runRunway({
-      scroller,
-      viewport,
-      copy,
-      title: titleEl,
-      wall: wallRef.current,
-      rail: railRef.current,
-      onProgress: (p) => {
-        progressRef.current = p;
-        setProgress(p);
-        if (p > 1.75) setTitleShown(true);
-      },
+  useEngine(ref, (root) => {
+    if (!engine) return;
+    // The video dialog sits next to the story, so the engine looks for it one level up.
+    if (!root.matches(".stage")) scope.root = root.parentElement ?? root;
+    CLIENT_LOGOS.splice(0, CLIENT_LOGOS.length, ...logos.map((l) => l.name));
+    logos.forEach((l) => { LOGO_SRC[l.name] = l.src; });
+    testimonials.forEach((t) => {
+      if (t.kind === "video" && t.full) VIDEO_FULL[t.id] = t.full;
+      if (t.kind === "video" && t.loop) VIDEO_PORTRAIT[t.id] = { poster: t.poster, loop: t.loop };
     });
-    const unreveal = !resume && initialProgress < 1.75 ? pixelRevealWords(copy, { duration: copyRevealMs, stagger: copyStaggerMs, selector: "[data-word]", reduced }) : () => undefined;
-    return () => {
-      stop();
-      unreveal();
-    };
-  }, [initialProgress, resume, copyRevealMs, copyStaggerMs]);
+    let cancelled = false, reset = () => {};
+    import("./story").then(({ createStory }) => {
+      if (cancelled) return;
+      const reduced = reducedMotion();
+      const story = createStory(reduced, () => undefined);
+      reset = story.reset;
+      // Same hand-off as the source orchestrator's continueFinal().
+      $(".story-continue").addEventListener("click", async () => {
+        await story.leave();
+        if (done.current) done.current();
+        else { story.reset(); story.start(); }
+      });
+      story.start();
+    });
+    return () => { cancelled = true; reset(); };
+  });
 
-  const atEnd = useCallback(() => {
-    const vh = viewportRef.current?.clientHeight ?? 1;
-    return progressRef.current >= 3.335 - 3 / vh;
-  }, []);
-  const proceed = useCallback(
-    async (force = false) => {
-      if (leaving || (!force && !atEnd())) return;
-      setLeaving(true);
-      const viewport = viewportRef.current;
-      const texts = [copyRef.current, titleRef.current, wallRef.current].filter((el): el is HTMLDivElement => Boolean(el));
-      const cards = [...(railRef.current?.firstElementChild?.firstElementChild?.children ?? [])] as HTMLElement[];
-      if (exitAnimation && viewport) await departStory(viewport, texts, cards, matchMedia("(prefers-reduced-motion: reduce)").matches).done;
-      onContinue?.();
-    },
-    [leaving, atEnd, exitAnimation, onContinue],
-  );
-  useImperativeHandle(ref, () => ({ proceed: (force) => void proceed(force), atEnd, atTop: () => (scrollerRef.current?.scrollTop ?? 0) <= 1 }), [proceed, atEnd]);
-
-  return (
-    <section ref={scrollerRef} id={id} className={[styles.story, styles[layout], shown && visible ? styles.shown : ""].filter(Boolean).join(" ")} aria-label={ariaLabel} tabIndex={0}>
-      <div className={styles.runway}>
-        <div ref={viewportRef} className={styles.viewport}>
-          <div ref={copyRef} className={styles.copy}>
-            <StoryCopy paragraphs={paragraphs} />
+  const scene = (
+    <section ref={stage ? undefined : ref} id={id} className="story" aria-label={ariaLabel} tabIndex={0} aria-hidden="true" inert>
+      <div className="story-runway">
+        <div className="story-viewport">
+          <div className="story-copy">
+            {paragraphs.map((text, i) => (
+              <p key={i}>{rich(text)}</p>
+            ))}
           </div>
-          <div ref={titleRef} className={styles.title}>
-            {titleShown && (
-              <GarcyPixelHeadline lines={title} insertWidth={titleInsertWidth} reveal={resume ? "none" : "mount"} durationMs={1900} holdMs={1500} insertMotion="unfold" unfoldDelayMs={250} />
-            )}
+          <h2 className="story-title" aria-label={`${title.first} ${title.before} ${title.insert} ${title.after} ${title.last}`}>
+            <span aria-hidden="true">{title.first}</span>
+            <span className="story-middle" aria-hidden="true">
+              <span>{title.before}</span>
+              <em className="story-insert">{title.insert}</em>
+              <span className="story-want">{title.after}</span>
+            </span>
+            <span aria-hidden="true">{title.last}</span>
+          </h2>
+          <div className="logo-wall" role="group" aria-label={logosLabel} />
+          <button className="story-continue section-continue" type="button" aria-label={continueLabel}>↓</button>
+          <div className="testimonials" tabIndex={0} role="region" aria-label={testimonialsLabel}>
+            <div className="testimonial-track">
+              {testimonials.map((item) => (
+                <TestimonialCard key={`${item.kind}-${item.id}`} item={item} playIcon={ICONS.play} playLabel={playLabel} />
+              ))}
+            </div>
           </div>
-          {showLogos && logos.length > 0 && (
-            <div ref={wallRef} className={styles.wall}>
-              <GarcyClientLogoWall layout="embedded" logos={logos} label={logosLabel} />
-            </div>
-          )}
-          {showContinue && (
-            <div className={styles.continue}>
-              <GarcyContinueArrow ready={progress >= 2.8} ariaLabel={continueLabel} onClick={() => void proceed(true)} />
-            </div>
-          )}
-          {showTestimonials && testimonials.length > 0 && (
-            <div ref={railRef} className={styles.rail}>
-              <GarcyTestimonialRail layout="embedded" items={testimonials} label={testimonialsLabel} entrance={false} />
-            </div>
-          )}
         </div>
       </div>
     </section>
+  );
+  // Outside the story, like the source: the story engine plays every <video> inside it.
+  const dialog = (
+    <dialog className="video-dialog" aria-label="Client testimonial video">
+      <button className="video-close" type="button" aria-label="Close video">
+        <span aria-hidden="true">×</span> <span>{closeLabel}</span>
+      </button>
+      <video className="testimonial-player" controls playsInline preload="none" aria-label="Client testimonial" />
+    </dialog>
+  );
+  if (!stage) return <>{scene}{dialog}</>;
+  return (
+    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="story">
+      {scene}
+      {dialog}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyApproachStory(props: GarcyApproachStoryProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyApproachStoryMarkup {...props} />
+    </div>
   );
 }
 

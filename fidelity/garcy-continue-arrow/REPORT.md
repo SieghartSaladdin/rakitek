@@ -1,17 +1,25 @@
 # Fidelity Report: garcy-continue-arrow
 
 - **Kind / Level:** `ui` / `atom`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-continue-arrow`
-- **Original state measured:** /#/testimonials (`.story-continue`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-continue-arrow?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/#/testimonials`: the available story continue arrow.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `continue.css` <- `src/styles/tokens.css` + `src/styles/projects-final.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 1 | **0** | 5 |
-| 1024x768 | 1 | **0** | 5 |
+| 1920x980 | 1 | **0** | 1 |
+| 1024x768 | 1 | **0** | 1 |
 
 ## Screenshot berdampingan
 
@@ -22,7 +30,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- x/y: the preview places the component in the showcase stage, not at its spot in the original scene (position is not part of the component).
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
-- borderTop/borderBottom: 0px borders inherit the token text colour.
+- x/y: the preview places the component on its own, not at its spot in the source scene (position is not part of the component).

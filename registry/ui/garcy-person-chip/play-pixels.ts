@@ -1,72 +1,46 @@
-/**
- * Pixel hover on the play key: the key is sampled at 90px and redrawn through cells that grow
- * and shrink (up to 7px) over 650ms while its blue channel warms toward the highlight.
- */
-export function pixelPlay(button: HTMLElement, svg: SVGSVGElement, canvas: HTMLCanvasElement) {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const context = canvas.getContext("2d");
-  const source = document.createElement("canvas");
+import { applyTransform, baselineOf, clamp, ctx2d, ease, type Motion } from "./dom";
+
+/** Pixel hover on the testimonial play square (drawn from the supplied play.svg). */
+export function setupPixelPlay(button: HTMLElement, reducedMotion: Motion) {
+  const image = button.querySelector<HTMLImageElement>(".play-square img");
+  const canvas = button.querySelector<HTMLCanvasElement>(".play-pixels");
+  if (!image || !canvas) return;
+  const context = ctx2d(canvas), source = document.createElement("canvas");
   source.width = source.height = 90;
-  const sourceContext = source.getContext("2d", { willReadFrequently: true });
-  let pixels: Uint8ClampedArray | undefined;
-  let frame = 0;
-  let amount = 0;
-  let hovered = false;
-  let focused = false;
-  const clone = svg.cloneNode(true) as SVGSVGElement;
-  clone.setAttribute("color", getComputedStyle(svg).color);
-  svg.querySelectorAll("path").forEach((path, i) => clone.querySelectorAll("path")[i]?.setAttribute("fill", getComputedStyle(path).fill));
-  const image = new Image();
-  image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(clone))}`;
-  const ready = image
-    .decode()
-    .then(() => {
-      sourceContext?.drawImage(image, 0, 0, 90, 90);
-      pixels = sourceContext?.getImageData(0, 0, 90, 90).data;
-    })
-    .catch(() => undefined);
-  const draw = (value: number, size: number) => {
-    if (!pixels || !context) return;
+  const sourceContext = ctx2d(source, { willReadFrequently: true });
+  let pixels: Uint8ClampedArray | undefined, frame = 0, amount = 0, hovered = false, focused = false;
+  const ready = image.decode().then(() => {
+    sourceContext.drawImage(image, 0, 0, 90, 90);
+    pixels = sourceContext.getImageData(0, 0, 90, 90).data;
+  }).catch(() => {});
+  function draw(value: number, size: number) {
+    if (!pixels) return;
     context.clearRect(0, 0, 90, 90);
-    for (let y = 0; y < 90; y += size) {
-      for (let x = 0; x < 90; x += size) {
-        const i = (Math.min(89, y + Math.floor(size / 2)) * 90 + Math.min(89, x + Math.floor(size / 2))) * 4;
-        const brightness = pixels[i] / 255;
-        context.fillStyle = `rgba(${pixels[i]},${pixels[i + 1]},${pixels[i + 2] * (1 - value) + brightness * 64 * value},${pixels[i + 3] / 255})`;
-        context.fillRect(x, y, size, size);
-      }
+    for (let y = 0; y < 90; y += size) for (let x = 0; x < 90; x += size) {
+      const i = (Math.min(89, y + Math.floor(size / 2)) * 90 + Math.min(89, x + Math.floor(size / 2))) * 4;
+      const brightness = pixels[i] / 255;
+      context.fillStyle = `rgba(${pixels[i]},${pixels[i + 1]},${pixels[i + 2] * (1 - value) + brightness * 64 * value},${pixels[i + 3] / 255})`;
+      context.fillRect(x, y, size, size);
     }
-  };
-  const update = async () => {
+  }
+  async function update() {
     const destination = hovered || focused ? 1 : 0;
     await ready;
     if (!pixels) return;
     cancelAnimationFrame(frame);
-    button.dataset.pixelHover = "";
-    const from = amount;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 650));
-      amount = from + (destination - from) * (1 - Math.pow(1 - p, 3));
+    button.classList.add("pixel-hover");
+    const from = amount, start = performance.now();
+    function tick(now: number) {
+      const p = reducedMotion.matches ? 1 : clamp((now - start) / 650), eased = 1 - Math.pow(1 - p, 3);
+      amount = from + (destination - from) * eased;
       draw(amount, p === 1 ? 1 : Math.max(2, Math.round(Math.sin(p * Math.PI) * 7)));
       if (p < 1) frame = requestAnimationFrame(tick);
-      else if (destination === 0) delete button.dataset.pixelHover;
-    };
+      else if (destination === 0) button.classList.remove("pixel-hover");
+    }
     frame = requestAnimationFrame(tick);
-  };
-  const enter = () => ((hovered = true), void update());
-  const leave = () => ((hovered = false), void update());
-  const focus = () => ((focused = button.matches(":focus-visible")), void update());
-  const blur = () => ((focused = false), void update());
-  button.addEventListener("pointerenter", enter);
-  button.addEventListener("pointerleave", leave);
-  button.addEventListener("focus", focus);
-  button.addEventListener("blur", blur);
-  return () => {
-    cancelAnimationFrame(frame);
-    button.removeEventListener("pointerenter", enter);
-    button.removeEventListener("pointerleave", leave);
-    button.removeEventListener("focus", focus);
-    button.removeEventListener("blur", blur);
-  };
+  }
+  button.addEventListener("pointerenter", () => { hovered = true; update(); });
+  button.addEventListener("pointerleave", () => { hovered = false; update(); });
+  button.addEventListener("focus", () => { focused = button.matches(":focus-visible"); update(); });
+  button.addEventListener("blur", () => { focused = false; update(); });
 }

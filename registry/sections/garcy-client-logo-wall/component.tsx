@@ -1,67 +1,50 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { LogoSlot, type GarcyLogo } from "./slot";
-import styles from "./styles.module.css";
-
-export type { GarcyLogo };
+import { useRef } from "react";
+import { CLIENT_LOGOS, LOGO_SRC } from "./content";
+import { DEMO_LOGOS } from "./demo-logos";
+import { useEngine } from "./scope";
+import { bootServicePage } from "./service-page";
+import "./defaults.css";
+import "./logos.css";
 
 export interface GarcyClientLogoWallProps {
-  id?: string;
-  /** standalone: full-width band; embedded: just the row, positioned by a parent scene. */
-  layout?: "standalone" | "embedded";
-  logos: GarcyLogo[];
-  /** How many logos are on the wall at once; the rest rotate in. */
-  visibleCount?: number;
-  label?: string;
-  /** Periodically swap a random logo for one not on the wall. */
-  rotate?: boolean;
-  className?: string;
+  /** The first eleven sit on the wall; the rest rotate in one slot at a time through a pixelated vertical swap. */
+  logos?: { name: string; src: string }[];
+  ariaLabel?: string;
+  /** Render on the source's scrolling service surface (rounded dark panel inside a 4px paper bezel). */
+  stage?: boolean;
+  /** Logo rotation from the source service page engine (`rotateLogos`). */
+  engine?: boolean;
 }
 
-export function GarcyClientLogoWall({ id, layout = "standalone", logos, visibleCount = 11, label = "Selected clients", rotate = true, className }: GarcyClientLogoWallProps) {
-  const [wall, setWall] = useState(() => logos.slice(0, visibleCount));
-  const lastSlot = useRef(-1);
-  const rootRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => setWall(logos.slice(0, visibleCount)), [logos, visibleCount]);
-
-  useEffect(() => {
-    if (!rotate || logos.length <= visibleCount || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timer = 0;
-    const schedule = () => {
-      timer = window.setTimeout(() => {
-        if (!document.hidden && rootRef.current?.getClientRects().length) {
-          setWall((cur) => {
-            const slots = cur.map((_, i) => i).filter((i) => i !== lastSlot.current && rootRef.current?.children[i]?.getClientRects().length);
-            const slot = slots[Math.floor(Math.random() * slots.length)];
-            const spare = logos.filter((l) => !cur.some((c) => c.src === l.src));
-            if (slot === undefined || !spare.length) return cur;
-            lastSlot.current = slot;
-            const next = [...cur];
-            next[slot] = spare[Math.floor(Math.random() * spare.length)];
-            return next;
-          });
-        }
-        schedule();
-      }, innerWidth < 700 ? 600 + Math.random() * 400 : 950 + Math.random() * 1100);
-    };
-    schedule();
-    return () => window.clearTimeout(timer);
-  }, [rotate, logos, visibleCount]);
-
-  const row = (
-    <div ref={rootRef} className={[styles.wall, className ?? ""].filter(Boolean).join(" ")} role="group" aria-label={label}>
-      {wall.map((logo, i) => (
-        <LogoSlot key={i} logo={logo} />
+/** The source's service-page client wall: one evenly spaced row that keeps swapping logos while it is on screen. */
+function GarcyClientLogoWallMarkup({ logos = DEMO_LOGOS, ariaLabel = "Selected studio clients", stage = true, engine = true }: GarcyClientLogoWallProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEngine(ref, () => {
+    if (!engine) return;
+    CLIENT_LOGOS.splice(0, CLIENT_LOGOS.length, ...logos.map((l) => l.name));
+    logos.forEach((l) => { LOGO_SRC[l.name] = l.src; });
+    bootServicePage();
+  });
+  const wall = (
+    <div className="service-logos" aria-label={ariaLabel}>
+      {logos.slice(0, 11).map((logo) => (
+        <div className="logo-slot" data-logo={logo.name} key={logo.name}>
+          <img src={logo.src} alt={logo.name} loading="lazy" />
+        </div>
       ))}
     </div>
   );
-  if (layout === "embedded") return row;
+  return <div ref={ref} className={stage ? "stage service-surface" : undefined}>{wall}</div>;
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyClientLogoWall(props: GarcyClientLogoWallProps) {
   return (
-    <section id={id} className={styles.band} aria-label={label}>
-      {row}
-    </section>
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyClientLogoWallMarkup {...props} />
+    </div>
   );
 }
 

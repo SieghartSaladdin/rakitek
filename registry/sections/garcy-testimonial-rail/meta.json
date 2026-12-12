@@ -3,14 +3,52 @@
   "kind": "section",
   "level": "organism",
   "category": "testimonials",
-  "roles": ["proof"],
+  "roles": [
+    "proof"
+  ],
   "name": "Garcy Testimonial Rail",
-  "description": "Horizontal drag-to-scroll rail of portrait testimonial cards, mixing frosted quote cards and muted video cards, with inertia, arrow-key paging, a subtle parallax on the videos and a staggered sweep-in from the right.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "minimal"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "description": "Horizontal drag-to-scroll rail of portrait testimonial cards from the source approach scene, mixing frosted quote cards and muted looping video cards, with inertia, arrow-key paging, a subtle parallax on the videos, pixel hover on the play keys and a fullscreen player dialog.",
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "minimal"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
-  "composes": ["ui/garcy-testimonial-card"],
+  "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["testimonials", "carousel", "drag", "video", "social-proof", "organism"]
+  "copiedFrom": [
+    {
+      "file": "story-carousel.ts",
+      "source": "src/engine/scenes/story-carousel.ts"
+    },
+    {
+      "file": "play-pixels.ts",
+      "source": "src/engine/effects/pixel-text.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "rail.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/moment-story.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "testimonials",
+    "carousel",
+    "drag",
+    "video",
+    "social-proof",
+    "organism"
+  ]
 }

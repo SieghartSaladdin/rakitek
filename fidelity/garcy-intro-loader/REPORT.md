@@ -1,17 +1,29 @@
 # Fidelity Report: garcy-intro-loader
 
 - **Kind / Level:** `section` / `organism`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-intro-loader`
-- **Original state measured:** / after the loader finishes (`.entry`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-intro-loader?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/`: loader after the load reveal (wordmark, buttons). The source plays its authored Lottie wordmark; the neutral preview has none and shows a static wordmark image (`logo.src`) through the source's own fallback path.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `atmosphere.ts` <- `src/engine/entry/atmosphere.ts`
+- `dither.ts` <- `src/engine/entry/dither.ts`
+- `entry-background.ts` <- `src/engine/entry/entry-background.ts`
+- `logo-animation.ts` <- `src/engine/entry/logo-animation.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `entry.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/projects-final.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 10 | **0** | 14 |
-| 1024x768 | 10 | **0** | 14 |
+| 1920x980 | 10 | **0** | 2 |
+| 1024x768 | 10 | **0** | 2 |
 
 ## Screenshot berdampingan
 
@@ -22,8 +34,5 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- text: white-label sample copy instead of the original brand copy.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
-
-The original wordmark is an authored Lottie; the default here is a text wordmark that fills with load progress. The Lottie path (`lottieSrc`, lottie-web) was exercised in the page step 1 run.
+- text: neutral sample copy instead of the source's brand copy.
+- Neutral data has no authored Lottie wordmark, so the loader shows its static wordmark image right after the load reveal; with `logo.lottieSrc` the copied `logo-animation.ts` plays it exactly like the source (see `../garcy-studio-demo-page/motion/loader-load.jpg`).

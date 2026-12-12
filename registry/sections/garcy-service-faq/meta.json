@@ -3,14 +3,61 @@
   "kind": "section",
   "level": "organism",
   "category": "faq",
-  "roles": ["engagement"],
-  "name": "Garcy Service FAQ",
-  "description": "Quiet native-details FAQ in a centred 900px column: compact uppercase title, hairline-ruled questions in muted grotesk that flash acid yellow on hover, and short muted answers.",
-  "styling": "css-modules",
-  "vibes": ["minimal", "cinematic"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "roles": [
+    "engagement"
+  ],
+  "name": "Garcy Service Details",
+  "description": "The source service-page details block (its FAQ is one part of that module): process column with mono checklist, drag-to-scroll testimonial strip with a video player, quiet native-details FAQ whose questions flash acid yellow on hover, a closing call to action pill and links to the other services, each part pixel-resolving and rising in on scroll.",
+  "styling": "hybrid",
+  "vibes": [
+    "minimal",
+    "cinematic"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
   "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["faq", "accordion", "details", "service", "organism"]
+  "copiedFrom": [
+    {
+      "file": "service-page.ts",
+      "source": "src/engine/service-page.ts"
+    },
+    {
+      "file": "card-effects.ts",
+      "source": "src/engine/effects/card-effects.ts"
+    },
+    {
+      "file": "pixel-text.ts",
+      "source": "src/engine/effects/pixel-text.ts"
+    },
+    {
+      "file": "button-effects.ts",
+      "source": "src/engine/effects/button-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "details.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/moment-story.css",
+        "src/styles/projects-final.css",
+        "src/styles/menu.css",
+        "src/styles/case.css",
+        "src/styles/service.css"
+      ]
+    }
+  ],
+  "tags": [
+    "faq",
+    "accordion",
+    "details",
+    "service",
+    "organism"
+  ]
 }

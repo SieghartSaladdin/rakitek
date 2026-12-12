@@ -1,17 +1,27 @@
 # Fidelity Report: garcy-case-hero
 
 - **Kind / Level:** `section` / `organism`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-case-hero`
-- **Original state measured:** /projects/aomu/ (`.case-hero`, `.case-back`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-case-hero?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/projects/aomu/` first viewport (hero grid and Back pill). Extract: neutral `harbor` case.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `project-pages.ts` <- `src/engine/scenes/project-pages.ts`
+- `card-effects.ts` <- `src/engine/effects/card-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `types.ts` <- `src/data/types.ts`
+- `case.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/projects-final.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 9 | **0** | 19 |
-| 1024x768 | 9 | **0** | 19 |
+| 1920x980 | 9 | **0** | 6 |
+| 1024x768 | 9 | **0** | 6 |
 
 ## Screenshot berdampingan
 
@@ -22,11 +32,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- text: white-label sample copy instead of the original brand copy.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
-- borderTop/borderBottom: 0px borders inherit the token text colour.
-
-Re-measured on `fix/garcy-case-scene` after adding `fixedBack` (default `false`): a host page can
-pin the Back pill to the viewport at (20, 58) like the original `.case-back { position: fixed }`,
-so it stays put while the case page scrolls. The standalone preview is unchanged.
+- text: neutral sample copy instead of the source's brand copy.

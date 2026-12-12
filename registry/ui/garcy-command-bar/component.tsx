@@ -1,74 +1,82 @@
 "use client";
 
-import { useEffect, type MouseEventHandler } from "react";
-import { GarcyKeycapButton } from "@registry/ui/garcy-keycap-button/component";
-import styles from "./styles.module.css";
+import { useRef } from "react";
+import { ICONS } from "./assets";
+import { setupButtonPixels } from "./button-effects";
+import { $, reducedMotion } from "./dom";
+import { useEngine } from "./scope";
+import "./defaults.css";
+import "./keys.css";
 
 export interface GarcyCommandBarProps {
-  groupLabel?: string;
+  /** Each key shows only when its handler is set (the source tray has all three). */
+  onMenu?: () => void;
+  onSearch?: () => void;
+  onContact?: () => void;
   menuLabel?: string;
   searchLabel?: string;
   contactLabel?: string;
-  onMenu?: MouseEventHandler<HTMLElement>;
-  onSearch?: () => void;
-  onContact?: MouseEventHandler<HTMLElement>;
-  menuHref?: string;
-  contactHref?: string;
-  showMenuKey?: boolean;
-  showSearchKey?: boolean;
-  showContactKey?: boolean;
-  /** Ctrl/Command + K calls onSearch while the bar is mounted. */
-  enableShortcut?: boolean;
-  shortcutKey?: string;
-  ctrlLabel?: string;
-  className?: string;
+  menuImageSrc?: string;
+  /** Global Ctrl/Command+K opens search, like the source menu. */
+  shortcut?: boolean;
+  /** Pixel pulse and platform shortcut legend from the source engine. */
+  engine?: boolean;
 }
 
-export function GarcyCommandBar({
-  groupLabel = "Quick actions",
-  menuLabel = "Open studio navigation",
-  searchLabel = "Open search",
-  contactLabel = "Contact us",
-  onMenu,
-  onSearch,
-  onContact,
-  menuHref,
-  contactHref = "#contact",
-  showMenuKey = true,
-  showSearchKey = true,
-  showContactKey = true,
-  enableShortcut = true,
-  shortcutKey = "K",
-  ctrlLabel = "ctrl",
-  className,
-}: GarcyCommandBarProps) {
-  useEffect(() => {
-    if (!enableShortcut || !onSearch) return;
+/** The source header tray: frosted glass holding the menu key, the search shortcut key and the contact key. */
+function GarcyCommandBarMarkup({ onMenu, onSearch, onContact, menuLabel = "Studio navigation", searchLabel = "Open studio search", contactLabel = "Contact the studio", menuImageSrc = ICONS.profile, shortcut = true, engine = true }: GarcyCommandBarProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const search = useRef(onSearch);
+  search.current = onSearch;
+  useEngine(ref, (root) => {
+    if (!engine) return;
     const apple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
-    const handler = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== shortcutKey.toLowerCase() || event.altKey || event.shiftKey) return;
-      if (!(apple ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey)) return;
-      if (document.querySelector("dialog[open]")) return;
+    const legend = root.querySelector(".search-shortcut");
+    if (legend) {
+      $(".shortcut-command", legend).hidden = !apple;
+      $(".shortcut-control", legend).hidden = apple;
+    }
+    setupButtonPixels(reducedMotion());
+    if (!shortcut) return;
+    const key = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== "k" || event.altKey || event.shiftKey || !(apple ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey)) return;
+      if (!search.current || document.querySelector("dialog[open]")) return;
       event.preventDefault();
-      if (!event.repeat) onSearch();
+      search.current();
     };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [enableShortcut, onSearch, shortcutKey]);
-
+    window.addEventListener("keydown", key, { capture: true });
+    return () => window.removeEventListener("keydown", key, { capture: true });
+  });
   return (
-    <div className={[styles.bar, className ?? ""].filter(Boolean).join(" ")} role="group" aria-label={groupLabel}>
-      {showMenuKey && <GarcyKeycapButton variant="accent" glyph="smile" ariaLabel={menuLabel} href={menuHref} onClick={onMenu} />}
-      {showSearchKey && (
-        <GarcyKeycapButton
-          variant="shortcut"
-          keyLabel={shortcutKey}
-          ctrlLabel={ctrlLabel}
-          ariaLabel={searchLabel}
-          onClick={onSearch ? () => onSearch() : undefined}
-        />
+    <div ref={ref} className="header-actions">
+      {onMenu && (
+        <button className="profile-button" type="button" aria-label={menuLabel} onClick={onMenu}>
+          <img src={menuImageSrc} alt="" width={44} height={45} />
+        </button>
       )}
-      {showContactKey && <GarcyKeycapButton variant="icon" glyph="mail" ariaLabel={contactLabel} href={onContact ? undefined : contactHref} onClick={onContact} />}
+      {onSearch && (
+        <button className="search-shortcut" type="button" aria-label={searchLabel} onClick={onSearch}>
+          <span className="shortcut-label">
+            <img className="shortcut-command" src={ICONS.command} alt="" width={11} height={11} />
+            <span className="shortcut-control" hidden>ctrl</span>
+            <span>K</span>
+          </span>
+        </button>
+      )}
+      {onContact && (
+        <button className="contact" type="button" aria-label={contactLabel} onClick={onContact}>
+          <img src={ICONS.contact} alt="" width={46} height={46} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyCommandBar(props: GarcyCommandBarProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyCommandBarMarkup {...props} />
     </div>
   );
 }

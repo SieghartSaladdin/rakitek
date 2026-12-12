@@ -1,126 +1,93 @@
 "use client";
 
-import { Fragment, useEffect, useRef } from "react";
-import { caseRevealer, revealOnScroll } from "./reveal";
-import styles from "./styles.module.css";
-import type { GarcyCaseBlock, GarcyCaseFact, GarcyCaseMedia } from "./types";
+import { useRef, type RefObject } from "react";
+import { ICONS } from "./assets";
+import { CaseBody } from "./case-markup";
+import { PROJECTS } from "./content";
+import { DEMO_CASES } from "./demo-cases";
+import { reducedMotion } from "./dom";
+import { useEngine } from "./scope";
+import type { CaseStudy } from "./types";
+import "./defaults.css";
+import "./case.css";
 
-export type { GarcyCaseBlock, GarcyCaseFact, GarcyCaseMedia };
-/** The same mosaic-and-rise reveal, for hosts that stage other case blocks (e.g. a case hero). */
-export { caseRevealer };
+export type { CaseStudy };
 
 export interface GarcyCaseBlocksProps {
   id?: string;
-  /** standalone keeps a 4px paper margin; page sits edge to edge inside a scrolling case page. */
-  layout?: "standalone" | "page";
-  ariaLabel?: string;
-  blocks: GarcyCaseBlock[];
-  /** Closing statement; blank lines become paragraph gaps. */
-  closing?: string;
+  /** Case study in the source's data shape: rows of media, panels and paragraphs, closing copy, facts and credits. */
+  project?: CaseStudy;
+  regionLabel?: string;
+  backLabel?: string;
   returnLabel?: string;
-  returnHref?: string;
-  facts?: GarcyCaseFact[];
-  creditsTitle?: string;
-  credits?: GarcyCaseFact[];
-  showFooter?: boolean;
+  backHref?: string;
+  creditsLabel?: string;
+  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template. */
+  stage?: boolean;
+  /** Only the blocks and footer, for a parent that renders the case region itself (the demo page). No engine. */
+  bare?: boolean;
+  /** Mount the copied engine (`project-pages.ts`): blocks pixel-resolve and rise in as they scroll into view. */
+  engine?: boolean;
+  /** Back pill, "Back to projects" and Escape. Without it the page scrolls back up and reveals again. */
+  onBack?: () => void;
 }
 
-function Media({ media }: { media: GarcyCaseMedia }) {
-  const style = { objectPosition: media.position ?? "center" };
-  if (media.kind === "video") return <video src={media.src} poster={media.poster} muted loop playsInline autoPlay aria-label={media.label} style={style} />;
-  return <img src={media.src} alt={media.alt} loading="lazy" decoding="async" style={style} />;
-}
-
-function Facts({ facts, className }: { facts: GarcyCaseFact[]; className: string }) {
-  return (
-    <dl className={className}>
-      {facts.map(([label, value], i) => (
-        <Fragment key={i}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </Fragment>
-      ))}
-    </dl>
-  );
-}
-
-function Block({ block }: { block: GarcyCaseBlock }) {
-  if (block.type === "row") {
-    return (
-      <div className={`${styles.row} ${styles[block.variant ?? "even"] ?? ""}`}>
-        {block.blocks.map((b, i) => (
-          <Block key={i} block={b} />
-        ))}
-      </div>
-    );
-  }
-  if (block.type === "wide") {
-    return (
-      <figure className={`${styles.block} ${styles.wide}`}>
-        <Media media={block.media} />
-      </figure>
-    );
-  }
-  if (block.type === "panel") {
-    return (
-      <div className={`${styles.block} ${styles.panel} ${block.light ? styles.panelLight : ""}`}>
-        <p>{block.text}</p>
-        {block.heading && <h2>{block.heading}</h2>}
-      </div>
-    );
-  }
-  return (
-    <section className={`${styles.block} ${styles.paragraph}`}>
-      <p>{block.text}</p>
-    </section>
-  );
-}
-
-export function GarcyCaseBlocks({
+function GarcyCaseBlocksMarkup({
   id,
-  layout = "standalone",
-  ariaLabel = "Project story",
-  blocks,
-  closing,
+  project = DEMO_CASES[0],
+  regionLabel = "Project details",
+  backLabel = "Back",
   returnLabel = "Back to projects",
-  returnHref = "#work",
-  facts = [],
-  creditsTitle = "Credits",
-  credits = [],
-  showFooter = true,
+  backHref = "#work",
+  creditsLabel = "Credits",
+  stage = true,
+  bare = false,
+  engine = true,
+  onBack,
 }: GarcyCaseBlocksProps) {
-  const rootRef = useRef<HTMLElement | null>(null);
-  useEffect(() => (rootRef.current ? revealOnScroll(rootRef.current, `.${styles.block}`) : undefined), [blocks]);
+  const ref = useRef<HTMLElement>(null);
+  const back = useRef(onBack);
+  back.current = onBack;
 
-  return (
-    <section ref={rootRef} id={id} className={`${styles.blocks} ${layout === "page" ? styles.page : ""}`} aria-label={ariaLabel}>
-      {blocks.map((block, i) => (
-        <Block key={i} block={block} />
-      ))}
-      {showFooter && (
-        <footer className={styles.footer}>
-          <div className={styles.footerCopy}>
-            {closing && <p>{closing}</p>}
-            <a className={styles.return} href={returnHref}>
-              <svg width="15.76" height="15.76" viewBox="0 0 15.76 15.76" fill="none" aria-hidden="true">
-                <circle cx="7.88" cy="7.88" r="7.62" stroke="currentColor" strokeWidth=".53" />
-                <path d="M3.52 7.88h8.2M7.6 3.6l4.28 4.28L7.6 12.16" stroke="currentColor" strokeWidth=".53" />
-              </svg>
-              <span>{returnLabel}</span>
-            </a>
-          </div>
-          <div>
-            {facts.length > 0 && <Facts facts={facts} className={styles.meta} />}
-            {credits.length > 0 && (
-              <section className={styles.credits} aria-label={creditsTitle}>
-                <h2>{creditsTitle}</h2>
-                <Facts facts={credits} className={styles.creditList} />
-              </section>
-            )}
-          </div>
-        </footer>
-      )}
+  useEngine(ref, () => {
+    if (!engine || bare) return;
+    PROJECTS.splice(0, PROJECTS.length, project);
+    const pages = import("./project-pages").then(({ createProjectPages }) => {
+      const p = createProjectPages(reducedMotion(), () => (back.current ? back.current() : p.start(project.slug)));
+      p.start(project.slug);
+      return p;
+    });
+    return () => { pages.then((p) => p.reset()); };
+  });
+
+  const body = <CaseBody project={project} returnLabel={returnLabel} returnIcon={ICONS.back} returnHref={backHref} creditsLabel={creditsLabel} />;
+  if (bare) return body;
+  const region = (
+    <section ref={stage ? undefined : ref} id={id} className="case-studies" aria-label={regionLabel} tabIndex={-1} hidden inert>
+      <a className="case-back" href={backHref}>
+        ← <span>{backLabel}</span>
+      </a>
+      <article className="case-page" data-case={project.slug} hidden>
+        {body}
+      </article>
     </section>
+  );
+  if (!stage) return region;
+  return (
+    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="case">
+      {region}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyCaseBlocks(props: GarcyCaseBlocksProps) {
+  // `bare` renders inside a parent case region that already sits in a [data-garcy] root (the demo page).
+  if (props.bare) return <GarcyCaseBlocksMarkup {...props} />;
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyCaseBlocksMarkup {...props} />
+    </div>
   );
 }
 

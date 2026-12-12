@@ -1,17 +1,25 @@
 # Fidelity Report: garcy-pixel-headline
 
 - **Kind / Level:** `ui` / `atom`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-pixel-headline`
-- **Original state measured:** /#/moment (`.moment-title`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-pixel-headline?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/#/moment`: headline after the reveal and the italic word flip.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `headline.ts` <- `src/engine/scenes/moment.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `headline.css` <- `src/styles/tokens.css` + `src/styles/moment-story.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 6 | **0** | 26 |
-| 1024x768 | 6 | **0** | 26 |
+| 1920x980 | 6 | **0** | 0 |
+| 1024x768 | 6 | **0** | 0 |
 
 ## Screenshot berdampingan
 
@@ -22,7 +30,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- width: text width follows the substitute font.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
-- borderTop/borderBottom: 0px borders inherit the token text colour.
+- Tidak ada.

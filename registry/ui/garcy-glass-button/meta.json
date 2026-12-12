@@ -4,12 +4,42 @@
   "level": "atom",
   "category": "button",
   "name": "Garcy Glass Button",
-  "description": "Frosted smoked-glass pill button with circled arrow or calendar glyph, optional Enter keycap, five glass tones, and a hover/focus pixel pulse that mosaics the control into its acid-yellow lit state.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "minimal"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "description": "Frosted glass pill pair of the source project gallery (dim Back, lighter Continue, circled arrow glyphs), centred on the scene continue baseline, with the source hover/focus pixel pulse that mosaics a pill into its highlight state.",
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "minimal"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
   "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["button", "glass", "pill", "pixel-hover", "canvas", "atom"]
+  "copiedFrom": [
+    {
+      "file": "button-effects.ts",
+      "source": "src/engine/effects/button-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "controls.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "button",
+    "glass",
+    "pill",
+    "pixel-hover",
+    "canvas",
+    "atom"
+  ]
 }

@@ -4,12 +4,42 @@
   "level": "atom",
   "category": "typography",
   "name": "Garcy Pixel Headline",
-  "description": "Compact uppercase stacked headline that rasterises its own laid-out words to canvas and reveals them through 8, 4 and 2 px noise cells, then folds an italic serif word into the line with a 3D flip; hovering hides the word and leaving replays the reveal.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "editorial"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "description": "The source moment headline: compact uppercase stack that rasterises its own laid-out words at 2x, reveals them through 8, 4 and 2 px noise cells over 1900 ms, holds 1500 ms, then flips an italic word in; hovering hides the word and leaving replays the reveal.",
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "editorial"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
   "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["headline", "typography", "canvas", "pixel", "reveal", "italic", "atom"]
+  "copiedFrom": [
+    {
+      "file": "headline.ts",
+      "source": "src/engine/scenes/moment.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "headline.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/moment-story.css"
+      ]
+    }
+  ],
+  "tags": [
+    "headline",
+    "typography",
+    "canvas",
+    "pixel",
+    "reveal",
+    "italic",
+    "atom"
+  ]
 }

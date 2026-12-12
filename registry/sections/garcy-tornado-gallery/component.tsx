@@ -1,152 +1,118 @@
 "use client";
 
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { GarcyContinueArrow } from "@registry/ui/garcy-continue-arrow/component";
-import { GarcyPixelHeadline, type GarcyHeadlineLine } from "@registry/ui/garcy-pixel-headline/component";
-import { runTornado, type TornadoControl } from "./tornado";
-import styles from "./styles.module.css";
+import { useId, useRef, type RefObject } from "react";
+import { setupArrowReveals, setupButtonPixels } from "./button-effects";
+import { fill, GALLERY_IMAGES, type GalleryImage } from "./content";
+import { DEMO_GALLERY } from "./demo-gallery";
+import { $, reducedMotion } from "./dom";
+import { createMomentScene } from "./moment";
+import { useEngine } from "./scope";
+import "./defaults.css";
+import "./moment.css";
 
-export interface GarcyTornadoImage {
-  src: string;
-  alt?: string;
-}
-
-/** Lets a host continue the scene from its own gestures. */
-export interface GarcyTornadoGalleryHandle {
-  /** Same as the continue arrow: fly the cards away, then call onContinue. No-op until the headline has landed. */
-  proceed: () => void;
-  canProceed: () => boolean;
-}
+export type { GalleryImage };
 
 export interface GarcyTornadoGalleryProps {
-  ref?: Ref<GarcyTornadoGalleryHandle>;
   id?: string;
-  layout?: "standalone" | "scene";
-  images: GarcyTornadoImage[];
-  headline: GarcyHeadlineLine[];
-  headlineInsertWidth?: number;
-  /** Accessible scene label. */
+  /** Cards of the tornado (the source flies 20). */
+  images?: GalleryImage[];
+  /** Headline: first line, then the italic word that flips in before the rest of the second line. */
+  headline?: { first: string; insert: string; last: string };
   ariaLabel?: string;
   helpText?: string;
   hint?: string;
-  showHint?: boolean;
   continueLabel?: string;
-  showContinue?: boolean;
-  /** Delay between the cards taking off and the headline reveal. */
-  headlineDelayMs?: number;
-  /** Continue flies the cards up and off before onContinue. */
-  exitAnimation?: boolean;
-  /** Coming back from a later scene: start fully formed with the headline settled. */
-  resume?: boolean;
+  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template or the demo page. */
+  stage?: boolean;
+  /** Mount the copied engine (`moment.ts`). The demo page sets false and drives the scene from its own orchestrator. */
+  engine?: boolean;
+  /** After the cards fly off. Without it the scene plays again. */
   onContinue?: () => void;
-  /** Start when the section scrolls into view, or right away. */
-  start?: "visible" | "mount";
 }
 
-export function GarcyTornadoGallery({
-  ref,
+function GarcyTornadoGalleryMarkup({
   id,
-  layout = "standalone",
-  images,
-  headline,
-  headlineInsertWidth = 34,
-  ariaLabel = "Project gallery",
+  images = DEMO_GALLERY,
+  headline = { first: "We design", insert: "for", last: "that moment." },
+  ariaLabel = "We design for that moment",
   helpText = "Drag to rotate and move the gallery. Use arrow keys to explore and Home to reset the view.",
   hint = "Drag to explore · Scroll to continue",
-  showHint = true,
-  continueLabel = "Continue",
-  showContinue = true,
-  headlineDelayMs = 1300,
-  exitAnimation = true,
-  resume = false,
+  continueLabel = "Continue to portfolio",
+  stage = true,
+  engine = true,
   onContinue,
-  start = "visible",
 }: GarcyTornadoGalleryProps) {
-  const sceneRef = useRef<HTMLElement | null>(null);
-  const galleryRef = useRef<HTMLDivElement | null>(null);
-  const [active, setActive] = useState(start === "mount");
-  const [explored, setExplored] = useState(false);
-  const [flying, setFlying] = useState(false);
-  const [formed, setFormed] = useState(resume);
-  const [leaving, setLeaving] = useState(false);
-  const controlRef = useRef<TornadoControl | null>(null);
+  const ref = useRef<HTMLElement>(null);
+  const helpId = useId();
+  const done = useRef(onContinue);
+  done.current = onContinue;
 
-  useEffect(() => {
-    if (active || !sceneRef.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setActive(true);
-        observer.disconnect();
-      }
+  useEngine(ref, (root) => {
+    if (!engine) return;
+    fill(GALLERY_IMAGES, images);
+    const reduced = reducedMotion();
+    const scene = root.matches(".next-scene") ? root : $(".next-scene", root);
+    const moment = createMomentScene(scene, reduced);
+    setupButtonPixels(reduced);
+    setupArrowReveals(reduced);
+    scene.inert = false;
+    scene.setAttribute("aria-hidden", "false");
+    moment.start();
+    $(".moment-continue", scene).addEventListener("click", async () => {
+      if (!moment.canContinue()) return;
+      scene.classList.add("moment-leaving");
+      await moment.leave();
+      if (done.current) done.current();
+      else { moment.reset(); moment.start(); }
     });
-    observer.observe(sceneRef.current);
-    return () => observer.disconnect();
-  }, [active]);
+    return () => moment.reset();
+  });
 
-  useEffect(() => {
-    const scene = sceneRef.current;
-    const gallery = galleryRef.current;
-    if (!active || !scene || !gallery) return;
-    const control = runTornado(scene, gallery, () => setExplored(true), () => setFlying(true), resume);
-    controlRef.current = control;
-    return () => {
-      control.dispose();
-      controlRef.current = null;
-    };
-  }, [active, images, resume]);
-
-  const proceed = useCallback(async () => {
-    if (!formed || leaving) return;
-    setLeaving(true);
-    if (exitAnimation) await controlRef.current?.leave();
-    onContinue?.();
-  }, [formed, leaving, exitAnimation, onContinue]);
-  useImperativeHandle(ref, () => ({ proceed: () => void proceed(), canProceed: () => formed && !leaving }), [proceed, formed, leaving]);
-
-  const helpId = id ? `${id}-help` : undefined;
-  return (
+  const scene = (
     <section
-      ref={sceneRef}
+      ref={stage ? undefined : ref}
       id={id}
-      className={[styles.scene, styles[layout], flying ? styles.active : "", explored ? styles.explored : "", leaving ? styles.leaving : ""].filter(Boolean).join(" ")}
+      className="next-scene"
       aria-label={ariaLabel}
       aria-describedby={helpId}
+      aria-hidden="true"
       tabIndex={0}
+      inert
     >
-      <p id={helpId} className={styles.srOnly}>
+      <p id={helpId} className="sr-only">
         {helpText}
       </p>
-      {showHint && (
-        <p className={styles.hint} aria-hidden="true">
-          {hint}
-        </p>
-      )}
-      {showContinue && (
-        <div className={styles.continue}>
-          <GarcyContinueArrow ready={formed} ariaLabel={continueLabel} onClick={() => void proceed()} />
-        </div>
-      )}
-      <div className={styles.tornado} aria-hidden="true">
-        <div ref={galleryRef} className={styles.cards}>
-          {images.map((image, i) => (
-            <div className={styles.card} key={`${image.src}-${i}`}>
-              <img src={image.src} alt={image.alt ?? ""} decoding="async" draggable={false} />
-            </div>
-          ))}
-        </div>
+      <p className="tornado-hint" aria-hidden="true">{hint}</p>
+      <button className="moment-continue" type="button" aria-label={continueLabel} disabled>↓</button>
+      <div className="tornado" aria-hidden="true">
+        <div className="tornado-cards" />
       </div>
-      <div className={styles.title}>
-        {flying && (
-          <GarcyPixelHeadline
-            lines={headline}
-            insertWidth={headlineInsertWidth}
-            reveal={resume ? "none" : "mount"}
-            delayMs={headlineDelayMs}
-            onComplete={() => setFormed(true)}
-          />
-        )}
-      </div>
+      <h2 className="moment-title" aria-label={`${headline.first} ${headline.insert} ${headline.last}`}>
+        <span className="moment-words" aria-hidden="true">
+          <span>{headline.first}</span>
+          <span className="moment-line">
+            <em>{headline.insert}</em>
+            <span>{headline.last}</span>
+          </span>
+        </span>
+        <canvas className="headline-pixels" aria-hidden="true" />
+      </h2>
     </section>
+  );
+  if (!stage) return scene;
+  return (
+    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="next">
+      {scene}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyTornadoGallery(props: GarcyTornadoGalleryProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyTornadoGalleryMarkup {...props} />
+    </div>
   );
 }
 

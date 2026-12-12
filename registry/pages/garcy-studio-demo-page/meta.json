@@ -4,27 +4,159 @@
   "level": "page",
   "category": "agency",
   "name": "Garcy Studio Demo Page",
-  "description": "Single-screen design studio site that plays like a sequence of scenes: dithered intro loader, arriving message notifications over a reel, 3D tornado of work, barrel-warped project dome whose tiles zoom into scrolling case pages, scroll-staged manifesto with logos and testimonials, and a studio finale, with frosted chrome, Ctrl/Command+K search palette, contact window and hash deep links.",
-  "styling": "css-modules",
-  "vibes": ["cinematic"],
-  "recommendedStyles": ["garcy-glass-noir"],
-  "dependencies": ["lottie-web"],
+  "description": "Single-screen design studio site that plays like a sequence of scenes, driven by the source orchestrator: dithered intro loader, arriving message notifications over a reel, 3D tornado of work, barrel-warped project dome whose tiles zoom into scrolling case pages, scroll-staged manifesto with logos and testimonials, and a studio finale, with frosted chrome, Ctrl/Command+K search, contact window and hash deep links (#work, #studio, #case/<slug>).",
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
+  "dependencies": [
+    "lottie-web"
+  ],
   "composes": [
     "templates/garcy-stage-shell",
-    "sections/garcy-site-chrome",
     "sections/garcy-intro-loader",
-    "sections/garcy-notification-stack",
     "sections/garcy-tornado-gallery",
-    "sections/garcy-project-dome",
-    "sections/garcy-approach-story",
-    "sections/garcy-studio-finale",
     "sections/garcy-case-hero",
     "sections/garcy-case-blocks",
-    "sections/garcy-client-logo-wall",
-    "sections/garcy-testimonial-rail",
-    "ui/garcy-command-palette",
-    "ui/garcy-contact-window"
+    "sections/garcy-approach-story",
+    "sections/garcy-project-dome",
+    "sections/garcy-studio-finale",
+    "sections/garcy-notification-stack",
+    "sections/garcy-site-chrome"
   ],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["page", "demo", "agency", "studio", "portfolio", "immersive", "composed"]
+  "copiedFrom": [
+    {
+      "file": "app.ts",
+      "source": "src/engine/app.ts"
+    },
+    {
+      "file": "scene-input.ts",
+      "source": "src/engine/scene-input.ts"
+    },
+    {
+      "file": "notification-sound.ts",
+      "source": "src/engine/notification-sound.ts"
+    },
+    {
+      "file": "opening.ts",
+      "source": "src/engine/opening.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "button-effects.ts",
+      "source": "src/engine/effects/button-effects.ts"
+    },
+    {
+      "file": "card-effects.ts",
+      "source": "src/engine/effects/card-effects.ts"
+    },
+    {
+      "file": "pixel-text.ts",
+      "source": "src/engine/effects/pixel-text.ts"
+    },
+    {
+      "file": "atmosphere.ts",
+      "source": "src/engine/entry/atmosphere.ts"
+    },
+    {
+      "file": "dither.ts",
+      "source": "src/engine/entry/dither.ts"
+    },
+    {
+      "file": "entry-background.ts",
+      "source": "src/engine/entry/entry-background.ts"
+    },
+    {
+      "file": "logo-animation.ts",
+      "source": "src/engine/entry/logo-animation.ts"
+    },
+    {
+      "file": "studio-menu.ts",
+      "source": "src/engine/menu/studio-menu.ts"
+    },
+    {
+      "file": "menu-search.ts",
+      "source": "src/engine/menu/menu-search.ts"
+    },
+    {
+      "file": "menu-effects.ts",
+      "source": "src/engine/menu/menu-effects.ts"
+    },
+    {
+      "file": "floppy.ts",
+      "source": "src/engine/menu/floppy.ts"
+    },
+    {
+      "file": "contact.ts",
+      "source": "src/engine/menu/contact.ts"
+    },
+    {
+      "file": "dome.ts",
+      "source": "src/engine/scenes/dome.ts"
+    },
+    {
+      "file": "dome-math.ts",
+      "source": "src/engine/scenes/dome-math.ts"
+    },
+    {
+      "file": "final.ts",
+      "source": "src/engine/scenes/final.ts"
+    },
+    {
+      "file": "moment.ts",
+      "source": "src/engine/scenes/moment.ts"
+    },
+    {
+      "file": "music.ts",
+      "source": "src/engine/scenes/music.ts"
+    },
+    {
+      "file": "project-pages.ts",
+      "source": "src/engine/scenes/project-pages.ts"
+    },
+    {
+      "file": "scene-effects.ts",
+      "source": "src/engine/scenes/scene-effects.ts"
+    },
+    {
+      "file": "story.ts",
+      "source": "src/engine/scenes/story.ts"
+    },
+    {
+      "file": "story-carousel.ts",
+      "source": "src/engine/scenes/story-carousel.ts"
+    },
+    {
+      "file": "types.ts",
+      "source": "src/data/types.ts"
+    },
+    {
+      "file": "menu.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/moment-story.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css",
+        "src/styles/menu.css",
+        "src/styles/contact-floppy.css"
+      ]
+    }
+  ],
+  "tags": [
+    "page",
+    "demo",
+    "agency",
+    "studio",
+    "portfolio",
+    "immersive",
+    "composed"
+  ]
 }

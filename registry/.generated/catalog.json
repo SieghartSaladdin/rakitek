@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T05:02:31.206Z",
+  "generatedAt": "2026-12-12T16:41:24.872Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -13,6 +13,7 @@
         "mono": "'IBM Plex Mono', monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#E3E7EC",
         "surface": "#F3F3F3",
@@ -41,6 +42,7 @@
         "mono": "'JetBrains Mono', monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#F5F4F2",
         "surface": "#EBE9E6",
@@ -68,6 +70,7 @@
         "mono": "'IBM Plex Mono', monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Montserrat:wght@400;500;600;700&family=Italianno&family=IBM+Plex+Mono:wght@400;500&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#F3F3EC",
         "surface": "#B5CEDB",
@@ -97,6 +100,7 @@
         "mono": "'JetBrains Mono', monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#FFFFFF",
         "surface": "#F1F3F6",
@@ -126,6 +130,34 @@
         "mono": "'Geist Mono', 'SFMono-Regular', Consolas, monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap"
       },
+      "originalFonts": [
+        {
+          "family": "Restart Soft",
+          "role": "display",
+          "license": "commercial",
+          "substitute": "Figtree"
+        },
+        {
+          "family": "Restart Soft",
+          "role": "body",
+          "license": "commercial",
+          "substitute": "Figtree"
+        },
+        {
+          "family": "ABC Diatype Mono",
+          "role": "mono",
+          "license": "commercial",
+          "foundry": "Dinamo",
+          "substitute": "Geist Mono"
+        },
+        {
+          "family": "Perfectly Nineties",
+          "role": "accent",
+          "license": "commercial",
+          "foundry": "Ellen Luff",
+          "substitute": "Newsreader"
+        }
+      ],
       "palettePreview": {
         "bg": "#080808",
         "surface": "#1C1C1C",
@@ -156,6 +188,7 @@
         "mono": "'JetBrains Mono', monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#0A0A0B",
         "surface": "#151518",
@@ -183,6 +216,7 @@
         "mono": "'JetBrains Mono', monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#FFFFFF",
         "surface": "#F4F4F4",
@@ -213,6 +247,7 @@
         "mono": "'Inter Tight', 'Helvetica Neue', sans-serif",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#FFFFFF",
         "surface": "#F7F7F7",
@@ -242,6 +277,7 @@
         "mono": "'JetBrains Mono', monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#FDF3EB",
         "surface": "#FFE9D7",
@@ -271,6 +307,7 @@
         "mono": "'IBM Plex Mono', monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Barlow:wght@500;600;700&family=Shadows+Into+Light&family=IBM+Plex+Mono:wght@400;500&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#FFFFFF",
         "surface": "#FFDBFD",
@@ -300,6 +337,7 @@
         "mono": "'JetBrains Mono', monospace",
         "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
       },
+      "originalFonts": [],
       "palettePreview": {
         "bg": "#FFFFFF",
         "surface": "#F4F4F4",
@@ -338,6 +376,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "app-store",
         "google-play",
@@ -371,6 +410,7 @@
       ],
       "composes": [],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "button",
         "cta",
@@ -404,6 +444,7 @@
       ],
       "composes": [],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "intro",
         "splash",
@@ -441,6 +482,7 @@
         "ui/bookclub-bouncy-cta"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "popup",
         "popover",
@@ -474,6 +516,7 @@
       ],
       "composes": [],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "button",
         "pill",
@@ -505,6 +548,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "slider",
         "carousel",
@@ -535,6 +579,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "social",
         "icon-button",
@@ -567,6 +612,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "button",
         "cta",
@@ -600,6 +646,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "card",
         "product",
@@ -634,6 +681,7 @@
         "ui/era-pill-button"
       ],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "modal",
         "dialog",
@@ -668,6 +716,7 @@
       ],
       "composes": [],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "button",
         "circle",
@@ -700,6 +749,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "button",
         "pill",
@@ -731,6 +781,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "card",
         "residence",
@@ -763,6 +814,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "link",
         "navigation",
@@ -795,6 +847,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "pagination",
         "slider",
@@ -826,6 +879,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "card",
         "image",
@@ -857,6 +911,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "divider",
         "label",
@@ -888,6 +943,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "button",
         "pill",
@@ -919,6 +975,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "testimonial",
         "quote",
@@ -949,6 +1006,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "stat",
         "kpi",
@@ -986,6 +1044,7 @@
         "ui/trip-search-bar"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "search-overlay",
         "modal",
@@ -1015,8 +1074,8 @@
       "category": "navigation",
       "roles": [],
       "name": "Garcy Command Bar",
-      "description": "Frosted glass key tray holding an acid-yellow menu key, a ctrl/command K search shortcut key and a mail key, with a global Ctrl/Command+K listener that opens search.",
-      "styling": "css-modules",
+      "description": "Frosted glass key tray from the source header holding the acid-yellow menu key, the Ctrl/Command K search shortcut key and the mail key, with the source pixel pulse on hover or focus and a global Ctrl/Command+K listener that opens search.",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -1025,10 +1084,30 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-keycap-button"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "keys.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css",
+            "src/styles/menu.css",
+            "src/styles/contact-floppy.css"
+          ]
+        }
+      ],
       "tags": [
         "navigation",
         "command-k",
@@ -1039,7 +1118,32 @@
       ],
       "componentPath": "registry/ui/garcy-command-bar/component.tsx",
       "previewPath": "registry/ui/garcy-command-bar/preview.tsx",
-      "stylesPath": "registry/ui/garcy-command-bar/styles.module.css"
+      "extraFiles": [
+        {
+          "name": "assets.ts",
+          "path": "registry/ui/garcy-command-bar/assets.ts"
+        },
+        {
+          "name": "button-effects.ts",
+          "path": "registry/ui/garcy-command-bar/button-effects.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-command-bar/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-command-bar/dom.ts"
+        },
+        {
+          "name": "keys.css",
+          "path": "registry/ui/garcy-command-bar/keys.css"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-command-bar/scope.ts"
+        }
+      ]
     },
     {
       "id": "garcy-command-palette",
@@ -1049,7 +1153,7 @@
       "roles": [],
       "name": "Garcy Command Palette",
       "description": "Ctrl/Command+K search dialog: a joined frosted glass window with typed-in placeholder, filter chips, keyboard-driven result list with a gliding selection glow and Enter keycap, TV-interference open, an esc keycap close, and a 3D floppy disk below that pixel-dissolves while typing.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -1058,12 +1162,54 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-floppy-disk",
-        "ui/garcy-keycap-button",
-        "ui/garcy-project-tile"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "studio-menu.ts",
+          "source": "src/engine/menu/studio-menu.ts"
+        },
+        {
+          "file": "menu-search.ts",
+          "source": "src/engine/menu/menu-search.ts"
+        },
+        {
+          "file": "menu-effects.ts",
+          "source": "src/engine/menu/menu-effects.ts"
+        },
+        {
+          "file": "floppy.ts",
+          "source": "src/engine/menu/floppy.ts"
+        },
+        {
+          "file": "contact.ts",
+          "source": "src/engine/menu/contact.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "menu.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css",
+            "src/styles/menu.css",
+            "src/styles/contact-floppy.css"
+          ]
+        }
+      ],
       "tags": [
         "modal",
         "command-palette",
@@ -1075,27 +1221,70 @@
       ],
       "componentPath": "registry/ui/garcy-command-palette/component.tsx",
       "previewPath": "registry/ui/garcy-command-palette/preview.tsx",
-      "stylesPath": "registry/ui/garcy-command-palette/styles.module.css",
       "extraFiles": [
         {
-          "name": "motion.ts",
-          "path": "registry/ui/garcy-command-palette/motion.ts"
+          "name": "assets.ts",
+          "path": "registry/ui/garcy-command-palette/assets.ts"
         },
         {
-          "name": "raster.ts",
-          "path": "registry/ui/garcy-command-palette/raster.ts"
+          "name": "button-effects.ts",
+          "path": "registry/ui/garcy-command-palette/button-effects.ts"
         },
         {
-          "name": "results-list.tsx",
-          "path": "registry/ui/garcy-command-palette/results-list.tsx"
+          "name": "card-effects.ts",
+          "path": "registry/ui/garcy-command-palette/card-effects.ts"
         },
         {
-          "name": "results.module.css",
-          "path": "registry/ui/garcy-command-palette/results.module.css"
+          "name": "configure.ts",
+          "path": "registry/ui/garcy-command-palette/configure.ts"
         },
         {
-          "name": "search.ts",
-          "path": "registry/ui/garcy-command-palette/search.ts"
+          "name": "contact-steps.ts",
+          "path": "registry/ui/garcy-command-palette/contact-steps.ts"
+        },
+        {
+          "name": "contact.ts",
+          "path": "registry/ui/garcy-command-palette/contact.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/ui/garcy-command-palette/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-command-palette/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-command-palette/dom.ts"
+        },
+        {
+          "name": "floppy.ts",
+          "path": "registry/ui/garcy-command-palette/floppy.ts"
+        },
+        {
+          "name": "menu-effects.ts",
+          "path": "registry/ui/garcy-command-palette/menu-effects.ts"
+        },
+        {
+          "name": "menu-markup.ts",
+          "path": "registry/ui/garcy-command-palette/menu-markup.ts"
+        },
+        {
+          "name": "menu-search.ts",
+          "path": "registry/ui/garcy-command-palette/menu-search.ts"
+        },
+        {
+          "name": "menu.css",
+          "path": "registry/ui/garcy-command-palette/menu.css"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-command-palette/scope.ts"
+        },
+        {
+          "name": "studio-menu.ts",
+          "path": "registry/ui/garcy-command-palette/studio-menu.ts"
         }
       ]
     },
@@ -1107,7 +1296,7 @@
       "roles": [],
       "name": "Garcy Contact Window",
       "description": "Five-step frosted glass project enquiry dialog: details with icon fields and a book-a-call link, service picker with gliding selection, three-stop budget slider pill, optional project note, and a success step whose check mark resolves out of canvas pixels.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -1116,12 +1305,35 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-command-palette",
-        "ui/garcy-glass-button",
-        "ui/garcy-keycap-button"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "contact.ts",
+          "source": "src/engine/menu/contact.ts"
+        },
+        {
+          "file": "menu-effects.ts",
+          "source": "src/engine/menu/menu-effects.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "contact.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/projects-final.css",
+            "src/styles/menu.css",
+            "src/styles/contact-floppy.css"
+          ]
+        }
+      ],
       "tags": [
         "modal",
         "contact",
@@ -1133,31 +1345,50 @@
       ],
       "componentPath": "registry/ui/garcy-contact-window/component.tsx",
       "previewPath": "registry/ui/garcy-contact-window/preview.tsx",
-      "stylesPath": "registry/ui/garcy-contact-window/styles.module.css",
       "extraFiles": [
         {
-          "name": "budget.module.css",
-          "path": "registry/ui/garcy-contact-window/budget.module.css"
+          "name": "assets.ts",
+          "path": "registry/ui/garcy-contact-window/assets.ts"
         },
         {
-          "name": "outcome.module.css",
-          "path": "registry/ui/garcy-contact-window/outcome.module.css"
+          "name": "button-effects.ts",
+          "path": "registry/ui/garcy-contact-window/button-effects.ts"
         },
         {
-          "name": "steps.module.css",
-          "path": "registry/ui/garcy-contact-window/steps.module.css"
+          "name": "configure.ts",
+          "path": "registry/ui/garcy-contact-window/configure.ts"
         },
         {
-          "name": "steps.tsx",
-          "path": "registry/ui/garcy-contact-window/steps.tsx"
+          "name": "contact-steps.ts",
+          "path": "registry/ui/garcy-contact-window/contact-steps.ts"
         },
         {
-          "name": "success-mark.tsx",
-          "path": "registry/ui/garcy-contact-window/success-mark.tsx"
+          "name": "contact.css",
+          "path": "registry/ui/garcy-contact-window/contact.css"
         },
         {
-          "name": "types.ts",
-          "path": "registry/ui/garcy-contact-window/types.ts"
+          "name": "contact.ts",
+          "path": "registry/ui/garcy-contact-window/contact.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/ui/garcy-contact-window/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-contact-window/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-contact-window/dom.ts"
+        },
+        {
+          "name": "menu-effects.ts",
+          "path": "registry/ui/garcy-contact-window/menu-effects.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-contact-window/scope.ts"
         }
       ]
     },
@@ -1169,7 +1400,7 @@
       "roles": [],
       "name": "Garcy Continue Arrow",
       "description": "Round smoked scene-continue button that stays invisible until its scene is ready, then materialises a canvas-drawn down arrow coarse-to-fine, bounces in, and floats gently.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -1178,10 +1409,26 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-glass-button"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "continue.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "button",
         "scroll-cue",
@@ -1192,7 +1439,28 @@
       ],
       "componentPath": "registry/ui/garcy-continue-arrow/component.tsx",
       "previewPath": "registry/ui/garcy-continue-arrow/preview.tsx",
-      "stylesPath": "registry/ui/garcy-continue-arrow/styles.module.css"
+      "extraFiles": [
+        {
+          "name": "button-effects.ts",
+          "path": "registry/ui/garcy-continue-arrow/button-effects.ts"
+        },
+        {
+          "name": "continue.css",
+          "path": "registry/ui/garcy-continue-arrow/continue.css"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-continue-arrow/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-continue-arrow/dom.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-continue-arrow/scope.ts"
+        }
+      ]
     },
     {
       "id": "garcy-floppy-disk",
@@ -1202,7 +1470,7 @@
       "roles": [],
       "name": "Garcy Floppy Disk",
       "description": "Solid CSS 3D floppy disk with real edges, metal shutter, hub, embossed letter and editable label, tilted in perspective, drag- or arrow-key-rotatable, with an analog glitch on hover and a 16px cell pixel dissolve when hidden.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "tactile"
@@ -1213,6 +1481,32 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "floppy.ts",
+          "source": "src/engine/menu/floppy.ts"
+        },
+        {
+          "file": "menu-effects.ts",
+          "source": "src/engine/menu/menu-effects.ts"
+        },
+        {
+          "file": "grip.ts",
+          "source": "src/engine/menu/studio-menu.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "floppy.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/menu.css",
+            "src/styles/contact-floppy.css"
+          ]
+        }
+      ],
       "tags": [
         "3d",
         "css-3d",
@@ -1224,15 +1518,42 @@
       ],
       "componentPath": "registry/ui/garcy-floppy-disk/component.tsx",
       "previewPath": "registry/ui/garcy-floppy-disk/preview.tsx",
-      "stylesPath": "registry/ui/garcy-floppy-disk/styles.module.css",
       "extraFiles": [
         {
-          "name": "label.module.css",
-          "path": "registry/ui/garcy-floppy-disk/label.module.css"
+          "name": "assets.ts",
+          "path": "registry/ui/garcy-floppy-disk/assets.ts"
         },
         {
-          "name": "pixel-mask.ts",
-          "path": "registry/ui/garcy-floppy-disk/pixel-mask.ts"
+          "name": "content.ts",
+          "path": "registry/ui/garcy-floppy-disk/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-floppy-disk/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-floppy-disk/dom.ts"
+        },
+        {
+          "name": "floppy.css",
+          "path": "registry/ui/garcy-floppy-disk/floppy.css"
+        },
+        {
+          "name": "floppy.ts",
+          "path": "registry/ui/garcy-floppy-disk/floppy.ts"
+        },
+        {
+          "name": "grip.ts",
+          "path": "registry/ui/garcy-floppy-disk/grip.ts"
+        },
+        {
+          "name": "menu-effects.ts",
+          "path": "registry/ui/garcy-floppy-disk/menu-effects.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-floppy-disk/scope.ts"
         }
       ]
     },
@@ -1243,8 +1564,8 @@
       "category": "button",
       "roles": [],
       "name": "Garcy Glass Button",
-      "description": "Frosted smoked-glass pill button with circled arrow or calendar glyph, optional Enter keycap, five glass tones, and a hover/focus pixel pulse that mosaics the control into its acid-yellow lit state.",
-      "styling": "css-modules",
+      "description": "Frosted glass pill pair of the source project gallery (dim Back, lighter Continue, circled arrow glyphs), centred on the scene continue baseline, with the source hover/focus pixel pulse that mosaics a pill into its highlight state.",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -1255,6 +1576,24 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "controls.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "button",
         "glass",
@@ -1265,11 +1604,30 @@
       ],
       "componentPath": "registry/ui/garcy-glass-button/component.tsx",
       "previewPath": "registry/ui/garcy-glass-button/preview.tsx",
-      "stylesPath": "registry/ui/garcy-glass-button/styles.module.css",
       "extraFiles": [
         {
-          "name": "pixel-pulse.ts",
-          "path": "registry/ui/garcy-glass-button/pixel-pulse.ts"
+          "name": "assets.ts",
+          "path": "registry/ui/garcy-glass-button/assets.ts"
+        },
+        {
+          "name": "button-effects.ts",
+          "path": "registry/ui/garcy-glass-button/button-effects.ts"
+        },
+        {
+          "name": "controls.css",
+          "path": "registry/ui/garcy-glass-button/controls.css"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-glass-button/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-glass-button/dom.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-glass-button/scope.ts"
         }
       ]
     },
@@ -1280,8 +1638,8 @@
       "category": "button",
       "roles": [],
       "name": "Garcy Keycap Button",
-      "description": "Square keyboard-key button in four variants: modifier shortcut (ctrl K or command glyph detected per platform), bottom-left esc legend, acid-yellow accent key, and dark icon key, all with the pixel pulse into a lit state.",
-      "styling": "css-modules",
+      "description": "One key of the source header tray: acid-yellow menu key with a pictogram, black search key with the platform shortcut legend (Command glyph or ctrl) and K, or black mail key, each with the source hover/focus pixel pulse (white for the menu key, yellow for the others).",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -1292,6 +1650,28 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "keys.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css",
+            "src/styles/menu.css",
+            "src/styles/contact-floppy.css"
+          ]
+        }
+      ],
       "tags": [
         "button",
         "keycap",
@@ -1302,15 +1682,30 @@
       ],
       "componentPath": "registry/ui/garcy-keycap-button/component.tsx",
       "previewPath": "registry/ui/garcy-keycap-button/preview.tsx",
-      "stylesPath": "registry/ui/garcy-keycap-button/styles.module.css",
       "extraFiles": [
         {
-          "name": "glyphs.tsx",
-          "path": "registry/ui/garcy-keycap-button/glyphs.tsx"
+          "name": "assets.ts",
+          "path": "registry/ui/garcy-keycap-button/assets.ts"
         },
         {
-          "name": "pixel-pulse.ts",
-          "path": "registry/ui/garcy-keycap-button/pixel-pulse.ts"
+          "name": "button-effects.ts",
+          "path": "registry/ui/garcy-keycap-button/button-effects.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-keycap-button/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-keycap-button/dom.ts"
+        },
+        {
+          "name": "keys.css",
+          "path": "registry/ui/garcy-keycap-button/keys.css"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-keycap-button/scope.ts"
         }
       ]
     },
@@ -1322,7 +1717,7 @@
       "roles": [],
       "name": "Garcy Notification Card",
       "description": "Phone-style frosted message notification with a rounded portrait, mono uppercase sender and timestamp row, and a large tight-tracked message; stacked depths turn into darker empty glass slabs.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -1333,6 +1728,24 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "card.ts",
+          "source": "src/engine/opening.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "card.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "card",
         "notification",
@@ -1343,7 +1756,28 @@
       ],
       "componentPath": "registry/ui/garcy-notification-card/component.tsx",
       "previewPath": "registry/ui/garcy-notification-card/preview.tsx",
-      "stylesPath": "registry/ui/garcy-notification-card/styles.module.css"
+      "extraFiles": [
+        {
+          "name": "card.css",
+          "path": "registry/ui/garcy-notification-card/card.css"
+        },
+        {
+          "name": "card.ts",
+          "path": "registry/ui/garcy-notification-card/card.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-notification-card/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-notification-card/dom.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-notification-card/scope.ts"
+        }
+      ]
     },
     {
       "id": "garcy-person-chip",
@@ -1353,7 +1787,7 @@
       "roles": [],
       "name": "Garcy Person Chip",
       "description": "Compact black attribution pill pairing a 45px rounded portrait or white play key with stacked name, role and company in micro grotesk, used to sign quotes and video testimonials.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -1364,6 +1798,24 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "play-pixels.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "chip.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/moment-story.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "badge",
         "attribution",
@@ -1374,11 +1826,30 @@
       ],
       "componentPath": "registry/ui/garcy-person-chip/component.tsx",
       "previewPath": "registry/ui/garcy-person-chip/preview.tsx",
-      "stylesPath": "registry/ui/garcy-person-chip/styles.module.css",
       "extraFiles": [
+        {
+          "name": "assets.ts",
+          "path": "registry/ui/garcy-person-chip/assets.ts"
+        },
+        {
+          "name": "chip.css",
+          "path": "registry/ui/garcy-person-chip/chip.css"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-person-chip/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-person-chip/dom.ts"
+        },
         {
           "name": "play-pixels.ts",
           "path": "registry/ui/garcy-person-chip/play-pixels.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-person-chip/scope.ts"
         }
       ]
     },
@@ -1389,8 +1860,8 @@
       "category": "typography",
       "roles": [],
       "name": "Garcy Pixel Headline",
-      "description": "Compact uppercase stacked headline that rasterises its own laid-out words to canvas and reveals them through 8, 4 and 2 px noise cells, then folds an italic serif word into the line with a 3D flip; hovering hides the word and leaving replays the reveal.",
-      "styling": "css-modules",
+      "description": "The source moment headline: compact uppercase stack that rasterises its own laid-out words at 2x, reveals them through 8, 4 and 2 px noise cells over 1900 ms, holds 1500 ms, then flips an italic word in; hovering hides the word and leaving replays the reveal.",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "editorial"
@@ -1401,6 +1872,23 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "headline.ts",
+          "source": "src/engine/scenes/moment.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "headline.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/moment-story.css"
+          ]
+        }
+      ],
       "tags": [
         "headline",
         "typography",
@@ -1412,15 +1900,26 @@
       ],
       "componentPath": "registry/ui/garcy-pixel-headline/component.tsx",
       "previewPath": "registry/ui/garcy-pixel-headline/preview.tsx",
-      "stylesPath": "registry/ui/garcy-pixel-headline/styles.module.css",
       "extraFiles": [
         {
-          "name": "raster.ts",
-          "path": "registry/ui/garcy-pixel-headline/raster.ts"
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-pixel-headline/defaults.css"
         },
         {
-          "name": "words.ts",
-          "path": "registry/ui/garcy-pixel-headline/words.ts"
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-pixel-headline/dom.ts"
+        },
+        {
+          "name": "headline.css",
+          "path": "registry/ui/garcy-pixel-headline/headline.css"
+        },
+        {
+          "name": "headline.ts",
+          "path": "registry/ui/garcy-pixel-headline/headline.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-pixel-headline/scope.ts"
         }
       ]
     },
@@ -1431,8 +1930,8 @@
       "category": "card",
       "roles": [],
       "name": "Garcy Project Tile",
-      "description": "Full-bleed 458:498 portfolio tile with a darkening gradient, project name in tight grotesk and stacked mono service tags aligned bottom-right; flat rail variant or scale-aware dome variant for warped galleries.",
-      "styling": "css-modules",
+      "description": "Rail of full-bleed 458:498 portfolio tiles from the source service page: darkening gradient, project name in tight grotesk and stacked mono service tags, each tile pixel-resolving and rising in on scroll and nudged by cursor inertia, with drag-to-scroll.",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "editorial"
@@ -1443,6 +1942,36 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "service-page.ts",
+          "source": "src/engine/service-page.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "pixel-text.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "projects.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/projects-final.css",
+            "src/styles/service.css"
+          ]
+        }
+      ],
       "tags": [
         "card",
         "project",
@@ -1453,11 +1982,46 @@
       ],
       "componentPath": "registry/ui/garcy-project-tile/component.tsx",
       "previewPath": "registry/ui/garcy-project-tile/preview.tsx",
-      "stylesPath": "registry/ui/garcy-project-tile/styles.module.css",
       "extraFiles": [
         {
-          "name": "pixel-card.ts",
-          "path": "registry/ui/garcy-project-tile/pixel-card.ts"
+          "name": "button-effects.ts",
+          "path": "registry/ui/garcy-project-tile/button-effects.ts"
+        },
+        {
+          "name": "card-effects.ts",
+          "path": "registry/ui/garcy-project-tile/card-effects.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/ui/garcy-project-tile/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-project-tile/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-project-tile/dom.ts"
+        },
+        {
+          "name": "pixel-text.ts",
+          "path": "registry/ui/garcy-project-tile/pixel-text.ts"
+        },
+        {
+          "name": "projects.css",
+          "path": "registry/ui/garcy-project-tile/projects.css"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-project-tile/scope.ts"
+        },
+        {
+          "name": "service-page.ts",
+          "path": "registry/ui/garcy-project-tile/service-page.ts"
+        },
+        {
+          "name": "testimonial-videos.ts",
+          "path": "registry/ui/garcy-project-tile/testimonial-videos.ts"
         }
       ]
     },
@@ -1469,7 +2033,7 @@
       "roles": [],
       "name": "Garcy Testimonial Card",
       "description": "Portrait 331x361 testimonial card in two modes: frosted glass quote with uppercase headline, small quote, mono service tags and person chip, or muted looping video with a dither veil and a play chip that opens a fullscreen player dialog.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -1478,10 +2042,27 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-person-chip"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "play-pixels.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "card.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "card",
         "testimonial",
@@ -1492,7 +2073,40 @@
       ],
       "componentPath": "registry/ui/garcy-testimonial-card/component.tsx",
       "previewPath": "registry/ui/garcy-testimonial-card/preview.tsx",
-      "stylesPath": "registry/ui/garcy-testimonial-card/styles.module.css"
+      "extraFiles": [
+        {
+          "name": "assets.ts",
+          "path": "registry/ui/garcy-testimonial-card/assets.ts"
+        },
+        {
+          "name": "card.css",
+          "path": "registry/ui/garcy-testimonial-card/card.css"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/ui/garcy-testimonial-card/defaults.css"
+        },
+        {
+          "name": "demo-card.ts",
+          "path": "registry/ui/garcy-testimonial-card/demo-card.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/ui/garcy-testimonial-card/dom.ts"
+        },
+        {
+          "name": "play-pixels.ts",
+          "path": "registry/ui/garcy-testimonial-card/play-pixels.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/ui/garcy-testimonial-card/scope.ts"
+        },
+        {
+          "name": "testimonial-card.tsx",
+          "path": "registry/ui/garcy-testimonial-card/testimonial-card.tsx"
+        }
+      ]
     },
     {
       "id": "loco-newsletter-overlay",
@@ -1514,6 +2128,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "molecule",
         "newsletter",
@@ -1549,6 +2164,7 @@
         "ui/loco-shuffle-text"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "atom",
         "button",
@@ -1584,6 +2200,7 @@
         "ui/loco-shuffle-text"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "molecule",
         "card",
@@ -1616,6 +2233,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "atom",
         "text",
@@ -1652,6 +2270,7 @@
       ],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "button",
         "magnetic",
@@ -1686,6 +2305,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "marquee",
         "ticker",
@@ -1717,6 +2337,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "reveal",
         "text",
@@ -1750,6 +2371,7 @@
         "ui/mono-underline-link"
       ],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "note",
         "statement",
@@ -1781,6 +2403,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "link",
         "underline",
@@ -1810,6 +2433,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "button",
         "cta",
@@ -1841,6 +2465,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "cursor",
         "pointer",
@@ -1870,6 +2495,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "navigation",
         "pill",
@@ -1902,6 +2528,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "badge",
         "chips",
@@ -1936,6 +2563,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "physics",
         "matter-js",
@@ -1978,6 +2606,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "card",
         "product",
@@ -2016,6 +2645,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "transition",
         "overlay",
@@ -2045,6 +2675,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "button",
         "toggle",
@@ -2079,6 +2710,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "three",
         "webgl",
@@ -2122,6 +2754,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "button",
         "cta",
@@ -2156,6 +2789,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "drawer",
         "cart",
@@ -2190,6 +2824,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "search-bar",
         "travel",
@@ -2225,6 +2860,7 @@
       ],
       "composes": [],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "card",
         "travel",
@@ -2264,6 +2900,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "input",
         "form",
@@ -2308,6 +2945,7 @@
         "ui/rolling-cta-button"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "story",
         "split",
@@ -2344,6 +2982,7 @@
       ],
       "composes": [],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "benefits",
         "pills",
@@ -2388,6 +3027,7 @@
         "ui/bookclub-slider-controls"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "carousel",
         "slider",
@@ -2437,6 +3077,7 @@
         "ui/bookclub-mascot-popup"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "scroll-sequence",
         "sticky",
@@ -2483,6 +3124,7 @@
         "ui/bookclub-slider-controls"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "awards",
         "winners",
@@ -2522,6 +3164,7 @@
         "ui/bookclub-slider-controls"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "exclusive",
         "anthology",
@@ -2561,6 +3204,7 @@
         "ui/bookclub-mascot-popup"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "faq",
         "accordion",
@@ -2606,6 +3250,7 @@
         "ui/bookclub-social-button"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "header",
         "navbar",
@@ -2654,6 +3299,7 @@
         "ui/bookclub-mascot-popup"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "genres",
         "hover",
@@ -2691,6 +3337,7 @@
         "ui/bookclub-bouncy-cta"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "gift",
         "svg-text-path",
@@ -2728,6 +3375,7 @@
         "ui/bookclub-mascot-popup"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "book-club",
@@ -2775,6 +3423,7 @@
         "ui/bookclub-bouncy-cta"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "process",
         "steps",
@@ -2817,6 +3466,7 @@
       ],
       "composes": [],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "promo",
         "banner",
@@ -2857,6 +3507,7 @@
         "ui/bookclub-social-button"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "newsletter",
@@ -2891,6 +3542,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "banner",
         "video",
@@ -2928,6 +3580,7 @@
       ],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "collections",
         "swiper",
@@ -2965,6 +3618,7 @@
         "ui/mono-line-reveal"
       ],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "credits",
         "awards",
@@ -3003,6 +3657,7 @@
         "ui/rolling-cta-button"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "editorial",
@@ -3039,6 +3694,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "newsletter",
@@ -3073,6 +3729,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "manifesto",
         "editorial",
@@ -3111,6 +3768,7 @@
       ],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "story",
         "mission",
@@ -3152,6 +3810,7 @@
         "ui/rolling-cta-button"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "editorial",
         "article",
@@ -3188,6 +3847,7 @@
       ],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "storefront",
@@ -3226,6 +3886,7 @@
         "ui/era-circle-button"
       ],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "amenities",
         "tabs",
@@ -3263,6 +3924,7 @@
         "ui/era-slider-pagination"
       ],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "slider",
         "typology",
@@ -3300,6 +3962,7 @@
         "ui/era-slider-pagination"
       ],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "slider",
         "showcase",
@@ -3336,6 +3999,7 @@
         "ui/era-rolling-link"
       ],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "contact",
@@ -3373,6 +4037,7 @@
         "ui/era-rolling-link"
       ],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "navbar",
         "header",
@@ -3412,6 +4077,7 @@
         "ui/era-rolling-link"
       ],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "day-night",
@@ -3453,6 +4119,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "accordion",
         "faq",
@@ -3487,6 +4154,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "quote",
         "testimonial",
@@ -3525,6 +4193,7 @@
         "ui/era-circle-button"
       ],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "cta",
         "closing",
@@ -3566,6 +4235,7 @@
         "ui/voyage-package-card"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "grid",
         "packages",
@@ -3602,6 +4272,7 @@
         "ui/notched-button"
       ],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "newsletter",
@@ -3643,6 +4314,7 @@
         "ui/notched-button"
       ],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "navbar",
         "header",
@@ -3694,6 +4366,7 @@
         "ui/notched-button"
       ],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "poster",
@@ -3738,6 +4411,7 @@
         "ui/notched-button"
       ],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "lineup",
         "program",
@@ -3776,6 +4450,7 @@
         "ui/fhouse-stat-card"
       ],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "about",
         "stats",
@@ -3820,6 +4495,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "approach",
         "process",
@@ -3869,6 +4545,7 @@
         "ui/fhouse-quote-card"
       ],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "testimonials",
         "threejs",
@@ -3916,6 +4593,7 @@
         "ui/fhouse-pill-button"
       ],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "wordmark",
@@ -3951,6 +4629,7 @@
         "ui/fhouse-pill-button"
       ],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "editorial",
@@ -3996,6 +4675,7 @@
         "ui/fhouse-pill-button"
       ],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "navbar",
         "header",
@@ -4039,6 +4719,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "offerings",
         "tabs",
@@ -4085,6 +4766,7 @@
         "ui/fhouse-pill-button"
       ],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "banner",
         "programs",
@@ -4121,6 +4803,7 @@
         "ui/fhouse-pill-button"
       ],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "tech",
         "feature",
@@ -4154,6 +4837,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "video",
@@ -4191,6 +4875,7 @@
       ],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "navbar",
         "floating",
@@ -4228,6 +4913,7 @@
         "ui/mono-line-reveal"
       ],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "manifesto",
         "about",
@@ -4252,7 +4938,7 @@
       ],
       "name": "Garcy Approach Story",
       "description": "Scroll-runway scene pinned in one viewport: large manifesto copy lights up word by word, then shrinks into the corner while a pixel-revealed headline with an italic insert appears, a rotating client logo wall rises in and testimonial cards sweep across from the right.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "editorial"
@@ -4261,14 +4947,44 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-pixel-headline",
-        "ui/garcy-continue-arrow",
-        "sections/garcy-client-logo-wall",
-        "sections/garcy-testimonial-rail",
-        "ui/garcy-project-tile"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "story.ts",
+          "source": "src/engine/scenes/story.ts"
+        },
+        {
+          "file": "story-carousel.ts",
+          "source": "src/engine/scenes/story-carousel.ts"
+        },
+        {
+          "file": "scene-effects.ts",
+          "source": "src/engine/scenes/scene-effects.ts"
+        },
+        {
+          "file": "pixel-text.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "story.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "story",
         "manifesto",
@@ -4280,19 +4996,62 @@
       ],
       "componentPath": "registry/sections/garcy-approach-story/component.tsx",
       "previewPath": "registry/sections/garcy-approach-story/preview.tsx",
-      "stylesPath": "registry/sections/garcy-approach-story/styles.module.css",
       "extraFiles": [
         {
-          "name": "copy.tsx",
-          "path": "registry/sections/garcy-approach-story/copy.tsx"
+          "name": "assets.ts",
+          "path": "registry/sections/garcy-approach-story/assets.ts"
         },
         {
-          "name": "depart.ts",
-          "path": "registry/sections/garcy-approach-story/depart.ts"
+          "name": "card-effects.ts",
+          "path": "registry/sections/garcy-approach-story/card-effects.ts"
         },
         {
-          "name": "runway.ts",
-          "path": "registry/sections/garcy-approach-story/runway.ts"
+          "name": "content.ts",
+          "path": "registry/sections/garcy-approach-story/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-approach-story/defaults.css"
+        },
+        {
+          "name": "demo-story.ts",
+          "path": "registry/sections/garcy-approach-story/demo-story.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-approach-story/dom.ts"
+        },
+        {
+          "name": "pixel-text.ts",
+          "path": "registry/sections/garcy-approach-story/pixel-text.ts"
+        },
+        {
+          "name": "scene-effects.ts",
+          "path": "registry/sections/garcy-approach-story/scene-effects.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-approach-story/scope.ts"
+        },
+        {
+          "name": "story-carousel.ts",
+          "path": "registry/sections/garcy-approach-story/story-carousel.ts"
+        },
+        {
+          "name": "story.css",
+          "path": "registry/sections/garcy-approach-story/story.css"
+        },
+        {
+          "name": "story.ts",
+          "path": "registry/sections/garcy-approach-story/story.ts"
+        },
+        {
+          "name": "testimonial-card.tsx",
+          "path": "registry/sections/garcy-approach-story/testimonial-card.tsx"
+        },
+        {
+          "name": "testimonial-videos.ts",
+          "path": "registry/sections/garcy-approach-story/testimonial-videos.ts"
         }
       ]
     },
@@ -4307,7 +5066,7 @@
       ],
       "name": "Garcy Case Blocks",
       "description": "Edge-to-edge case-study body on a paper ground: rounded media and dark text panels in fixed-ratio rows (text-left, text-right, portraits, compact), large muted statement paragraphs, blocks that resolve out of a pixel mosaic and rise 100px as they scroll in, and a footer with closing copy, frosted back pill, mono facts and credits.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "editorial",
         "cinematic"
@@ -4316,10 +5075,35 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-project-tile"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "project-pages.ts",
+          "source": "src/engine/scenes/project-pages.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "types.ts",
+          "source": "src/data/types.ts"
+        },
+        {
+          "file": "case.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "case-study",
         "story",
@@ -4331,11 +5115,46 @@
       ],
       "componentPath": "registry/sections/garcy-case-blocks/component.tsx",
       "previewPath": "registry/sections/garcy-case-blocks/preview.tsx",
-      "stylesPath": "registry/sections/garcy-case-blocks/styles.module.css",
       "extraFiles": [
         {
-          "name": "reveal.ts",
-          "path": "registry/sections/garcy-case-blocks/reveal.ts"
+          "name": "assets.ts",
+          "path": "registry/sections/garcy-case-blocks/assets.ts"
+        },
+        {
+          "name": "card-effects.ts",
+          "path": "registry/sections/garcy-case-blocks/card-effects.ts"
+        },
+        {
+          "name": "case-markup.tsx",
+          "path": "registry/sections/garcy-case-blocks/case-markup.tsx"
+        },
+        {
+          "name": "case.css",
+          "path": "registry/sections/garcy-case-blocks/case.css"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-case-blocks/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-case-blocks/defaults.css"
+        },
+        {
+          "name": "demo-cases.ts",
+          "path": "registry/sections/garcy-case-blocks/demo-cases.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-case-blocks/dom.ts"
+        },
+        {
+          "name": "project-pages.ts",
+          "path": "registry/sections/garcy-case-blocks/project-pages.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-case-blocks/scope.ts"
         },
         {
           "name": "types.ts",
@@ -4354,7 +5173,7 @@
       ],
       "name": "Garcy Case Hero",
       "description": "Case-study opening screen split into rounded blocks on a paper ground: a tall cover image or video on the left, a black description panel with intro, mono fact list and two-tone title on the right, a brand-colour logo panel beneath it, and a frosted Back pill.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "editorial",
         "cinematic"
@@ -4365,6 +5184,33 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "project-pages.ts",
+          "source": "src/engine/scenes/project-pages.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "types.ts",
+          "source": "src/data/types.ts"
+        },
+        {
+          "file": "case.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "hero",
         "case-study",
@@ -4375,7 +5221,52 @@
       ],
       "componentPath": "registry/sections/garcy-case-hero/component.tsx",
       "previewPath": "registry/sections/garcy-case-hero/preview.tsx",
-      "stylesPath": "registry/sections/garcy-case-hero/styles.module.css"
+      "extraFiles": [
+        {
+          "name": "assets.ts",
+          "path": "registry/sections/garcy-case-hero/assets.ts"
+        },
+        {
+          "name": "card-effects.ts",
+          "path": "registry/sections/garcy-case-hero/card-effects.ts"
+        },
+        {
+          "name": "case-markup.tsx",
+          "path": "registry/sections/garcy-case-hero/case-markup.tsx"
+        },
+        {
+          "name": "case.css",
+          "path": "registry/sections/garcy-case-hero/case.css"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-case-hero/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-case-hero/defaults.css"
+        },
+        {
+          "name": "demo-cases.ts",
+          "path": "registry/sections/garcy-case-hero/demo-cases.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-case-hero/dom.ts"
+        },
+        {
+          "name": "project-pages.ts",
+          "path": "registry/sections/garcy-case-hero/project-pages.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-case-hero/scope.ts"
+        },
+        {
+          "name": "types.ts",
+          "path": "registry/sections/garcy-case-hero/types.ts"
+        }
+      ]
     },
     {
       "id": "garcy-client-logo-wall",
@@ -4386,8 +5277,8 @@
         "proof"
       ],
       "name": "Garcy Client Logo Wall",
-      "description": "Evenly spaced single-row client logo wall that keeps rotating: every second or two a random slot hands over to an unused logo, the old mark sliding up and the new one rising in through a pixelated canvas.",
-      "styling": "css-modules",
+      "description": "Evenly spaced single-row client logo wall from the source service page that keeps rotating while it is on screen: every one or two seconds a random slot hands over to an unused logo, the old mark sliding up and the new one rising in through a pixelated canvas.",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -4398,6 +5289,38 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "service-page.ts",
+          "source": "src/engine/service-page.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "pixel-text.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "logos.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/service.css"
+          ]
+        }
+      ],
       "tags": [
         "logos",
         "clients",
@@ -4409,11 +5332,50 @@
       ],
       "componentPath": "registry/sections/garcy-client-logo-wall/component.tsx",
       "previewPath": "registry/sections/garcy-client-logo-wall/preview.tsx",
-      "stylesPath": "registry/sections/garcy-client-logo-wall/styles.module.css",
       "extraFiles": [
         {
-          "name": "slot.tsx",
-          "path": "registry/sections/garcy-client-logo-wall/slot.tsx"
+          "name": "button-effects.ts",
+          "path": "registry/sections/garcy-client-logo-wall/button-effects.ts"
+        },
+        {
+          "name": "card-effects.ts",
+          "path": "registry/sections/garcy-client-logo-wall/card-effects.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-client-logo-wall/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-client-logo-wall/defaults.css"
+        },
+        {
+          "name": "demo-logos.ts",
+          "path": "registry/sections/garcy-client-logo-wall/demo-logos.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-client-logo-wall/dom.ts"
+        },
+        {
+          "name": "logos.css",
+          "path": "registry/sections/garcy-client-logo-wall/logos.css"
+        },
+        {
+          "name": "pixel-text.ts",
+          "path": "registry/sections/garcy-client-logo-wall/pixel-text.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-client-logo-wall/scope.ts"
+        },
+        {
+          "name": "service-page.ts",
+          "path": "registry/sections/garcy-client-logo-wall/service-page.ts"
+        },
+        {
+          "name": "testimonial-videos.ts",
+          "path": "registry/sections/garcy-client-logo-wall/testimonial-videos.ts"
         }
       ]
     },
@@ -4426,8 +5388,8 @@
         "hero"
       ],
       "name": "Garcy Intro Loader",
-      "description": "Full-stage entry loader: the still image resolves through 4, 3 and 2 px Bayer-dithered canvas frames while a giant edge-to-edge wordmark (text or authored Lottie) fills with load progress, then a slow ambient mosaic plays behind two frosted enter buttons, intro lines and a since-line.",
-      "styling": "css-modules",
+      "description": "Full-stage entry loader: the still image resolves through 4, 3 and 2 px Bayer-dithered canvas frames, an authored Lottie wordmark plays across the bottom (or a static wordmark when none is given), then a slow ambient mosaic plays behind two frosted enter buttons that arrive together with the intro lines and the since-line; a dithered spotlight follows the cursor.",
+      "styling": "hybrid",
       "vibes": [
         "cinematic"
       ],
@@ -4437,10 +5399,43 @@
       "dependencies": [
         "lottie-web"
       ],
-      "composes": [
-        "ui/garcy-glass-button"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "atmosphere.ts",
+          "source": "src/engine/entry/atmosphere.ts"
+        },
+        {
+          "file": "dither.ts",
+          "source": "src/engine/entry/dither.ts"
+        },
+        {
+          "file": "entry-background.ts",
+          "source": "src/engine/entry/entry-background.ts"
+        },
+        {
+          "file": "logo-animation.ts",
+          "source": "src/engine/entry/logo-animation.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "entry.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "hero",
         "loader",
@@ -4452,31 +5447,50 @@
       ],
       "componentPath": "registry/sections/garcy-intro-loader/component.tsx",
       "previewPath": "registry/sections/garcy-intro-loader/preview.tsx",
-      "stylesPath": "registry/sections/garcy-intro-loader/styles.module.css",
       "extraFiles": [
         {
-          "name": "actions.module.css",
-          "path": "registry/sections/garcy-intro-loader/actions.module.css"
+          "name": "assets.ts",
+          "path": "registry/sections/garcy-intro-loader/assets.ts"
         },
         {
-          "name": "actions.tsx",
-          "path": "registry/sections/garcy-intro-loader/actions.tsx"
+          "name": "atmosphere.ts",
+          "path": "registry/sections/garcy-intro-loader/atmosphere.ts"
+        },
+        {
+          "name": "button-effects.ts",
+          "path": "registry/sections/garcy-intro-loader/button-effects.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-intro-loader/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-intro-loader/defaults.css"
         },
         {
           "name": "dither.ts",
           "path": "registry/sections/garcy-intro-loader/dither.ts"
         },
         {
-          "name": "logo-pixels.ts",
-          "path": "registry/sections/garcy-intro-loader/logo-pixels.ts"
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-intro-loader/dom.ts"
         },
         {
-          "name": "spotlight.ts",
-          "path": "registry/sections/garcy-intro-loader/spotlight.ts"
+          "name": "entry-background.ts",
+          "path": "registry/sections/garcy-intro-loader/entry-background.ts"
         },
         {
-          "name": "wordmark.tsx",
-          "path": "registry/sections/garcy-intro-loader/wordmark.tsx"
+          "name": "entry.css",
+          "path": "registry/sections/garcy-intro-loader/entry.css"
+        },
+        {
+          "name": "logo-animation.ts",
+          "path": "registry/sections/garcy-intro-loader/logo-animation.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-intro-loader/scope.ts"
         }
       ]
     },
@@ -4491,7 +5505,7 @@
       ],
       "name": "Garcy Notification Stack",
       "description": "Full-stage reel scene where phone-style message notifications arrive one by one with a damped bounce into a depth stack, fan out on hover or focus, and tip and fall away with a stagger when the visitor continues; dimmed video, dither veil and a materialising continue arrow.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic"
       ],
@@ -4499,11 +5513,31 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-notification-card",
-        "ui/garcy-continue-arrow"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "opening.ts",
+          "source": "src/engine/opening.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "opening.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "hero",
         "notifications",
@@ -4515,11 +5549,38 @@
       ],
       "componentPath": "registry/sections/garcy-notification-stack/component.tsx",
       "previewPath": "registry/sections/garcy-notification-stack/preview.tsx",
-      "stylesPath": "registry/sections/garcy-notification-stack/styles.module.css",
       "extraFiles": [
         {
-          "name": "motion.ts",
-          "path": "registry/sections/garcy-notification-stack/motion.ts"
+          "name": "button-effects.ts",
+          "path": "registry/sections/garcy-notification-stack/button-effects.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-notification-stack/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-notification-stack/defaults.css"
+        },
+        {
+          "name": "demo-messages.ts",
+          "path": "registry/sections/garcy-notification-stack/demo-messages.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-notification-stack/dom.ts"
+        },
+        {
+          "name": "opening.css",
+          "path": "registry/sections/garcy-notification-stack/opening.css"
+        },
+        {
+          "name": "opening.ts",
+          "path": "registry/sections/garcy-notification-stack/opening.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-notification-stack/scope.ts"
         }
       ]
     },
@@ -4533,7 +5594,7 @@
       ],
       "name": "Garcy Project Dome",
       "description": "Infinite project gallery projected through a barrel warp: a wrapped, staggered grid of tiles pans by drag, wheel or arrow keys, tiles fly in from the edges, the cursor pushes nearby tiles apart like a lens, and frosted Back and Continue controls sit centred at the bottom.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic"
       ],
@@ -4541,11 +5602,35 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-project-tile",
-        "ui/garcy-glass-button"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "dome.ts",
+          "source": "src/engine/scenes/dome.ts"
+        },
+        {
+          "file": "dome-math.ts",
+          "source": "src/engine/scenes/dome-math.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "projects.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "gallery",
         "portfolio",
@@ -4557,8 +5642,31 @@
       ],
       "componentPath": "registry/sections/garcy-project-dome/component.tsx",
       "previewPath": "registry/sections/garcy-project-dome/preview.tsx",
-      "stylesPath": "registry/sections/garcy-project-dome/styles.module.css",
       "extraFiles": [
+        {
+          "name": "assets.ts",
+          "path": "registry/sections/garcy-project-dome/assets.ts"
+        },
+        {
+          "name": "card-effects.ts",
+          "path": "registry/sections/garcy-project-dome/card-effects.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-project-dome/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-project-dome/defaults.css"
+        },
+        {
+          "name": "demo-projects.ts",
+          "path": "registry/sections/garcy-project-dome/demo-projects.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-project-dome/dom.ts"
+        },
         {
           "name": "dome-math.ts",
           "path": "registry/sections/garcy-project-dome/dome-math.ts"
@@ -4568,8 +5676,12 @@
           "path": "registry/sections/garcy-project-dome/dome.ts"
         },
         {
-          "name": "exit.ts",
-          "path": "registry/sections/garcy-project-dome/exit.ts"
+          "name": "projects.css",
+          "path": "registry/sections/garcy-project-dome/projects.css"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-project-dome/scope.ts"
         }
       ]
     },
@@ -4581,9 +5693,9 @@
       "roles": [
         "engagement"
       ],
-      "name": "Garcy Service FAQ",
-      "description": "Quiet native-details FAQ in a centred 900px column: compact uppercase title, hairline-ruled questions in muted grotesk that flash acid yellow on hover, and short muted answers.",
-      "styling": "css-modules",
+      "name": "Garcy Service Details",
+      "description": "The source service-page details block (its FAQ is one part of that module): process column with mono checklist, drag-to-scroll testimonial strip with a video player, quiet native-details FAQ whose questions flash acid yellow on hover, a closing call to action pill and links to the other services, each part pixel-resolving and rising in on scroll.",
+      "styling": "hybrid",
       "vibes": [
         "minimal",
         "cinematic"
@@ -4594,6 +5706,40 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "service-page.ts",
+          "source": "src/engine/service-page.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "pixel-text.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "details.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/menu.css",
+            "src/styles/case.css",
+            "src/styles/service.css"
+          ]
+        }
+      ],
       "tags": [
         "faq",
         "accordion",
@@ -4603,7 +5749,60 @@
       ],
       "componentPath": "registry/sections/garcy-service-faq/component.tsx",
       "previewPath": "registry/sections/garcy-service-faq/preview.tsx",
-      "stylesPath": "registry/sections/garcy-service-faq/styles.module.css"
+      "extraFiles": [
+        {
+          "name": "assets.ts",
+          "path": "registry/sections/garcy-service-faq/assets.ts"
+        },
+        {
+          "name": "button-effects.ts",
+          "path": "registry/sections/garcy-service-faq/button-effects.ts"
+        },
+        {
+          "name": "card-effects.ts",
+          "path": "registry/sections/garcy-service-faq/card-effects.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-service-faq/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-service-faq/defaults.css"
+        },
+        {
+          "name": "demo-details.ts",
+          "path": "registry/sections/garcy-service-faq/demo-details.ts"
+        },
+        {
+          "name": "details.css",
+          "path": "registry/sections/garcy-service-faq/details.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-service-faq/dom.ts"
+        },
+        {
+          "name": "pixel-text.ts",
+          "path": "registry/sections/garcy-service-faq/pixel-text.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-service-faq/scope.ts"
+        },
+        {
+          "name": "service-page.ts",
+          "path": "registry/sections/garcy-service-faq/service-page.ts"
+        },
+        {
+          "name": "testimonial-card.tsx",
+          "path": "registry/sections/garcy-service-faq/testimonial-card.tsx"
+        },
+        {
+          "name": "testimonial-videos.ts",
+          "path": "registry/sections/garcy-service-faq/testimonial-videos.ts"
+        }
+      ]
     },
     {
       "id": "garcy-service-intro",
@@ -4616,7 +5815,7 @@
       ],
       "name": "Garcy Service Intro",
       "description": "Service landing opener on a dark diagonal gradient: mono eyebrow and a narrow muted lead column on the left, then a compact centred uppercase headline with an italic serif accent word, fading in on view.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "editorial"
@@ -4627,6 +5826,38 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "service-page.ts",
+          "source": "src/engine/service-page.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "pixel-text.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "intro.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/service.css"
+          ]
+        }
+      ],
       "tags": [
         "hero",
         "service",
@@ -4637,7 +5868,52 @@
       ],
       "componentPath": "registry/sections/garcy-service-intro/component.tsx",
       "previewPath": "registry/sections/garcy-service-intro/preview.tsx",
-      "stylesPath": "registry/sections/garcy-service-intro/styles.module.css"
+      "extraFiles": [
+        {
+          "name": "button-effects.ts",
+          "path": "registry/sections/garcy-service-intro/button-effects.ts"
+        },
+        {
+          "name": "card-effects.ts",
+          "path": "registry/sections/garcy-service-intro/card-effects.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-service-intro/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-service-intro/defaults.css"
+        },
+        {
+          "name": "demo-logos.ts",
+          "path": "registry/sections/garcy-service-intro/demo-logos.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-service-intro/dom.ts"
+        },
+        {
+          "name": "intro.css",
+          "path": "registry/sections/garcy-service-intro/intro.css"
+        },
+        {
+          "name": "pixel-text.ts",
+          "path": "registry/sections/garcy-service-intro/pixel-text.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-service-intro/scope.ts"
+        },
+        {
+          "name": "service-page.ts",
+          "path": "registry/sections/garcy-service-intro/service-page.ts"
+        },
+        {
+          "name": "testimonial-videos.ts",
+          "path": "registry/sections/garcy-service-intro/testimonial-videos.ts"
+        }
+      ]
     },
     {
       "id": "garcy-site-chrome",
@@ -4649,7 +5925,7 @@
       ],
       "name": "Garcy Site Chrome",
       "description": "Fixed stage chrome for an immersive single-screen site: wordmark top-left, frosted command bar with menu, ctrl/command K search and mail keys top-right, two-channel glass audio dock bottom-right, and a mono since-line with a motion pause toggle bottom-left.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -4658,11 +5934,34 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-command-bar",
-        "ui/garcy-glass-button"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "music.ts",
+          "source": "src/engine/scenes/music.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "chrome.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css",
+            "src/styles/menu.css",
+            "src/styles/contact-floppy.css"
+          ]
+        }
+      ],
       "tags": [
         "navigation",
         "header",
@@ -4674,15 +5973,38 @@
       ],
       "componentPath": "registry/sections/garcy-site-chrome/component.tsx",
       "previewPath": "registry/sections/garcy-site-chrome/preview.tsx",
-      "stylesPath": "registry/sections/garcy-site-chrome/styles.module.css",
       "extraFiles": [
         {
-          "name": "audio-dock.tsx",
-          "path": "registry/sections/garcy-site-chrome/audio-dock.tsx"
+          "name": "assets.ts",
+          "path": "registry/sections/garcy-site-chrome/assets.ts"
         },
         {
-          "name": "pulse-button.tsx",
-          "path": "registry/sections/garcy-site-chrome/pulse-button.tsx"
+          "name": "button-effects.ts",
+          "path": "registry/sections/garcy-site-chrome/button-effects.ts"
+        },
+        {
+          "name": "chrome.css",
+          "path": "registry/sections/garcy-site-chrome/chrome.css"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-site-chrome/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-site-chrome/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-site-chrome/dom.ts"
+        },
+        {
+          "name": "music.ts",
+          "path": "registry/sections/garcy-site-chrome/music.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-site-chrome/scope.ts"
         }
       ]
     },
@@ -4698,7 +6020,7 @@
       ],
       "name": "Garcy Studio Finale",
       "description": "Closing studio scene: muted manifesto copy ending in a white call line, a compact uppercase title with an italic accent word, a giant slowly rotating ring-text badge rising from the bottom, studio address and copyright, and a draggable strip of team portraits that resolve out of pixels with black name labels.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "editorial"
@@ -4707,11 +6029,36 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-pixel-headline",
-        "ui/garcy-project-tile"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "final.ts",
+          "source": "src/engine/scenes/final.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "pixel-text.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "final.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "about",
         "team",
@@ -4723,15 +6070,46 @@
       ],
       "componentPath": "registry/sections/garcy-studio-finale/component.tsx",
       "previewPath": "registry/sections/garcy-studio-finale/preview.tsx",
-      "stylesPath": "registry/sections/garcy-studio-finale/styles.module.css",
       "extraFiles": [
         {
-          "name": "mark.tsx",
-          "path": "registry/sections/garcy-studio-finale/mark.tsx"
+          "name": "assets.ts",
+          "path": "registry/sections/garcy-studio-finale/assets.ts"
         },
         {
-          "name": "pixel-cards.ts",
-          "path": "registry/sections/garcy-studio-finale/pixel-cards.ts"
+          "name": "card-effects.ts",
+          "path": "registry/sections/garcy-studio-finale/card-effects.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-studio-finale/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-studio-finale/defaults.css"
+        },
+        {
+          "name": "demo-gallery.ts",
+          "path": "registry/sections/garcy-studio-finale/demo-gallery.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-studio-finale/dom.ts"
+        },
+        {
+          "name": "final.css",
+          "path": "registry/sections/garcy-studio-finale/final.css"
+        },
+        {
+          "name": "final.ts",
+          "path": "registry/sections/garcy-studio-finale/final.ts"
+        },
+        {
+          "name": "pixel-text.ts",
+          "path": "registry/sections/garcy-studio-finale/pixel-text.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-studio-finale/scope.ts"
         }
       ]
     },
@@ -4744,8 +6122,8 @@
         "proof"
       ],
       "name": "Garcy Testimonial Rail",
-      "description": "Horizontal drag-to-scroll rail of portrait testimonial cards, mixing frosted quote cards and muted video cards, with inertia, arrow-key paging, a subtle parallax on the videos and a staggered sweep-in from the right.",
-      "styling": "css-modules",
+      "description": "Horizontal drag-to-scroll rail of portrait testimonial cards from the source approach scene, mixing frosted quote cards and muted looping video cards, with inertia, arrow-key paging, a subtle parallax on the videos, pixel hover on the play keys and a fullscreen player dialog.",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -4754,10 +6132,32 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-testimonial-card"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "story-carousel.ts",
+          "source": "src/engine/scenes/story-carousel.ts"
+        },
+        {
+          "file": "play-pixels.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "rail.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "testimonials",
         "carousel",
@@ -4768,11 +6168,50 @@
       ],
       "componentPath": "registry/sections/garcy-testimonial-rail/component.tsx",
       "previewPath": "registry/sections/garcy-testimonial-rail/preview.tsx",
-      "stylesPath": "registry/sections/garcy-testimonial-rail/styles.module.css",
       "extraFiles": [
         {
-          "name": "carousel.ts",
-          "path": "registry/sections/garcy-testimonial-rail/carousel.ts"
+          "name": "assets.ts",
+          "path": "registry/sections/garcy-testimonial-rail/assets.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-testimonial-rail/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-testimonial-rail/defaults.css"
+        },
+        {
+          "name": "demo-story.ts",
+          "path": "registry/sections/garcy-testimonial-rail/demo-story.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-testimonial-rail/dom.ts"
+        },
+        {
+          "name": "play-pixels.ts",
+          "path": "registry/sections/garcy-testimonial-rail/play-pixels.ts"
+        },
+        {
+          "name": "rail.css",
+          "path": "registry/sections/garcy-testimonial-rail/rail.css"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-testimonial-rail/scope.ts"
+        },
+        {
+          "name": "story-carousel.ts",
+          "path": "registry/sections/garcy-testimonial-rail/story-carousel.ts"
+        },
+        {
+          "name": "testimonial-card.tsx",
+          "path": "registry/sections/garcy-testimonial-rail/testimonial-card.tsx"
+        },
+        {
+          "name": "testimonial-videos.ts",
+          "path": "registry/sections/garcy-testimonial-rail/testimonial-videos.ts"
         }
       ]
     },
@@ -4787,7 +6226,7 @@
       ],
       "name": "Garcy Tornado Gallery",
       "description": "Pitch-black CSS 3D scene where project images fly up from below, assemble into a slowly rotating helix around a pixel-revealed headline, and respond to drag (yaw, tilt, pan), horizontal wheel and arrow keys, with an explore hint and a continue arrow that unlocks once the scene has formed.",
-      "styling": "css-modules",
+      "styling": "hybrid",
       "vibes": [
         "cinematic"
       ],
@@ -4795,11 +6234,32 @@
         "garcy-glass-noir"
       ],
       "dependencies": [],
-      "composes": [
-        "ui/garcy-pixel-headline",
-        "ui/garcy-continue-arrow"
-      ],
+      "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "moment.ts",
+          "source": "src/engine/scenes/moment.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "moment.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "gallery",
         "3d",
@@ -4811,11 +6271,38 @@
       ],
       "componentPath": "registry/sections/garcy-tornado-gallery/component.tsx",
       "previewPath": "registry/sections/garcy-tornado-gallery/preview.tsx",
-      "stylesPath": "registry/sections/garcy-tornado-gallery/styles.module.css",
       "extraFiles": [
         {
-          "name": "tornado.ts",
-          "path": "registry/sections/garcy-tornado-gallery/tornado.ts"
+          "name": "button-effects.ts",
+          "path": "registry/sections/garcy-tornado-gallery/button-effects.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/sections/garcy-tornado-gallery/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/sections/garcy-tornado-gallery/defaults.css"
+        },
+        {
+          "name": "demo-gallery.ts",
+          "path": "registry/sections/garcy-tornado-gallery/demo-gallery.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/sections/garcy-tornado-gallery/dom.ts"
+        },
+        {
+          "name": "moment.css",
+          "path": "registry/sections/garcy-tornado-gallery/moment.css"
+        },
+        {
+          "name": "moment.ts",
+          "path": "registry/sections/garcy-tornado-gallery/moment.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/sections/garcy-tornado-gallery/scope.ts"
         }
       ]
     },
@@ -4840,6 +6327,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "wordmark",
@@ -4878,6 +6366,7 @@
       ],
       "composes": [],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "manifesto",
         "about",
@@ -4913,6 +6402,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "quiz",
         "interactive",
@@ -4949,6 +6439,7 @@
       ],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "manifesto",
         "subscription",
@@ -4986,6 +6477,7 @@
         "ui/loco-shuffle-text"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "header",
         "navbar",
@@ -5026,6 +6518,7 @@
         "ui/loco-newsletter-overlay"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "contact",
@@ -5075,6 +6568,7 @@
         "ui/loco-shop-tile"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "directory",
         "articles",
@@ -5113,6 +6607,7 @@
         "ui/loco-shuffle-text"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "showcase",
         "portfolio",
@@ -5150,6 +6645,7 @@
         "ui/loco-shuffle-text"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "video",
@@ -5188,6 +6684,7 @@
         "ui/loco-ruled-button"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "about",
         "manifesto",
@@ -5231,6 +6728,7 @@
         "ui/loco-ruled-button"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "spotlight",
         "awards",
@@ -5275,6 +6773,7 @@
         "ui/loco-ruled-button"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "work",
         "portfolio",
@@ -5319,6 +6818,7 @@
       ],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "minimal",
@@ -5352,6 +6852,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "header",
         "navigation",
@@ -5390,6 +6891,7 @@
         "ui/rolling-cta-button"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "prefooter",
         "newsletter",
@@ -5426,6 +6928,7 @@
         "ui/notched-button"
       ],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "stats",
         "numbers",
@@ -5465,6 +6968,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "orbital",
         "wheel",
@@ -5513,6 +7017,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "image",
         "parallax",
@@ -5550,6 +7055,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "editorial",
@@ -5585,6 +7091,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "editorial",
@@ -5621,6 +7128,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "outro",
         "cover",
@@ -5658,6 +7166,7 @@
         "ui/orchard-fruit-stage"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "loader",
         "intro",
@@ -5695,6 +7204,7 @@
         "ui/orchard-fruit-stage"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "404",
         "error",
@@ -5730,6 +7240,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "scroll",
         "pin",
@@ -5772,6 +7283,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "contact",
         "physics",
@@ -5819,6 +7331,7 @@
         "ui/orchard-spinning-jar"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "flight",
         "transition",
@@ -5854,6 +7367,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "3d",
@@ -5911,6 +7425,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "legal",
         "privacy",
@@ -5950,6 +7465,7 @@
         "ui/orchard-jar-slide-card"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "poster",
         "parallax",
@@ -5984,6 +7500,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "gallery",
         "slider",
@@ -6032,6 +7549,7 @@
         "ui/orchard-spinning-jar"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "product",
@@ -6066,6 +7584,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "product",
         "details",
@@ -6104,6 +7623,7 @@
         "ui/orchard-jar-slide-card"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "showcase",
         "products",
@@ -6144,6 +7664,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "table",
         "ledger",
@@ -6178,6 +7699,7 @@
         "ui/orchard-jar-slide-card"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "products",
         "slider",
@@ -6221,6 +7743,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "intro",
         "statement",
@@ -6257,6 +7780,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "table",
         "ledger",
@@ -6294,6 +7818,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "cards",
         "stacked",
@@ -6335,6 +7860,7 @@
         "ui/orchard-rolling-toggle"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "navbar",
         "header",
@@ -6385,6 +7911,7 @@
       ],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "vision",
         "parallax",
@@ -6432,6 +7959,7 @@
         "ui/rolling-cta-button"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "carousel",
         "swiper",
@@ -6473,6 +8001,7 @@
         "ui/rolling-cta-button"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "banner",
         "cta",
@@ -6508,6 +8037,7 @@
       ],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "stats",
         "physics",
@@ -6557,6 +8087,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "program",
         "tiles",
@@ -6594,6 +8125,7 @@
         "ui/mono-underline-link"
       ],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "case-study",
         "gallery",
@@ -6629,6 +8161,7 @@
       ],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "footer",
         "waitlist",
@@ -6691,6 +8224,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "navbar",
         "sidebar",
@@ -6732,6 +8266,7 @@
       ],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "webgl",
@@ -6794,6 +8329,7 @@
         "ui/rolling-cta-button"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "navbar",
         "header",
@@ -6842,6 +8378,7 @@
       ],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "stat",
         "metrics",
@@ -6877,6 +8414,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "editorial",
         "showcase",
@@ -6921,6 +8459,7 @@
         "ui/mono-line-reveal"
       ],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "gallery",
         "hover",
@@ -6954,6 +8493,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "marquee",
         "ticker",
@@ -6994,6 +8534,7 @@
         "ui/trip-search-bar"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "parallax",
@@ -7032,6 +8573,7 @@
       ],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "hero",
         "waitlist",
@@ -7066,6 +8608,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "template",
         "layout",
@@ -7097,6 +8640,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "template",
         "layout",
@@ -7128,6 +8672,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "template",
         "layout",
@@ -7159,6 +8704,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "template",
         "shell",
@@ -7190,6 +8736,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "template",
         "layout",
@@ -7209,8 +8756,8 @@
       "category": "layout",
       "roles": [],
       "name": "Garcy Stage Shell",
-      "description": "Layout shell for an immersive studio site: a 4px paper bezel around one fixed, rounded, clipped near-black stage where full-screen scenes stack, a chrome layer over every scene, an overlay slot for dialogs outside the clip, a skip link, and a scroll mode where the rounded surface grows with long pages.",
-      "styling": "css-modules",
+      "description": "Layout shell for an immersive studio site: a 4px paper bezel around one fixed, rounded, clipped near-black stage where full-screen scenes stack, a soft cursor spotlight layer, a chrome slot drawn over every scene and an overlay slot for dialogs.",
+      "styling": "hybrid",
       "vibes": [
         "cinematic",
         "minimal"
@@ -7221,6 +8768,25 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "spotlight.ts",
+          "source": "src/engine/entry/atmosphere.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "stage.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css"
+          ]
+        }
+      ],
       "tags": [
         "template",
         "layout",
@@ -7231,11 +8797,26 @@
       ],
       "componentPath": "registry/templates/garcy-stage-shell/component.tsx",
       "previewPath": "registry/templates/garcy-stage-shell/preview.tsx",
-      "stylesPath": "registry/templates/garcy-stage-shell/styles.module.css",
       "extraFiles": [
+        {
+          "name": "defaults.css",
+          "path": "registry/templates/garcy-stage-shell/defaults.css"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/templates/garcy-stage-shell/dom.ts"
+        },
+        {
+          "name": "scope.ts",
+          "path": "registry/templates/garcy-stage-shell/scope.ts"
+        },
         {
           "name": "spotlight.ts",
           "path": "registry/templates/garcy-stage-shell/spotlight.ts"
+        },
+        {
+          "name": "stage.css",
+          "path": "registry/templates/garcy-stage-shell/stage.css"
         }
       ]
     },
@@ -7258,6 +8839,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "template",
         "layout",
@@ -7291,6 +8873,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "template",
         "shell",
@@ -7322,6 +8905,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "template",
         "layout",
@@ -7352,6 +8936,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "template",
         "layout",
@@ -7384,6 +8969,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "template",
         "layout",
@@ -7418,6 +9004,7 @@
       "dependencies": [],
       "composes": [],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "template",
         "layout",
@@ -7470,6 +9057,7 @@
         "sections/bookclub-wave-footer"
       ],
       "sourceRef": "ecommerce-d2c/aardvark-book-club",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -7524,6 +9112,7 @@
         "ui/era-book-call-modal"
       ],
       "sourceRef": "property-hospitality/era-residence-nextjs",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -7573,6 +9162,7 @@
         "ui/festival-section-divider"
       ],
       "sourceRef": "education-event/kikkfestival-be-nextjs",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -7627,6 +9217,7 @@
         "sections/fhouse-footer"
       ],
       "sourceRef": "company-profile/foundation-house-nextjs",
+      "copiedFrom": [],
       "tags": [
         "page",
         "landing",
@@ -7653,8 +9244,8 @@
       "category": "agency",
       "roles": [],
       "name": "Garcy Studio Demo Page",
-      "description": "Single-screen design studio site that plays like a sequence of scenes: dithered intro loader, arriving message notifications over a reel, 3D tornado of work, barrel-warped project dome whose tiles zoom into scrolling case pages, scroll-staged manifesto with logos and testimonials, and a studio finale, with frosted chrome, Ctrl/Command+K search palette, contact window and hash deep links.",
-      "styling": "css-modules",
+      "description": "Single-screen design studio site that plays like a sequence of scenes, driven by the source orchestrator: dithered intro loader, arriving message notifications over a reel, 3D tornado of work, barrel-warped project dome whose tiles zoom into scrolling case pages, scroll-staged manifesto with logos and testimonials, and a studio finale, with frosted chrome, Ctrl/Command+K search, contact window and hash deep links (#work, #studio, #case/<slug>).",
+      "styling": "hybrid",
       "vibes": [
         "cinematic"
       ],
@@ -7666,21 +9257,139 @@
       ],
       "composes": [
         "templates/garcy-stage-shell",
-        "sections/garcy-site-chrome",
         "sections/garcy-intro-loader",
-        "sections/garcy-notification-stack",
         "sections/garcy-tornado-gallery",
-        "sections/garcy-project-dome",
-        "sections/garcy-approach-story",
-        "sections/garcy-studio-finale",
         "sections/garcy-case-hero",
         "sections/garcy-case-blocks",
-        "sections/garcy-client-logo-wall",
-        "sections/garcy-testimonial-rail",
-        "ui/garcy-command-palette",
-        "ui/garcy-contact-window"
+        "sections/garcy-approach-story",
+        "sections/garcy-project-dome",
+        "sections/garcy-studio-finale",
+        "sections/garcy-notification-stack",
+        "sections/garcy-site-chrome"
       ],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
+      "copiedFrom": [
+        {
+          "file": "app.ts",
+          "source": "src/engine/app.ts"
+        },
+        {
+          "file": "scene-input.ts",
+          "source": "src/engine/scene-input.ts"
+        },
+        {
+          "file": "notification-sound.ts",
+          "source": "src/engine/notification-sound.ts"
+        },
+        {
+          "file": "opening.ts",
+          "source": "src/engine/opening.ts"
+        },
+        {
+          "file": "dom.ts",
+          "source": "src/engine/dom.ts"
+        },
+        {
+          "file": "button-effects.ts",
+          "source": "src/engine/effects/button-effects.ts"
+        },
+        {
+          "file": "card-effects.ts",
+          "source": "src/engine/effects/card-effects.ts"
+        },
+        {
+          "file": "pixel-text.ts",
+          "source": "src/engine/effects/pixel-text.ts"
+        },
+        {
+          "file": "atmosphere.ts",
+          "source": "src/engine/entry/atmosphere.ts"
+        },
+        {
+          "file": "dither.ts",
+          "source": "src/engine/entry/dither.ts"
+        },
+        {
+          "file": "entry-background.ts",
+          "source": "src/engine/entry/entry-background.ts"
+        },
+        {
+          "file": "logo-animation.ts",
+          "source": "src/engine/entry/logo-animation.ts"
+        },
+        {
+          "file": "studio-menu.ts",
+          "source": "src/engine/menu/studio-menu.ts"
+        },
+        {
+          "file": "menu-search.ts",
+          "source": "src/engine/menu/menu-search.ts"
+        },
+        {
+          "file": "menu-effects.ts",
+          "source": "src/engine/menu/menu-effects.ts"
+        },
+        {
+          "file": "floppy.ts",
+          "source": "src/engine/menu/floppy.ts"
+        },
+        {
+          "file": "contact.ts",
+          "source": "src/engine/menu/contact.ts"
+        },
+        {
+          "file": "dome.ts",
+          "source": "src/engine/scenes/dome.ts"
+        },
+        {
+          "file": "dome-math.ts",
+          "source": "src/engine/scenes/dome-math.ts"
+        },
+        {
+          "file": "final.ts",
+          "source": "src/engine/scenes/final.ts"
+        },
+        {
+          "file": "moment.ts",
+          "source": "src/engine/scenes/moment.ts"
+        },
+        {
+          "file": "music.ts",
+          "source": "src/engine/scenes/music.ts"
+        },
+        {
+          "file": "project-pages.ts",
+          "source": "src/engine/scenes/project-pages.ts"
+        },
+        {
+          "file": "scene-effects.ts",
+          "source": "src/engine/scenes/scene-effects.ts"
+        },
+        {
+          "file": "story.ts",
+          "source": "src/engine/scenes/story.ts"
+        },
+        {
+          "file": "story-carousel.ts",
+          "source": "src/engine/scenes/story-carousel.ts"
+        },
+        {
+          "file": "types.ts",
+          "source": "src/data/types.ts"
+        },
+        {
+          "file": "menu.css",
+          "source": [
+            "src/styles/tokens.css",
+            "src/styles/opening.css",
+            "src/styles/moment-story.css",
+            "src/styles/projects-final.css",
+            "src/styles/case.css",
+            "src/styles/menu.css",
+            "src/styles/contact-floppy.css"
+          ]
+        }
+      ],
       "tags": [
         "page",
         "demo",
@@ -7692,31 +9401,174 @@
       ],
       "componentPath": "registry/pages/garcy-studio-demo-page/component.tsx",
       "previewPath": "registry/pages/garcy-studio-demo-page/preview.tsx",
-      "stylesPath": "registry/pages/garcy-studio-demo-page/styles.module.css",
       "extraFiles": [
         {
-          "name": "case-scene.tsx",
-          "path": "registry/pages/garcy-studio-demo-page/case-scene.tsx"
+          "name": "app.ts",
+          "path": "registry/pages/garcy-studio-demo-page/app.ts"
+        },
+        {
+          "name": "assets.ts",
+          "path": "registry/pages/garcy-studio-demo-page/assets.ts"
+        },
+        {
+          "name": "atmosphere.ts",
+          "path": "registry/pages/garcy-studio-demo-page/atmosphere.ts"
+        },
+        {
+          "name": "button-effects.ts",
+          "path": "registry/pages/garcy-studio-demo-page/button-effects.ts"
+        },
+        {
+          "name": "card-effects.ts",
+          "path": "registry/pages/garcy-studio-demo-page/card-effects.ts"
+        },
+        {
+          "name": "configure.ts",
+          "path": "registry/pages/garcy-studio-demo-page/configure.ts"
+        },
+        {
+          "name": "contact-steps.ts",
+          "path": "registry/pages/garcy-studio-demo-page/contact-steps.ts"
+        },
+        {
+          "name": "contact.ts",
+          "path": "registry/pages/garcy-studio-demo-page/contact.ts"
+        },
+        {
+          "name": "content.ts",
+          "path": "registry/pages/garcy-studio-demo-page/content.ts"
+        },
+        {
+          "name": "defaults.css",
+          "path": "registry/pages/garcy-studio-demo-page/defaults.css"
         },
         {
           "name": "demo-cases.ts",
           "path": "registry/pages/garcy-studio-demo-page/demo-cases.ts"
         },
         {
-          "name": "demo-data.ts",
-          "path": "registry/pages/garcy-studio-demo-page/demo-data.ts"
+          "name": "demo-gallery.ts",
+          "path": "registry/pages/garcy-studio-demo-page/demo-gallery.ts"
         },
         {
-          "name": "demo-media.ts",
-          "path": "registry/pages/garcy-studio-demo-page/demo-media.ts"
+          "name": "demo-messages.ts",
+          "path": "registry/pages/garcy-studio-demo-page/demo-messages.ts"
+        },
+        {
+          "name": "demo-story.ts",
+          "path": "registry/pages/garcy-studio-demo-page/demo-story.ts"
+        },
+        {
+          "name": "dither.ts",
+          "path": "registry/pages/garcy-studio-demo-page/dither.ts"
+        },
+        {
+          "name": "dom.ts",
+          "path": "registry/pages/garcy-studio-demo-page/dom.ts"
+        },
+        {
+          "name": "dome-math.ts",
+          "path": "registry/pages/garcy-studio-demo-page/dome-math.ts"
+        },
+        {
+          "name": "dome.ts",
+          "path": "registry/pages/garcy-studio-demo-page/dome.ts"
+        },
+        {
+          "name": "entry-background.ts",
+          "path": "registry/pages/garcy-studio-demo-page/entry-background.ts"
+        },
+        {
+          "name": "final.ts",
+          "path": "registry/pages/garcy-studio-demo-page/final.ts"
+        },
+        {
+          "name": "floppy.ts",
+          "path": "registry/pages/garcy-studio-demo-page/floppy.ts"
+        },
+        {
+          "name": "logo-animation.ts",
+          "path": "registry/pages/garcy-studio-demo-page/logo-animation.ts"
+        },
+        {
+          "name": "menu-effects.ts",
+          "path": "registry/pages/garcy-studio-demo-page/menu-effects.ts"
+        },
+        {
+          "name": "menu-markup.ts",
+          "path": "registry/pages/garcy-studio-demo-page/menu-markup.ts"
+        },
+        {
+          "name": "menu-search.ts",
+          "path": "registry/pages/garcy-studio-demo-page/menu-search.ts"
+        },
+        {
+          "name": "menu.css",
+          "path": "registry/pages/garcy-studio-demo-page/menu.css"
+        },
+        {
+          "name": "moment.ts",
+          "path": "registry/pages/garcy-studio-demo-page/moment.ts"
+        },
+        {
+          "name": "music.ts",
+          "path": "registry/pages/garcy-studio-demo-page/music.ts"
+        },
+        {
+          "name": "notification-sound.ts",
+          "path": "registry/pages/garcy-studio-demo-page/notification-sound.ts"
+        },
+        {
+          "name": "opening.ts",
+          "path": "registry/pages/garcy-studio-demo-page/opening.ts"
+        },
+        {
+          "name": "pixel-text.ts",
+          "path": "registry/pages/garcy-studio-demo-page/pixel-text.ts"
+        },
+        {
+          "name": "project-pages.ts",
+          "path": "registry/pages/garcy-studio-demo-page/project-pages.ts"
+        },
+        {
+          "name": "routes.ts",
+          "path": "registry/pages/garcy-studio-demo-page/routes.ts"
+        },
+        {
+          "name": "scene-effects.ts",
+          "path": "registry/pages/garcy-studio-demo-page/scene-effects.ts"
         },
         {
           "name": "scene-input.ts",
           "path": "registry/pages/garcy-studio-demo-page/scene-input.ts"
         },
         {
-          "name": "scene-view.tsx",
-          "path": "registry/pages/garcy-studio-demo-page/scene-view.tsx"
+          "name": "scope.ts",
+          "path": "registry/pages/garcy-studio-demo-page/scope.ts"
+        },
+        {
+          "name": "story-carousel.ts",
+          "path": "registry/pages/garcy-studio-demo-page/story-carousel.ts"
+        },
+        {
+          "name": "story.ts",
+          "path": "registry/pages/garcy-studio-demo-page/story.ts"
+        },
+        {
+          "name": "studio-menu.ts",
+          "path": "registry/pages/garcy-studio-demo-page/studio-menu.ts"
+        },
+        {
+          "name": "studio.ts",
+          "path": "registry/pages/garcy-studio-demo-page/studio.ts"
+        },
+        {
+          "name": "testimonial-videos.ts",
+          "path": "registry/pages/garcy-studio-demo-page/testimonial-videos.ts"
+        },
+        {
+          "name": "types.ts",
+          "path": "registry/pages/garcy-studio-demo-page/types.ts"
         }
       ]
     },
@@ -7750,6 +9602,7 @@
         "sections/rays-waitlist-footer"
       ],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -7797,6 +9650,7 @@
         "sections/loco-editorial-footer"
       ],
       "sourceRef": "agency-portfolio/locomotive-ca-nextjs",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -7842,6 +9696,7 @@
         "sections/giant-wordmark-footer"
       ],
       "sourceRef": "agency-portfolio/obys-agency-nextjs",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -7895,6 +9750,7 @@
         "sections/orchard-editorial-footer"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -7946,6 +9802,7 @@
         "ui/orchard-floating-pill-nav"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -7995,6 +9852,7 @@
         "sections/orchard-editorial-footer"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -8044,6 +9902,7 @@
         "ui/orchard-floating-pill-nav"
       ],
       "sourceRef": "fnb-bakery/agrumea-farm",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -8095,6 +9954,7 @@
         "ui/slide-over-drawer"
       ],
       "sourceRef": "coffee-shop/escape-cafe-nextjs",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -8149,6 +10009,7 @@
         "ui/trip-search-bar"
       ],
       "sourceRef": "travel-services/tours-chanteclerc-nextjs",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",
@@ -8193,6 +10054,7 @@
         "sections/minimal-saas-footer"
       ],
       "sourceRef": "saas-app/grail-next",
+      "copiedFrom": [],
       "tags": [
         "page",
         "demo",

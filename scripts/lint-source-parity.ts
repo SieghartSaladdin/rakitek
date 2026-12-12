@@ -39,9 +39,14 @@ export function normaliseLine(raw: string): string {
   let s = raw.trim();
   s = s.replace(/'/g, '"');
   s = s.replace(/\b(from|import|require)\s*\(?\s*"[^"]*"/g, "$1 IMP");
-  s = s.replace(/"[^"]*(\/|\.(jpe?g|png|webp|avif|gif|svg|mp4|webm|mp3|json|woff2?|ttf|otf))[^"]*"/gi, "URL");
+  // One quoted string at a time, so a path check never spans two strings on a minified line.
+  s = s.replace(/"[^"]*"/g, (str) => (/\/|\.(jpe?g|png|webp|avif|gif|svg|mp4|webm|mp3|json|woff2?|ttf|otf)\b/i.test(str) ? "URL" : str));
   s = s.replace(/url\([^)]*\)/gi, "URL");
   s = s.replace(/font-family\s*:[^;]*/gi, "font-family:F");
+  // Font families (source names or --rk-font-* tokens) inside `font:` shorthands and custom properties.
+  const family = String.raw`(?:"[^"]*"|var\(--rk-font-[a-z]+\))(?:\s*,\s*(?:"[^"]*"|[\w-]+))*`;
+  s = s.replace(new RegExp(String.raw`(\bfont:[^;{}"]*?)` + family, "g"), "$1F");
+  s = s.replace(new RegExp(String.raw`(--[\w-]+:\s*)` + family, "g"), "$1F");
   s = s.replace(/[\w$.]+\.(querySelector(?:All)?|getElementById|addEventListener|removeEventListener)\(/g, "X.$1(");
   for (let i = 0; i < 4; i += 1) {
     s = s.replace(/var\(--[\w-]+(,[^()]*)?\)/g, "T");

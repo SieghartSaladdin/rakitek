@@ -1,168 +1,62 @@
 "use client";
 
-import { createElement, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { pixelReveal } from "./raster";
-import styles from "./styles.module.css";
-
-export { pixelRevealWords, type PixelWordsOptions } from "./words";
-
-export type GarcyHeadlineLine = string | { before?: string; insert: string; after?: string };
+import { useRef } from "react";
+import { reducedMotion } from "./dom";
+import { createHeadline } from "./headline";
+import { useEngine } from "./scope";
+import "./defaults.css";
+import "./headline.css";
 
 export interface GarcyPixelHeadlineProps {
-  /** Each entry is one line; an object line drops an italic serif word in between its parts. */
-  lines: GarcyHeadlineLine[];
-  as?: "h1" | "h2" | "h3" | "p";
-  id?: string;
-  /** Box width; lines centre inside it. */
-  width?: number | string;
-  /** Max width of the italic insert once it slides in. */
-  insertWidth?: number;
-  /** When to run the pixel reveal: on mount, when scrolled into view, or never (static text). */
-  reveal?: "mount" | "visible" | "none";
+  /** First line, then the italic word that flips in before the rest of the second line. */
+  first?: string;
+  insert?: string;
+  last?: string;
+  /** Wait before the reveal (the source starts it 1300 ms after the tornado takes off). */
   delayMs?: number;
-  durationMs?: number;
-  /** Pause between the words appearing and the italic insert sliding in. */
-  holdMs?: number;
-  /** Hovering hides the insert; leaving replays the reveal. */
-  replayOnHover?: boolean;
-  /** flip: the insert widens and flips up together; unfold: the gap opens first, the word flips in `unfoldDelayMs` later. */
-  insertMotion?: "flip" | "unfold";
-  unfoldDelayMs?: number;
-  /** Called `completeDelayMs` after the insert has landed (or after the words, without an insert). */
+  /** Height of the positioned box the headline is centred in. */
+  height?: number | string;
+  /** Pixel reveal, hold, flip-in and hover replay from the source engine. */
+  engine?: boolean;
   onComplete?: () => void;
-  completeDelayMs?: number;
-  ariaLabel?: string;
-  className?: string;
 }
 
-type Phase = "idle" | "pixels" | "text" | "space" | "insert";
-const PHASE_CLASS: Record<Phase, string> = { idle: "phaseIdle", pixels: "phasePixels", text: "phaseText", space: "phaseSpace", insert: "phaseInsert" };
-const flat = (line: GarcyHeadlineLine) => (typeof line === "string" ? line : [line.before, line.insert, line.after].filter(Boolean).join(" "));
-
-export function GarcyPixelHeadline({
-  lines,
-  as = "h2",
-  id,
-  width = 230,
-  insertWidth = 34,
-  reveal = "visible",
-  delayMs = 0,
-  durationMs = 1900,
-  holdMs = 1500,
-  replayOnHover = true,
-  insertMotion = "flip",
-  unfoldDelayMs = 250,
-  onComplete,
-  completeDelayMs = 850,
-  ariaLabel,
-  className,
-}: GarcyPixelHeadlineProps) {
-  const rootRef = useRef<HTMLElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const runRef = useRef(0);
-  const [phase, setPhase] = useState<Phase>(reveal === "none" ? "insert" : "idle");
-  const hasInsert = lines.some((line) => typeof line !== "string");
-  const completeRef = useRef(onComplete);
-  completeRef.current = onComplete;
-
-  const run = useCallback(async () => {
-    const root = rootRef.current;
-    const canvas = canvasRef.current;
-    const id = ++runRef.current;
-    const live = () => id === runRef.current;
-    const later = (fn: () => void, ms: number) => window.setTimeout(() => live() && fn(), ms);
-    if (!root || !canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPhase("insert");
-      completeRef.current?.();
+/** Compact uppercase headline that rasterises its own words, reveals them through 8, 4 and 2 px noise cells and flips an italic word in. */
+function GarcyPixelHeadlineMarkup({ first = "We design", insert = "for", last = "that moment.", delayMs = 1300, height = 240, engine = true, onComplete }: GarcyPixelHeadlineProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const done = useRef(onComplete);
+  done.current = onComplete;
+  useEngine(ref, (root) => {
+    if (!engine) {
+      root.classList.add("text-ready", "for-ready");
       return;
     }
-    setPhase("pixels");
-    await document.fonts.ready;
-    await pixelReveal(root, canvas, durationMs, () => !live());
-    if (!live()) return;
-    setPhase("text");
-    if (!hasInsert) return void later(() => completeRef.current?.(), completeDelayMs);
-    later(() => {
-      if (insertMotion === "flip") setPhase("insert");
-      else {
-        setPhase("space");
-        later(() => setPhase("insert"), unfoldDelayMs);
-      }
-      later(() => completeRef.current?.(), (insertMotion === "flip" ? 0 : unfoldDelayMs) + completeDelayMs);
-    }, holdMs);
-  }, [durationMs, holdMs, hasInsert, insertMotion, unfoldDelayMs, completeDelayMs]);
-
-  useEffect(() => {
-    if (reveal === "none") return;
-    let timer = 0;
-    const go = () => {
-      timer = window.setTimeout(() => void run(), delayMs);
-    };
-    if (reveal === "mount") go();
-    const root = rootRef.current;
-    let observer: IntersectionObserver | undefined;
-    if (reveal === "visible" && root) {
-      observer = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          observer?.disconnect();
-          go();
-        }
-      });
-      observer.observe(root);
-    }
-    return () => {
-      runRef.current++;
-      window.clearTimeout(timer);
-      observer?.disconnect();
-    };
-  }, [reveal, delayMs, run]);
-
-  const onEnter = (e: React.PointerEvent) => {
-    if (!replayOnHover || e.pointerType !== "mouse" || (phase !== "insert" && phase !== "space") || !hasInsert) return;
-    runRef.current++;
-    setPhase("text");
-  };
-  const onLeave = (e: React.PointerEvent) => {
-    if (!replayOnHover || e.pointerType !== "mouse" || phase !== "text" || !hasInsert) return;
-    void run();
-  };
-
-  const style = { "--headline-width": typeof width === "number" ? `${width}px` : width, "--insert-width": `${insertWidth}px` } as CSSProperties;
-  return createElement(
-    as,
-    {
-      ref: (node: HTMLElement | null) => {
-        rootRef.current = node;
-      },
-      id,
-      className: [styles.title, styles[PHASE_CLASS[phase]], insertMotion === "unfold" ? styles.unfold : "", className ?? ""].filter(Boolean).join(" "),
-      style,
-      "aria-label": ariaLabel ?? lines.map(flat).join(" "),
-      onPointerEnter: onEnter,
-      onPointerLeave: onLeave,
-    },
-    <span className={styles.words} aria-hidden="true">
-      {lines.map((line, i) =>
-        typeof line === "string" ? (
-          <span key={i} className={styles.line} data-part="">
-            {line}
+    const headline = createHeadline(root, reducedMotion(), () => done.current?.());
+    const timer = window.setTimeout(headline.reveal, reducedMotion().matches ? 0 : delayMs);
+    return () => { window.clearTimeout(timer); headline.stop(); };
+  });
+  return (
+    <div ref={ref} style={{ position: "relative", height }}>
+      <h2 className="moment-title" aria-label={`${first} ${insert} ${last}`}>
+        <span className="moment-words" aria-hidden="true">
+          <span>{first}</span>
+          <span className="moment-line">
+            <em>{insert}</em>
+            <span>{last}</span>
           </span>
-        ) : (
-          <span key={i} className={`${styles.line} ${styles.insertLine} ${line.before ? styles.afterBefore : ""}`}>
-            {line.before && <span data-part="">{line.before}</span>}
-            <em className={styles.insert} data-insert="">
-              {line.insert}
-            </em>
-            {line.after && (
-              <span className={styles.after} data-part="">
-                {line.after}
-              </span>
-            )}
-          </span>
-        ),
-      )}
-    </span>,
-    <canvas ref={canvasRef} className={styles.pixels} aria-hidden="true" />,
+        </span>
+        <canvas className="headline-pixels" aria-hidden="true" />
+      </h2>
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyPixelHeadline(props: GarcyPixelHeadlineProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyPixelHeadlineMarkup {...props} />
+    </div>
   );
 }
 

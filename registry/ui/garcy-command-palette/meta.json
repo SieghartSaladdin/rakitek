@@ -5,11 +5,70 @@
   "category": "modal",
   "name": "Garcy Command Palette",
   "description": "Ctrl/Command+K search dialog: a joined frosted glass window with typed-in placeholder, filter chips, keyboard-driven result list with a gliding selection glow and Enter keycap, TV-interference open, an esc keycap close, and a 3D floppy disk below that pixel-dissolves while typing.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "minimal"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "minimal"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
-  "composes": ["ui/garcy-floppy-disk", "ui/garcy-keycap-button", "ui/garcy-project-tile"],
+  "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["modal", "command-palette", "search", "command-k", "glass", "keyboard", "organism"]
+  "copiedFrom": [
+    {
+      "file": "studio-menu.ts",
+      "source": "src/engine/menu/studio-menu.ts"
+    },
+    {
+      "file": "menu-search.ts",
+      "source": "src/engine/menu/menu-search.ts"
+    },
+    {
+      "file": "menu-effects.ts",
+      "source": "src/engine/menu/menu-effects.ts"
+    },
+    {
+      "file": "floppy.ts",
+      "source": "src/engine/menu/floppy.ts"
+    },
+    {
+      "file": "contact.ts",
+      "source": "src/engine/menu/contact.ts"
+    },
+    {
+      "file": "card-effects.ts",
+      "source": "src/engine/effects/card-effects.ts"
+    },
+    {
+      "file": "button-effects.ts",
+      "source": "src/engine/effects/button-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "menu.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/moment-story.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css",
+        "src/styles/menu.css",
+        "src/styles/contact-floppy.css"
+      ]
+    }
+  ],
+  "tags": [
+    "modal",
+    "command-palette",
+    "search",
+    "command-k",
+    "glass",
+    "keyboard",
+    "organism"
+  ]
 }

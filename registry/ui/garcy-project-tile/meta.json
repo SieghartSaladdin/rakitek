@@ -4,12 +4,54 @@
   "level": "molecule",
   "category": "card",
   "name": "Garcy Project Tile",
-  "description": "Full-bleed 458:498 portfolio tile with a darkening gradient, project name in tight grotesk and stacked mono service tags aligned bottom-right; flat rail variant or scale-aware dome variant for warped galleries.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "editorial"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "description": "Rail of full-bleed 458:498 portfolio tiles from the source service page: darkening gradient, project name in tight grotesk and stacked mono service tags, each tile pixel-resolving and rising in on scroll and nudged by cursor inertia, with drag-to-scroll.",
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "editorial"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
   "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["card", "project", "portfolio", "gallery", "image", "molecule"]
+  "copiedFrom": [
+    {
+      "file": "service-page.ts",
+      "source": "src/engine/service-page.ts"
+    },
+    {
+      "file": "card-effects.ts",
+      "source": "src/engine/effects/card-effects.ts"
+    },
+    {
+      "file": "pixel-text.ts",
+      "source": "src/engine/effects/pixel-text.ts"
+    },
+    {
+      "file": "button-effects.ts",
+      "source": "src/engine/effects/button-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "projects.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/projects-final.css",
+        "src/styles/service.css"
+      ]
+    }
+  ],
+  "tags": [
+    "card",
+    "project",
+    "portfolio",
+    "gallery",
+    "image",
+    "molecule"
+  ]
 }

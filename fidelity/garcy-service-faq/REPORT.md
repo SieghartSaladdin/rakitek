@@ -1,17 +1,28 @@
 # Fidelity Report: garcy-service-faq
 
 - **Kind / Level:** `section` / `organism`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-service-faq`
-- **Original state measured:** /best-branding/ (`.service-faq`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-service-faq?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/best-branding/` scrolled to the FAQ. The item now holds the whole source ServiceDetails block (process, testimonials, FAQ, closing, related links), because the FAQ is one part of that module.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `service-page.ts` <- `src/engine/service-page.ts`
+- `card-effects.ts` <- `src/engine/effects/card-effects.ts`
+- `pixel-text.ts` <- `src/engine/effects/pixel-text.ts`
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `details.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/moment-story.css` + `src/styles/projects-final.css` + `src/styles/menu.css` + `src/styles/case.css` + `src/styles/service.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 4 | **0** | 19 |
-| 1024x768 | 4 | **0** | 19 |
+| 1920x980 | 10 | **0** | 2 |
+| 1024x768 | 10 | **0** | 2 |
 
 ## Screenshot berdampingan
 
@@ -22,7 +33,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- x/y: the preview places the component in the showcase stage, not at its spot in the original scene (position is not part of the component).
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
-- borderTop/borderBottom: 0px borders inherit the token text colour.
+- text: neutral sample copy instead of the source's brand copy.

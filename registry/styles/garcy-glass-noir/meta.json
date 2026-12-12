@@ -10,11 +10,48 @@
     "mono": "'Geist Mono', 'SFMono-Regular', Consolas, monospace",
     "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap"
   },
+  "originalFonts": [
+    {
+      "family": "Restart Soft",
+      "role": "display",
+      "license": "commercial",
+      "substitute": "Figtree"
+    },
+    {
+      "family": "Restart Soft",
+      "role": "body",
+      "license": "commercial",
+      "substitute": "Figtree"
+    },
+    {
+      "family": "ABC Diatype Mono",
+      "role": "mono",
+      "license": "commercial",
+      "foundry": "Dinamo",
+      "substitute": "Geist Mono"
+    },
+    {
+      "family": "Perfectly Nineties",
+      "role": "accent",
+      "license": "commercial",
+      "foundry": "Ellen Luff",
+      "substitute": "Newsreader"
+    }
+  ],
   "palettePreview": {
     "bg": "#080808",
     "surface": "#1C1C1C",
     "fg": "#FFFFFF",
     "accent": "#F3FF47"
   },
-  "tags": ["dark", "glass", "agency", "studio", "portfolio", "cinematic", "pixel", "acid-yellow"]
+  "tags": [
+    "dark",
+    "glass",
+    "agency",
+    "studio",
+    "portfolio",
+    "cinematic",
+    "pixel",
+    "acid-yellow"
+  ]
 }

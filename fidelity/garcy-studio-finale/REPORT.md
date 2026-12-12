@@ -1,17 +1,27 @@
 # Fidelity Report: garcy-studio-finale
 
 - **Kind / Level:** `section` / `organism`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-studio-finale`
-- **Original state measured:** /studio/ (`.final-scene`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-studio-finale?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/studio/`: finale after copy, title, mark and team cards arrived.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `final.ts` <- `src/engine/scenes/final.ts`
+- `card-effects.ts` <- `src/engine/effects/card-effects.ts`
+- `pixel-text.ts` <- `src/engine/effects/pixel-text.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `final.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/moment-story.css` + `src/styles/projects-final.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 12 | **0** | 27 |
-| 1024x768 | 12 | **0** | 27 |
+| 1920x980 | 12 | **0** | 9 |
+| 1024x768 | 12 | **0** | 9 |
 
 ## Screenshot berdampingan
 
@@ -22,8 +32,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- width: text width follows the substitute font.
-- x/y: the preview places the component in the showcase stage, not at its spot in the original scene (position is not part of the component).
-- text: white-label sample copy instead of the original brand copy.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
+- text: neutral sample copy instead of the source's brand copy.
