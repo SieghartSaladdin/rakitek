@@ -1,69 +1,86 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { GarcyTestimonialCard, type GarcyTestimonialCardProps } from "@registry/ui/garcy-testimonial-card/component";
-import { dragCarousel } from "./carousel";
-import styles from "./styles.module.css";
+import { useRef, type RefObject } from "react";
+import { ICONS } from "./assets";
+import { VIDEO_FULL, VIDEO_PORTRAIT } from "./content";
+import { DEMO_TESTIMONIALS } from "./demo-story";
+import { $, $$, reducedMotion } from "./dom";
+import { setupPixelPlay } from "./play-pixels";
+import { scope, useEngine } from "./scope";
+import { setupCarousel, setupTestimonialDialog } from "./story-carousel";
+import { TestimonialCard, type GarcyTestimonial } from "./testimonial-card";
+import { setupTestimonialLoops } from "./testimonial-videos";
+import "./defaults.css";
+import "./rail.css";
 
-export type GarcyRailItem = Omit<GarcyTestimonialCardProps, "as" | "style" | "className">;
+export type { GarcyTestimonial };
 
 export interface GarcyTestimonialRailProps {
   id?: string;
-  /** standalone: own rounded band; embedded: only the rail, positioned by a parent scene. */
-  layout?: "standalone" | "embedded";
-  items: GarcyRailItem[];
-  label?: string;
-  /** First cards sweep in from the right when the rail scrolls into view; false leaves card motion to the parent scene. */
-  entrance?: boolean;
-  className?: string;
+  testimonials?: GarcyTestimonial[];
+  ariaLabel?: string;
+  playLabel?: (person: string) => string;
+  closeLabel?: string;
+  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template. */
+  stage?: boolean;
+  /** Drag, inertia, arrow paging, video parallax and the player dialog (`story-carousel.ts` from the source). */
+  engine?: boolean;
 }
 
+/** The source's testimonial carousel from the approach scene, at the foot of its stage. */
 export function GarcyTestimonialRail({
   id,
-  layout = "standalone",
-  items,
-  label = "Client testimonials. Drag or use left and right arrows.",
-  entrance = true,
-  className,
+  testimonials = DEMO_TESTIMONIALS,
+  ariaLabel = "Client testimonials. Drag or use left and right arrows.",
+  playLabel = (person) => `Play ${person}'s testimonial`,
+  closeLabel = "Close",
+  stage = true,
+  engine = true,
 }: GarcyTestimonialRailProps) {
-  const railRef = useRef<HTMLDivElement | null>(null);
-  const [shown, setShown] = useState(!entrance);
-
-  useEffect(() => (railRef.current ? dragCarousel(railRef.current) : undefined), []);
-
-  useEffect(() => {
-    const rail = railRef.current;
-    if (shown || !rail) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setShown(true);
-        observer.disconnect();
-      }
+  const ref = useRef<HTMLElement>(null);
+  useEngine(ref, (root) => {
+    if (!engine) return;
+    if (!root.matches(".stage")) scope.root = root.parentElement ?? root;
+    testimonials.forEach((t) => {
+      if (t.kind === "video" && t.full) VIDEO_FULL[t.id] = t.full;
+      if (t.kind === "video" && t.loop) VIDEO_PORTRAIT[t.id] = { poster: t.poster, loop: t.loop };
     });
-    observer.observe(rail);
-    return () => observer.disconnect();
-  }, [shown]);
+    const reduced = reducedMotion();
+    const slider = $(".testimonials"), videos = $$<HTMLVideoElement>("video", slider);
+    setupTestimonialLoops();
+    // The approach scene shows the rail once its runway reaches the cards; on its own it shows at once.
+    slider.style.opacity = "1";
+    const media = () => videos.forEach((v) => { if (!reduced.matches && !document.hidden) v.play().catch(() => {}); });
+    const carousel = setupCarousel(slider, videos, reduced, () => false, media);
+    $$(".video-play", slider).forEach((button) => setupPixelPlay(button, reduced));
+    setupTestimonialDialog(slider, media);
+    media();
+    return () => carousel.stop();
+  });
 
   const rail = (
-    <div
-      ref={railRef}
-      className={[styles.rail, shown ? styles.shown : "", entrance ? "" : styles.driven, className ?? ""].filter(Boolean).join(" ")}
-      tabIndex={0}
-      role="region"
-      aria-label={label}
-    >
-      <div className={styles.track}>
-        {items.map((item, i) => (
-          <GarcyTestimonialCard key={`${item.person.name}-${i}`} {...item} className={styles.card} style={{ ["--i" as string]: Math.min(i, 4) }} />
+    <div ref={stage ? undefined : (ref as RefObject<HTMLDivElement>)} id={id} className="testimonials" tabIndex={0} role="region" aria-label={ariaLabel}>
+      <div className="testimonial-track">
+        {testimonials.map((item) => (
+          <TestimonialCard key={`${item.kind}-${item.id}`} item={item} playIcon={ICONS.play} playLabel={playLabel} />
         ))}
       </div>
     </div>
   );
-  if (layout === "embedded") return rail;
+  const dialog = (
+    <dialog className="video-dialog" aria-label="Client testimonial video">
+      <button className="video-close" type="button" aria-label="Close video">
+        <span aria-hidden="true">×</span> <span>{closeLabel}</span>
+      </button>
+      <video className="testimonial-player" controls playsInline preload="none" aria-label="Client testimonial" />
+    </dialog>
+  );
+  if (!stage) return <>{rail}{dialog}</>;
   return (
-    <section id={id} className={styles.band} aria-label={label}>
+    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="story">
       {rail}
-    </section>
+      {dialog}
+    </div>
   );
 }
 

@@ -10,6 +10,7 @@
   --rk-border: rgba(255, 255, 255, 0.15);
   --rk-border-strong: rgba(255, 255, 255, 0.65);
   --rk-paper: #fafafa;
+  --rk-void: #000000;
   --rk-font-display: "Figtree", Arial, sans-serif;
   --rk-font-body: "Figtree", Arial, sans-serif;
   --rk-font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;

@@ -1,17 +1,25 @@
 # Fidelity Report: garcy-glass-button
 
 - **Kind / Level:** `ui` / `atom`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-glass-button`
-- **Original state measured:** /projects/ (`.projects-back`, `.projects-next`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-glass-button?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/projects/`: the dome's Back and Continue pills.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `controls.css` <- `src/styles/tokens.css` + `src/styles/projects-final.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 5 | **0** | 15 |
-| 1024x768 | 5 | **0** | 15 |
+| 1920x980 | 5 | **0** | 5 |
+| 1024x768 | 5 | **0** | 5 |
 
 ## Screenshot berdampingan
 
@@ -22,5 +30,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- x/y: the preview places the component in the showcase stage, not at its spot in the original scene (position is not part of the component).
+- x/y: the preview places the component on its own, not at its spot in the source scene (position is not part of the component).

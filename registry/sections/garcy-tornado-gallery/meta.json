@@ -3,14 +3,53 @@
   "kind": "section",
   "level": "organism",
   "category": "gallery",
-  "roles": ["offerings", "hero"],
+  "roles": [
+    "offerings",
+    "hero"
+  ],
   "name": "Garcy Tornado Gallery",
   "description": "Pitch-black CSS 3D scene where project images fly up from below, assemble into a slowly rotating helix around a pixel-revealed headline, and respond to drag (yaw, tilt, pan), horizontal wheel and arrow keys, with an explore hint and a continue arrow that unlocks once the scene has formed.",
-  "styling": "css-modules",
-  "vibes": ["cinematic"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
-  "composes": ["ui/garcy-pixel-headline", "ui/garcy-continue-arrow"],
+  "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["gallery", "3d", "css-3d", "helix", "drag", "portfolio", "organism"]
+  "copiedFrom": [
+    {
+      "file": "moment.ts",
+      "source": "src/engine/scenes/moment.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "button-effects.ts",
+      "source": "src/engine/effects/button-effects.ts"
+    },
+    {
+      "file": "moment.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/moment-story.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "gallery",
+    "3d",
+    "css-3d",
+    "helix",
+    "drag",
+    "portfolio",
+    "organism"
+  ]
 }

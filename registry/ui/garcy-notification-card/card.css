@@ -1,0 +1,51 @@
+@scope ([data-rk-style="garcy-glass-noir"]) {
+:scope {
+  color-scheme: dark;
+  font-family: var(--rk-font-display), Arial, sans-serif;
+  font-synthesis: none;
+  --paper: var(--rk-paper);
+  --mono: var(--rk-font-mono), "SFMono-Regular", Consolas, monospace;
+  --card-width: 414px;
+  --card-height: 103.142px;
+  --card-gap: 12px;
+  --opening-position: 50%;
+}
+* { box-sizing: border-box; }
+.notifications { position: absolute; top: calc(50% - 11.4px); left: 50%; width: min(var(--card-width), calc(100vw - 40px)); height: var(--card-height); transform: translate(-50%, -50%); border-radius: 17.19px; cursor: default; outline-offset: 10px; touch-action: pan-y; }
+.notifications[data-ready="true"] { cursor: pointer; }
+.notifications[data-expanded="true"]::before { content: ""; position: absolute; inset: calc(-1 * var(--fan-reach)) -16px; }
+.notification-list { position: relative; width: 100%; height: 100%; margin: 0; padding: 0; list-style: none; }
+.notification { position: absolute; inset: 0; height: var(--card-height); transform-origin: center center; will-change: transform; border-radius: 17.19px; backdrop-filter: blur(22px) saturate(135%); -webkit-backdrop-filter: blur(22px) saturate(135%); background: color-mix(in srgb, color-mix(in srgb, var(--rk-fg) 18.82%, var(--rk-void)) 52%, transparent); box-shadow: inset 0 0 0 .75px color-mix(in srgb, var(--rk-fg) 16.86%, transparent), inset 0 1px 0 color-mix(in srgb, var(--rk-fg) 9.41%, transparent), 0 8px 24px color-mix(in srgb, var(--rk-void) 20%, transparent); transition: transform 520ms cubic-bezier(.22,1,.36,1), background-color 300ms ease; }
+.notification-glass { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; background: linear-gradient(135deg, color-mix(in srgb, var(--rk-fg) 3.14%, transparent), transparent 45%, color-mix(in srgb, var(--rk-fg) 1.18%, transparent)); }
+.notification[data-depth]:not([data-depth="0"]) { background-color: color-mix(in srgb, color-mix(in srgb, var(--rk-fg) 32.55%, var(--rk-void)) 82%, transparent); }
+.notifications[data-expanded="true"] .notification { background-color: color-mix(in srgb, color-mix(in srgb, var(--rk-fg) 18.82%, var(--rk-void)) 52%, transparent); }
+.notification-content { height: 100%; transition: opacity 260ms ease; }
+.notification[data-depth]:not([data-depth="0"]) .notification-content { opacity: 0; }
+.notifications[data-expanded="true"] .notification .notification-content { opacity: 1; }
+.portrait { --portrait-size: 91.682px; position: absolute; top: calc((var(--card-height) - var(--portrait-size)) / 2); left: calc((var(--card-height) - var(--portrait-size)) / 2); width: var(--portrait-size); height: var(--portrait-size); border-radius: 11.46px; background-image: none; background-size: 400% 400%; background-position: var(--portrait-position); }
+.notification-copy { position: absolute; top: 50%; left: 120px; right: 27.55px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 11.46px; }
+.notification-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; font-family: var(--mono); font-size: 10px; font-weight: 400; line-height: 1; color: color-mix(in srgb, var(--rk-fg) 61.18%, var(--rk-void)); text-transform: uppercase; }
+.sender { min-width: 0; letter-spacing: -.25px; }
+.timestamp { flex-shrink: 0; font-size: 10px; letter-spacing: -.4px; }
+.message { margin: 0; color: var(--rk-fg); font-size: 18px; line-height: 1.12; letter-spacing: -.72px; font-weight: 400; text-wrap: pretty; }
+@media (max-width: 520px) {
+  :scope { --card-height: 103.142px; --card-gap: 10px; --opening-position: 65%; }
+  .stage { border-radius: 16px; }
+  .logo { top: 16px; left: 12px; }
+  .header-actions { right: 10px; transform: scale(.86); transform-origin: top right; }
+  .portrait { --portrait-size: 80px; }
+  .notification-copy { left: 101px; right: 14px; gap: 10px; }
+  .notification-meta { font-size: 9px; }
+  .timestamp { font-size: 9px; }
+  .message { font-size: 17px; letter-spacing: -.6px; }
+}
+
+@media (max-height: 590px) {
+  :scope { --card-height: 84px; --card-gap: 7px; }
+  .portrait { --portrait-size: 72.54px; }
+  .notification-copy { left: 94px; gap: 8px; }
+  .message { font-size: 16px; }
+}
+.portrait{background-image:none;overflow:hidden;}
+.portrait>img{width:100%;height:100%;object-fit:cover;display:block;}
+}

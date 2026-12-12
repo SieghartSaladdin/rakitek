@@ -3,14 +3,57 @@
   "kind": "section",
   "level": "organism",
   "category": "case-study",
-  "roles": ["story", "offerings"],
+  "roles": [
+    "story",
+    "offerings"
+  ],
   "name": "Garcy Case Blocks",
   "description": "Edge-to-edge case-study body on a paper ground: rounded media and dark text panels in fixed-ratio rows (text-left, text-right, portraits, compact), large muted statement paragraphs, blocks that resolve out of a pixel mosaic and rise 100px as they scroll in, and a footer with closing copy, frosted back pill, mono facts and credits.",
-  "styling": "css-modules",
-  "vibes": ["editorial", "cinematic"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "styling": "hybrid",
+  "vibes": [
+    "editorial",
+    "cinematic"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
-  "composes": ["ui/garcy-project-tile"],
+  "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["case-study", "story", "media", "grid", "pixel", "portfolio", "organism"]
+  "copiedFrom": [
+    {
+      "file": "project-pages.ts",
+      "source": "src/engine/scenes/project-pages.ts"
+    },
+    {
+      "file": "card-effects.ts",
+      "source": "src/engine/effects/card-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "types.ts",
+      "source": "src/data/types.ts"
+    },
+    {
+      "file": "case.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "case-study",
+    "story",
+    "media",
+    "grid",
+    "pixel",
+    "portfolio",
+    "organism"
+  ]
 }

@@ -4,12 +4,46 @@
   "level": "atom",
   "category": "button",
   "name": "Garcy Keycap Button",
-  "description": "Square keyboard-key button in four variants: modifier shortcut (ctrl K or command glyph detected per platform), bottom-left esc legend, acid-yellow accent key, and dark icon key, all with the pixel pulse into a lit state.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "minimal"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "description": "One key of the source header tray: acid-yellow menu key with a pictogram, black search key with the platform shortcut legend (Command glyph or ctrl) and K, or black mail key, each with the source hover/focus pixel pulse (white for the menu key, yellow for the others).",
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "minimal"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
   "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["button", "keycap", "shortcut", "command-k", "pixel-hover", "atom"]
+  "copiedFrom": [
+    {
+      "file": "button-effects.ts",
+      "source": "src/engine/effects/button-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "keys.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/moment-story.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css",
+        "src/styles/menu.css",
+        "src/styles/contact-floppy.css"
+      ]
+    }
+  ],
+  "tags": [
+    "button",
+    "keycap",
+    "shortcut",
+    "command-k",
+    "pixel-hover",
+    "atom"
+  ]
 }

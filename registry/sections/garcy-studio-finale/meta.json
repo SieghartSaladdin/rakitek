@@ -3,14 +3,59 @@
   "kind": "section",
   "level": "organism",
   "category": "about",
-  "roles": ["about", "contact", "footer"],
+  "roles": [
+    "about",
+    "contact",
+    "footer"
+  ],
   "name": "Garcy Studio Finale",
   "description": "Closing studio scene: muted manifesto copy ending in a white call line, a compact uppercase title with an italic accent word, a giant slowly rotating ring-text badge rising from the bottom, studio address and copyright, and a draggable strip of team portraits that resolve out of pixels with black name labels.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "editorial"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "editorial"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
-  "composes": ["ui/garcy-pixel-headline", "ui/garcy-project-tile"],
+  "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["about", "team", "contact", "footer", "badge", "pixel", "organism"]
+  "copiedFrom": [
+    {
+      "file": "final.ts",
+      "source": "src/engine/scenes/final.ts"
+    },
+    {
+      "file": "card-effects.ts",
+      "source": "src/engine/effects/card-effects.ts"
+    },
+    {
+      "file": "pixel-text.ts",
+      "source": "src/engine/effects/pixel-text.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "final.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/moment-story.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "about",
+    "team",
+    "contact",
+    "footer",
+    "badge",
+    "pixel",
+    "organism"
+  ]
 }

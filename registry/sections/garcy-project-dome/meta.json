@@ -3,14 +3,55 @@
   "kind": "section",
   "level": "organism",
   "category": "gallery",
-  "roles": ["offerings"],
+  "roles": [
+    "offerings"
+  ],
   "name": "Garcy Project Dome",
   "description": "Infinite project gallery projected through a barrel warp: a wrapped, staggered grid of tiles pans by drag, wheel or arrow keys, tiles fly in from the edges, the cursor pushes nearby tiles apart like a lens, and frosted Back and Continue controls sit centred at the bottom.",
-  "styling": "css-modules",
-  "vibes": ["cinematic"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
-  "composes": ["ui/garcy-project-tile", "ui/garcy-glass-button"],
+  "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["gallery", "portfolio", "infinite", "warp", "matrix3d", "drag", "organism"]
+  "copiedFrom": [
+    {
+      "file": "dome.ts",
+      "source": "src/engine/scenes/dome.ts"
+    },
+    {
+      "file": "dome-math.ts",
+      "source": "src/engine/scenes/dome-math.ts"
+    },
+    {
+      "file": "card-effects.ts",
+      "source": "src/engine/effects/card-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "projects.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "gallery",
+    "portfolio",
+    "infinite",
+    "warp",
+    "matrix3d",
+    "drag",
+    "organism"
+  ]
 }

@@ -1,17 +1,27 @@
 # Fidelity Report: garcy-case-blocks
 
 - **Kind / Level:** `section` / `organism`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-case-blocks`
-- **Original state measured:** /projects/aomu/ (rows, panel, wide media, paragraph, return)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-case-blocks?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/projects/aomu/`, every block revealed by scrolling the case region, then the first row scrolled to the top. Extract: the same on the neutral `harbor` case.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `project-pages.ts` <- `src/engine/scenes/project-pages.ts`
+- `card-effects.ts` <- `src/engine/effects/card-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `types.ts` <- `src/data/types.ts`
+- `case.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/projects-final.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 11 | **0** | 26 |
-| 1024x768 | 11 | **0** | 26 |
+| 1920x980 | 11 | **0** | 7 |
+| 1024x768 | 11 | **0** | 7 |
 
 ## Screenshot berdampingan
 
@@ -22,17 +32,5 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- x/y: the preview places the component in the showcase stage, not at its spot in the original scene (position is not part of the component).
-- text: white-label sample copy instead of the original brand copy.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
-- borderTop/borderBottom: 0px borders inherit the token text colour.
-
-Both sides are scrolled through once so every block is revealed, then the first row is scrolled to the top.
-
-Re-measured on `fix/garcy-case-scene` after the reveal was ported from the original
-`project-pages.ts`: blocks snapshot 75% of a screen ahead (inside the nearest scrolling ancestor),
-reveal at 1% visibility through the shared `pixelCard` mosaic (1400 ms) while rising 100px
-(1100 ms), and a new `layout="page"` drops the 4px paper margin so the body sits edge to edge
-inside a host case page (as in the original). `caseRevealer` is exported for hosts that stage
-other case blocks, e.g. the demo page's case hero.
+- text: neutral sample copy instead of the source's brand copy.
+- x/y: the preview places the component on its own, not at its spot in the source scene (position is not part of the component).

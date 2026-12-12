@@ -1,17 +1,27 @@
 # Fidelity Report: garcy-contact-window
 
 - **Kind / Level:** `ui` / `organism`
-- **Composes:** `ui/garcy-glass-button`, `ui/garcy-keycap-button`
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-contact-window`
-- **Original state measured:** /contact/ (step 1 of `.contact-window`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-contact-window?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/contact/`: contact window, step 1.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `contact.ts` <- `src/engine/menu/contact.ts`
+- `menu-effects.ts` <- `src/engine/menu/menu-effects.ts`
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `contact.css` <- `src/styles/tokens.css` + `src/styles/projects-final.css` + `src/styles/menu.css` + `src/styles/contact-floppy.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 15 | **0** | 19 |
-| 1024x768 | 15 | **0** | 19 |
+| 1920x980 | 15 | **0** | 3 |
+| 1024x768 | 15 | **0** | 3 |
 
 ## Screenshot berdampingan
 
@@ -22,6 +32,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- width: text width follows the substitute font.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
+- text: neutral sample copy instead of the source's brand copy.

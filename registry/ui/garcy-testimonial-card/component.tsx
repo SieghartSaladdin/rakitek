@@ -1,120 +1,46 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
-import { GarcyPersonChip } from "@registry/ui/garcy-person-chip/component";
-import styles from "./styles.module.css";
+import { useRef } from "react";
+import { ICONS } from "./assets";
+import { reducedMotion } from "./dom";
+import { setupPixelPlay } from "./play-pixels";
+import { useEngine } from "./scope";
+import { TestimonialCard, type GarcyTestimonial } from "./testimonial-card";
+import "./defaults.css";
+import "./card.css";
 
-export interface GarcyTestimonialPerson {
-  name: string;
-  role?: string;
-  company?: string;
-  avatarSrc?: string;
-}
+export type { GarcyTestimonial };
 
 export interface GarcyTestimonialCardProps {
-  /** quote: glass card with headline, quote and tags; video: muted looping clip with a play chip. */
-  kind?: "quote" | "video";
-  headline?: string;
-  quote?: string;
-  tags?: string[];
-  person: GarcyTestimonialPerson;
-  loopSrc?: string;
-  posterSrc?: string;
-  /** Full-length video opened in a fullscreen dialog when the play chip is pressed. */
-  fullVideoSrc?: string;
-  onPlay?: () => void;
-  playLabel?: string;
-  closeLabel?: string;
-  as?: "article" | "div";
-  style?: CSSProperties;
-  className?: string;
+  item?: GarcyTestimonial;
+  playLabel?: (person: string) => string;
+  /** Pixel hover on the play key of video cards (`setupPixelPlay` from the source). */
+  engine?: boolean;
 }
 
-export function GarcyTestimonialCard({
-  kind = "quote",
-  headline,
-  quote,
-  tags = [],
-  person,
-  loopSrc,
-  posterSrc,
-  fullVideoSrc,
-  onPlay,
-  playLabel,
-  closeLabel = "Close",
-  as = "article",
-  style,
-  className,
-}: GarcyTestimonialCardProps) {
-  const Tag = as;
-  const loopRef = useRef<HTMLVideoElement | null>(null);
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
+const DEMO: GarcyTestimonial = {
+  kind: "text",
+  id: "ana",
+  headline: "From where we started to where we are now, the difference is night and day.",
+  quote: "They took a rough mock-up and an idea and turned it into something better than we had imagined.",
+  person: "Ana Kovac",
+  role: "Head of Marketing",
+  company: "Northwind",
+  avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&q=80&auto=format&fit=crop",
+  tags: ["Branding", "Website design", "Strategy"],
+};
 
-  useEffect(() => {
-    const video = loopRef.current;
-    if (!video) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !reduced.matches) video.play().catch(() => undefined);
-      else video.pause();
-    });
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [loopSrc]);
-
-  const play = () => {
-    if (onPlay) return onPlay();
-    const dialog = dialogRef.current;
-    if (!dialog || !fullVideoSrc) return;
-    dialog.showModal();
-    dialog.querySelector("video")?.play().catch(() => undefined);
-  };
-  const close = () => {
-    const dialog = dialogRef.current;
-    dialog?.querySelector("video")?.pause();
-    dialog?.close();
-  };
-
-  if (kind === "video") {
-    return (
-      <Tag className={[styles.card, styles.video, className ?? ""].filter(Boolean).join(" ")} style={style}>
-        {(loopSrc || posterSrc) && <video ref={loopRef} className={styles.loop} src={loopSrc || undefined} poster={posterSrc} muted loop playsInline preload="none" aria-hidden="true" />}
-        <div className={styles.dither} aria-hidden="true" />
-        <GarcyPersonChip
-          kind="play"
-          className={styles.person}
-          name={person.name}
-          role={person.role}
-          company={person.company}
-          playLabel={playLabel ?? person.name}
-          onPlay={play}
-        />
-        {fullVideoSrc && !onPlay && (
-          <dialog ref={dialogRef} className={styles.dialog} aria-label={playLabel ?? person.name} onClose={close}>
-            <button type="button" className={styles.close} onClick={close}>
-              <span aria-hidden="true">{"×"}</span> <span>{closeLabel}</span>
-            </button>
-            <video className={styles.player} src={fullVideoSrc} controls playsInline preload="none" />
-          </dialog>
-        )}
-      </Tag>
-    );
-  }
+/** The source's 331x361 testimonial card: frosted quote card, or muted looping video card with a play chip. */
+export function GarcyTestimonialCard({ item = DEMO, playLabel = (person) => `Play ${person}'s testimonial`, engine = true }: GarcyTestimonialCardProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEngine(ref, (root) => {
+    const play = root.querySelector<HTMLElement>(".video-play");
+    if (engine && play) setupPixelPlay(play, reducedMotion());
+  });
   return (
-    <Tag className={[styles.card, styles.quote, className ?? ""].filter(Boolean).join(" ")} style={style}>
-      <div className={styles.copy}>
-        {headline && <h3 className={styles.headline}>{headline}</h3>}
-        {quote && <blockquote className={styles.text}>{quote}</blockquote>}
-      </div>
-      <GarcyPersonChip kind="avatar" className={styles.person} name={person.name} role={person.role} company={person.company} avatarSrc={person.avatarSrc} />
-      {tags.length > 0 && (
-        <p className={styles.tags}>
-          {tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </p>
-      )}
-    </Tag>
+    <div ref={ref} style={{ display: "contents" }}>
+      <TestimonialCard item={item} playIcon={ICONS.play} playLabel={playLabel} />
+    </div>
   );
 }
 

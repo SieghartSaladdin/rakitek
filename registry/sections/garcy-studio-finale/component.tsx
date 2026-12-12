@@ -1,181 +1,160 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { SpinMark } from "./mark";
-import { pixelRevealWords } from "@registry/ui/garcy-pixel-headline/component";
-import { draggableStrip, revealCards } from "./pixel-cards";
-import styles from "./styles.module.css";
+import { Fragment, useRef, type ReactNode, type RefObject } from "react";
+import { ICONS } from "./assets";
+import { GALLERY_IMAGES, STUDIO_PHOTO_ALT, type GalleryImage } from "./content";
+import { DEMO_GALLERY } from "./demo-gallery";
+import { ctx2d, reducedMotion } from "./dom";
+import { useEngine } from "./scope";
+import "./defaults.css";
+import "./final.css";
 
 export interface GarcyTeamMember {
-  imageSrc: string;
+  image: string;
   alt: string;
   role?: string;
   name?: string;
-  href?: string;
-  email?: string;
+  /** The whole card opens this link (the source links one profile). */
+  profileHref?: string;
 }
 
 export interface GarcyStudioFinaleProps {
   id?: string;
-  layout?: "standalone" | "scene";
-  ariaLabel?: string;
-  /** Closing paragraphs; the last one is set in full white. */
-  copy: string[];
-  /** Title lines; *word* in the last line renders as the italic accent. */
-  titleLines: string[];
-  markText?: string;
-  markGlyph?: string;
-  markLabel?: string;
-  showMark?: boolean;
-  studioName: string;
-  addressLines?: string[];
+  /** Closing copy; the last paragraph is set in white. */
+  copy?: string[];
+  /** Title lines; `*word*` is set in the italic accent. */
+  titleLines?: string[];
+  /** Spinning mark under the title. */
+  mark?: { src: string; alt: string };
+  name?: string;
+  address?: string[];
   copyright?: string;
+  email?: string;
   team?: GarcyTeamMember[];
-  showTeam?: boolean;
+  /** Studio photos in this list (`group: "studio-photos"`) are appended to the team strip, as in the source. */
+  gallery?: GalleryImage[];
+  studioPhotoAlt?: string;
+  ariaLabel?: string;
   teamLabel?: string;
-  /** Stage timings in ms after the scene starts: title, spinning mark, team cards. */
-  titleAtMs?: number;
-  markAtMs?: number;
-  teamAtMs?: number;
+  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template or the demo page. */
+  stage?: boolean;
+  /** Mount the copied engine (`final.ts`). The demo page sets false and drives it from its own orchestrator. */
+  engine?: boolean;
 }
 
-/** Every word becomes a span so the pixel reveal can follow the real wrapping. */
-function Words({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(\s+)/).map((token, i) =>
-        token.trim() ? (
-          <span key={i} data-pixel-word="">
-            {token}
-          </span>
-        ) : (
-          token
-        ),
-      )}
-    </>
-  );
-}
+const u = (id: string) => `https://images.unsplash.com/${id}?w=600&q=75&auto=format&fit=crop`;
+const TEAM: GarcyTeamMember[] = [
+  { image: u("photo-1494790108377-be9c29b29330"), alt: "Mira Lang", role: "Studio Manager", name: "Mira Lang" },
+  { image: u("photo-1497366216548-37526070297c"), alt: "Inside the studio" },
+  { image: u("photo-1507003211169-0a1dd7228f2d"), alt: "Jonas Berg", role: "Managing Director", name: "Jonas Berg", profileHref: "#studio" },
+  { image: u("photo-1500648767791-00dcc994a43e"), alt: "Theo Marin", role: "Lead Designer", name: "Theo Marin" },
+  { image: u("photo-1524758631624-e2822e304c36"), alt: "Studio terrace" },
+];
 
-function TitleLine({ line }: { line: string }) {
-  const parts = line.split(/(\*[^*]+\*)/);
-  return (
-    <>
-      {parts.map((part, i) =>
-        part.startsWith("*") ? (
-          <em key={i}>
-            <Words text={part.slice(1, -1)} />
-          </em>
-        ) : (
-          <Words key={i} text={part} />
-        ),
-      )}
-    </>
-  );
+const rich = (text: string): ReactNode => text.split(/\*([^*]+)\*/).map((part, j) => (j % 2 ? <em key={j}>{part}</em> : part));
+const lines = (items: string[], render: (line: string) => ReactNode = (line) => line) =>
+  items.map((line, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      {render(line)}
+    </Fragment>
+  ));
+
+/** Static film grain the source story scene bakes for both scenes (used when the finale runs on its own). */
+function grain() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const g = ctx2d(canvas), noise = g.createImageData(128, 128);
+  for (let i = 0; i < noise.data.length; i += 4) {
+    noise.data[i] = noise.data[i + 1] = noise.data[i + 2] = Math.floor(Math.random() * 256);
+    noise.data[i + 3] = 255;
+  }
+  g.putImageData(noise, 0, 0);
+  return `url("${canvas.toDataURL()}")`;
 }
 
 export function GarcyStudioFinale({
   id,
-  layout = "standalone",
-  ariaLabel = "Studio",
-  copy,
-  titleLines,
-  markText = "Joy through design",
-  markGlyph = "*",
-  markLabel = "Joy through design",
-  showMark = true,
-  studioName,
-  addressLines = [],
-  copyright,
-  team = [],
-  showTeam = true,
+  copy = [
+    "You have seen what bold looks like. You know the difference between a brand that fits and one that defines. We build for people who refuse to be forgettable, who want something they are proud of before it even launches and that stays above the average.",
+    "If that’s you, let’s make it.",
+  ],
+  titleLines = ["The safest thing", "you can do now", "is be *unmistakable.*"],
+  mark = { src: ICONS.mark, alt: "Joy through design" },
+  name = "varsa.studio",
+  address = ["Harbour Street 12", "10115 Berlin", "VAT: DE000000000"],
+  copyright = "© 2026 varsa.studio",
+  email = "hello@varsa.studio",
+  team = TEAM,
+  gallery = DEMO_GALLERY,
+  studioPhotoAlt = "Life at the studio",
+  ariaLabel = "Let’s make it",
   teamLabel = "Meet the studio. Swipe or use arrow keys.",
-  titleAtMs = 1600,
-  markAtMs = 3500,
-  teamAtMs = 3900,
+  stage = true,
+  engine = true,
 }: GarcyStudioFinaleProps) {
-  const rootRef = useRef<HTMLElement | null>(null);
-  const copyRef = useRef<HTMLDivElement | null>(null);
-  const titleRef = useRef<HTMLHeadingElement | null>(null);
-  const stripRef = useRef<HTMLDivElement | null>(null);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [stage, setStage] = useState(0);
+  const ref = useRef<HTMLElement>(null);
 
-  useEffect(() => (stripRef.current ? draggableStrip(stripRef.current) : undefined), []);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timers: number[] = [];
-    const cleanups: (() => void)[] = [];
-    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, reduced ? 0 : ms));
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      setStage(1);
-      if (copyRef.current) cleanups.push(pixelRevealWords(copyRef.current, { duration: 1000, stagger: 90, reduced }));
-      later(() => {
-        setStage(2);
-        if (titleRef.current) cleanups.push(pixelRevealWords(titleRef.current, { duration: 1800, reduced }));
-      }, titleAtMs);
-      later(() => setStage(3), markAtMs);
-      later(() => cleanups.push(revealCards([...(trackRef.current?.children ?? [])] as HTMLElement[], reduced)), teamAtMs);
+  useEngine(ref, (root) => {
+    if (!engine) return;
+    GALLERY_IMAGES.splice(0, GALLERY_IMAGES.length, ...gallery);
+    STUDIO_PHOTO_ALT.text = studioPhotoAlt;
+    const scene = root.matches(".final-scene") ? root : (root.querySelector<HTMLElement>(".final-scene") ?? root);
+    if (!root.querySelector(".story-viewport")) scene.style.setProperty("--grain", grain());
+    let cancelled = false, reset = () => {};
+    import("./final").then(({ createFinal }) => {
+      if (cancelled) return;
+      const finale = createFinal(reducedMotion());
+      reset = finale.reset;
+      finale.start();
     });
-    observer.observe(root);
-    return () => {
-      observer.disconnect();
-      timers.forEach(clearTimeout);
-      cleanups.forEach((fn) => fn());
-    };
-  }, [titleAtMs, markAtMs, teamAtMs]);
+    return () => { cancelled = true; reset(); };
+  });
 
-  return (
-    <section ref={rootRef} id={id} className={[styles.finale, styles[layout], stage >= 2 ? styles.titleReady : "", stage >= 3 ? styles.markReady : ""].filter(Boolean).join(" ")} aria-label={ariaLabel}>
-      <div ref={copyRef} className={styles.copy}>
-        {copy.map((text) => (
-          <p key={text}>
-            <Words text={text} />
-          </p>
+  const scene = (
+    <section ref={stage ? undefined : ref} id={id} className="final-scene" aria-label={ariaLabel} tabIndex={0} aria-hidden="true" inert>
+      <div className="final-copy">
+        {copy.map((text, i) => (
+          <p key={i}>{text}</p>
         ))}
       </div>
-      <h2 ref={titleRef} className={styles.title}>
-        {titleLines.map((line, i) => (
-          <span key={line}>
-            {i > 0 && <br />}
-            <TitleLine line={line} />
-          </span>
-        ))}
-      </h2>
-      {showMark && <SpinMark text={markText} glyph={markGlyph} label={markLabel} />}
-      <address className={styles.address}>
-        <strong>{studioName}</strong>
-        {addressLines.map((line) => (
-          <span key={line}>
-            <br />
-            {line}
-          </span>
-        ))}
+      <h2 className="final-title">{lines(titleLines, rich)}</h2>
+      <img className="final-joy" data-defer-src={mark.src} alt={mark.alt} />
+      <address className="final-address">
+        <strong>{name}</strong>
+        <br />
+        {lines(address)}
       </address>
-      {copyright && <p className={styles.copyright}>{copyright}</p>}
-      {showTeam && team.length > 0 && (
-        <div ref={stripRef} className={styles.strip} tabIndex={0} aria-label={teamLabel}>
-          <div ref={trackRef} className={styles.track}>
-            {team.map((member, i) => (
-              <article className={styles.card} key={`${member.imageSrc}-${i}`}>
-                <img src={member.imageSrc} alt={member.alt} loading="lazy" width={282} height={361} draggable={false} />
-                {member.role && (
-                  <p className={styles.label}>
-                    {member.role}
-                    {member.name && (member.href ? <a href={member.href}>{member.name}</a> : <span>{member.name}</span>)}
-                    {member.email && <a href={`mailto:${member.email}`}>{member.email}</a>}
-                  </p>
-                )}
-              </article>
-            ))}
-          </div>
+      <p className="final-copyright">{copyright}</p>
+      <div className="team-strip" tabIndex={0} aria-label={teamLabel}>
+        <div className="team-track">
+          {team.map((member) => (
+            <article className="team-card" key={member.image}>
+              <img data-defer-src={member.image} alt={member.alt} loading="lazy" width={282} height={361} />
+              {member.role && (
+                <p className="team-label">
+                  {member.role}
+                  {member.profileHref ? (
+                    <a className="tom-profile-link" href={member.profileHref} draggable={false}>
+                      {member.name}
+                    </a>
+                  ) : (
+                    <span>{member.name}</span>
+                  )}
+                  <a href={`mailto:${email}`}>{email}</a>
+                </p>
+              )}
+            </article>
+          ))}
         </div>
-      )}
+      </div>
     </section>
+  );
+  if (!stage) return scene;
+  return (
+    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="final">
+      {scene}
+    </div>
   );
 }
 

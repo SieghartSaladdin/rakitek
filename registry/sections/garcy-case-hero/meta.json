@@ -3,14 +3,56 @@
   "kind": "section",
   "level": "organism",
   "category": "hero",
-  "roles": ["hero", "about"],
+  "roles": [
+    "hero",
+    "about"
+  ],
   "name": "Garcy Case Hero",
   "description": "Case-study opening screen split into rounded blocks on a paper ground: a tall cover image or video on the left, a black description panel with intro, mono fact list and two-tone title on the right, a brand-colour logo panel beneath it, and a frosted Back pill.",
-  "styling": "css-modules",
-  "vibes": ["editorial", "cinematic"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "styling": "hybrid",
+  "vibes": [
+    "editorial",
+    "cinematic"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
   "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["hero", "case-study", "split", "portfolio", "facts", "organism"]
+  "copiedFrom": [
+    {
+      "file": "project-pages.ts",
+      "source": "src/engine/scenes/project-pages.ts"
+    },
+    {
+      "file": "card-effects.ts",
+      "source": "src/engine/effects/card-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "types.ts",
+      "source": "src/data/types.ts"
+    },
+    {
+      "file": "case.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "hero",
+    "case-study",
+    "split",
+    "portfolio",
+    "facts",
+    "organism"
+  ]
 }

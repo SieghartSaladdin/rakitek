@@ -1,17 +1,31 @@
 # Fidelity Report: garcy-command-palette
 
 - **Kind / Level:** `ui` / `organism`
-- **Composes:** `ui/garcy-floppy-disk`, `ui/garcy-keycap-button`
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-command-palette`
-- **Original state measured:** /studio/?open=search (`#studio-menu`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-command-palette?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/studio/?open=search`: studio search open.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `studio-menu.ts` <- `src/engine/menu/studio-menu.ts`
+- `menu-search.ts` <- `src/engine/menu/menu-search.ts`
+- `menu-effects.ts` <- `src/engine/menu/menu-effects.ts`
+- `floppy.ts` <- `src/engine/menu/floppy.ts`
+- `contact.ts` <- `src/engine/menu/contact.ts`
+- `card-effects.ts` <- `src/engine/effects/card-effects.ts`
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `menu.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/moment-story.css` + `src/styles/projects-final.css` + `src/styles/case.css` + `src/styles/menu.css` + `src/styles/contact-floppy.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 19 | **0** | 33 |
-| 1024x768 | 19 | **0** | 33 |
+| 1920x980 | 19 | **0** | 1 |
+| 1024x768 | 19 | **0** | 1 |
 
 ## Screenshot berdampingan
 
@@ -22,9 +36,5 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- width: text width follows the substitute font.
-- text: white-label sample copy instead of the original brand copy.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
-- borderTop/borderBottom: 0px borders inherit the token text colour.
-- gap: normal vs 0px on non-flex wrappers.
+- text: neutral sample copy instead of the source's brand copy.
+- Standalone, the component also shows its own header keys behind the open window (the source hides its site header under the window through the page stage's `menu-underlay` class); inside the demo page the stage hides them like the source.

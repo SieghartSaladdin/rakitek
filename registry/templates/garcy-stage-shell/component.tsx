@@ -1,61 +1,41 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { trackSpotlight } from "./spotlight";
-import styles from "./styles.module.css";
+import { useRef, type ReactNode } from "react";
+import { useEngine } from "./scope";
+import { setupSpotlight } from "./spotlight";
+import "./defaults.css";
+import "./stage.css";
 
 export interface GarcyStageShellProps {
-  /** stage: one fixed rounded screen where scenes stack on top of each other; scroll: the rounded surface grows with the page. */
-  mode?: "stage" | "scroll";
-  /** Scenes or page sections. */
-  children: ReactNode;
-  /** Header, audio dock and other chrome laid over every scene. */
+  /** Scenes, stacked in the fixed stage (they position themselves with `inset: 0`). */
+  children?: ReactNode;
+  /** Header, dock and labels drawn over every scene, after the spotlight layer (source order). */
   chrome?: ReactNode;
-  /** Dialogs (search, contact) rendered outside the clipped stage. */
+  /** Dialogs and players outside the clipped stage. */
   overlays?: ReactNode;
-  mainId?: string;
-  skipLinkLabel?: string;
+  /** Initial `data-phase`; an orchestrator updates it on the element directly. */
+  phase?: string;
   ariaLabel?: string;
-  /** Soft cursor light over every scene (fine pointers, motion allowed). */
-  spotlight?: boolean;
-  /** soft: faint vignette that follows the cursor; deep: darker vignette that stays on, masked clear around the bottom controls. */
-  spotlightTone?: "soft" | "deep";
-  /** Blur and desaturate the stage while a dialog sits on top of it. */
-  dimmed?: boolean;
-  /** Short screen-disruption shake while a dialog opens. */
-  disrupting?: boolean;
+  /** Cursor spotlight (`setupSpotlight` from the source). The demo page sets false and runs its own copy. */
+  engine?: boolean;
 }
 
-export function GarcyStageShell({
-  mode = "stage",
-  children,
-  chrome,
-  overlays,
-  mainId = "content",
-  skipLinkLabel = "Skip to content",
-  ariaLabel,
-  spotlight = true,
-  spotlightTone = "soft",
-  dimmed = false,
-  disrupting = false,
-}: GarcyStageShellProps) {
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => (spotlight && stageRef.current ? trackSpotlight(stageRef.current) : undefined), [spotlight]);
-  const stageClass = [styles.stage, dimmed ? styles.dimmed : "", disrupting ? styles.disrupting : ""].filter(Boolean).join(" ");
+/** The source's page frame: a 4px paper bezel around one fixed, rounded, clipped stage with a soft cursor spotlight. */
+export function GarcyStageShell({ children, chrome, overlays, phase = "next", ariaLabel, engine = true }: GarcyStageShellProps) {
+  const ref = useRef<HTMLElement>(null);
+  useEngine(ref, (root) => {
+    if (engine) setupSpotlight(root);
+  });
   return (
-    <div className={`${styles.shell} ${mode === "stage" ? styles.modeStage : styles.modeScroll}`}>
-      <a className={styles.skip} href={`#${mainId}`}>
-        {skipLinkLabel}
-      </a>
-      <div ref={stageRef} className={stageClass}>
-        <main id={mainId} className={styles.scenes} aria-label={ariaLabel}>
-          {children}
-        </main>
-        {spotlight && <div className={`${styles.spotlight} ${spotlightTone === "deep" ? styles.deep : ""}`} aria-hidden="true" />}
-        {chrome && <div className={styles.chrome}>{chrome}</div>}
-      </div>
+    <>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, background: "var(--rk-paper)" }} />
+      <main ref={ref} className="stage" data-phase={phase} aria-label={ariaLabel}>
+        {children}
+        <div className="spotlight" aria-hidden="true" />
+        {chrome}
+      </main>
       {overlays}
-    </div>
+    </>
   );
 }
 

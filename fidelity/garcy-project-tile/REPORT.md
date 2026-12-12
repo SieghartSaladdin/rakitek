@@ -1,17 +1,28 @@
 # Fidelity Report: garcy-project-tile
 
 - **Kind / Level:** `ui` / `molecule`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-project-tile`
-- **Original state measured:** /best-branding/ (first `.service-project`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-project-tile?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/best-branding/`: service project rail after the scroll reveal.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `service-page.ts` <- `src/engine/service-page.ts`
+- `card-effects.ts` <- `src/engine/effects/card-effects.ts`
+- `pixel-text.ts` <- `src/engine/effects/pixel-text.ts`
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `projects.css` <- `src/styles/tokens.css` + `src/styles/projects-final.css` + `src/styles/service.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 5 | **0** | 19 |
-| 1024x768 | 5 | **0** | 20 |
+| 1920x980 | 5 | **0** | 8 |
+| 1024x768 | 5 | **0** | 8 |
 
 ## Screenshot berdampingan
 
@@ -22,9 +33,5 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- width: text width follows the substitute font.
-- x/y: the preview places the component in the showcase stage, not at its spot in the original scene (position is not part of the component).
-- text: white-label sample copy instead of the original brand copy.
-
-Preview width is set to the original rail formula `calc(0.3 * (96vw - 8px))` so the tile is compared at the same size.
+- x/y: the preview places the component on its own, not at its spot in the source scene (position is not part of the component).
+- text: neutral sample copy instead of the source's brand copy.

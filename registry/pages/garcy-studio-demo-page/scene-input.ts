@@ -1,67 +1,52 @@
-export type ScenePhase = "intro" | "arriving" | "ready" | "next" | "projects" | "story" | "final" | "case" | "busy";
+import { targetEl, wheelPixels } from "./dom";
+import { win } from "./scope";
 
-export interface SceneInputHost {
-  phase: () => ScenePhase;
+export type SceneController = {
+  phase: () => string;
+  storyRoot: HTMLElement;
+  videoOpen: () => boolean;
   canContinueMoment: () => boolean;
   storyAtEnd: () => boolean;
-  storyAtTop: () => boolean;
   exitIntro: () => void;
   continuePortfolio: () => void;
   continueFinal: () => void;
   returnToTestimonials: () => void;
   returnToPortfolioFromStory: () => void;
-}
-
-type Gesture = { at: number; distance: number; armed: boolean };
-
-const wheelPixels = (e: WheelEvent) => e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-const targetEl = (e: Event) => (e.target instanceof Element ? e.target : null);
-const dialogOpen = () => Boolean(document.querySelector("dialog[open]"));
-/** Swipes that start on a horizontal strip (testimonials, team) belong to the strip. */
-function inHorizontalStrip(el: Element | null) {
-  for (let node = el; node && node !== document.body; node = node.parentElement) {
-    const overflow = getComputedStyle(node).overflowX;
-    if ((overflow === "auto" || overflow === "scroll") && node.scrollWidth > node.clientWidth) return true;
-  }
-  return false;
-}
+  /** Resumes Web Audio once the visitor is past the loader (checked by the host). */
+  unlockAudio: () => void;
+};
 
 /**
- * Deliberate wheel, swipe and keyboard gestures move between scenes (and back). A wheel gesture
- * must travel 45px after a 180ms pause ("armed"), so momentum from the previous scene never skips one.
+ * Deliberate wheel, swipe and keyboard gestures move between scenes. A gesture must
+ * travel 45px after a 180ms pause ("armed"), so momentum from the previous scene never skips one.
  */
-export function setupSceneInput(c: SceneInputHost) {
-  const intro: Gesture = { at: 0, distance: 0, armed: false };
-  const moment: Gesture = { at: 0, distance: 0, armed: false };
-  const forward: Gesture = { at: 0, distance: 0, armed: false };
+export function setupSceneInput(c: SceneController) {
+  const intro = { at: 0, distance: 0, armed: false };
+  const moment = { at: 0, distance: 0, armed: false };
+  const forward = { at: 0, distance: 0, armed: false };
   const back = { at: 0, distance: 0 };
-  let touchStartY: number | null = null;
-  let storyTouchAtEnd = false;
+  let touchStartY: number | null = null, storyTouchAtEnd = false;
   const vertical = (e: WheelEvent) => Math.abs(e.deltaY) > Math.abs(e.deltaX);
 
-  const wheel = (event: WheelEvent) => {
+  win.addEventListener("wheel", (event) => {
     const phase = c.phase();
-    // The dome pans and a case page scrolls natively, so neither takes scene gestures.
-    if (event.ctrlKey || dialogOpen() || phase === "projects" || phase === "case" || phase === "busy") return;
+    if (event.ctrlKey || c.videoOpen() || phase === "projects" || phase === "case") return;
     const now = performance.now();
     if (phase === "final") {
-      if (event.deltaY < -25 && vertical(event)) {
-        event.preventDefault();
-        c.returnToTestimonials();
-      }
+      if (event.deltaY < -25 && vertical(event)) { event.preventDefault(); c.returnToTestimonials(); }
       return;
     }
     if (phase === "story") {
       if (event.deltaY > 0 && vertical(event)) {
-        if (!c.storyAtEnd()) return void Object.assign(forward, { at: now, distance: 0, armed: false });
+        if (!c.storyAtEnd()) { Object.assign(forward, { at: now, distance: 0, armed: false }); return; }
         event.preventDefault();
-        if (now - forward.at > 180) Object.assign(forward, { armed: true, distance: 0 });
+        if (now - forward.at > 180) { forward.armed = true; forward.distance = 0; }
         forward.at = now;
         if (forward.armed) forward.distance += wheelPixels(event);
         if (forward.distance > 45) c.continueFinal();
         return;
       }
-      if (!c.storyAtTop() || event.deltaY >= 0 || !vertical(event)) return void Object.assign(back, { distance: 0, at: now });
+      if (c.storyRoot.scrollTop > 1 || event.deltaY >= 0 || !vertical(event)) { back.distance = 0; back.at = now; return; }
       event.preventDefault();
       if (now - back.at > 180) back.distance = 0;
       back.at = now;
@@ -71,8 +56,8 @@ export function setupSceneInput(c: SceneInputHost) {
     }
     if (phase === "next" && vertical(event)) {
       event.preventDefault();
-      if (!c.canContinueMoment()) return void Object.assign(moment, { at: now, distance: 0, armed: false });
-      if (now - moment.at > 180) Object.assign(moment, { distance: 0, armed: true });
+      if (!c.canContinueMoment()) { Object.assign(moment, { at: now, distance: 0, armed: false }); return; }
+      if (now - moment.at > 180) { moment.distance = 0; moment.armed = true; }
       moment.at = now;
       moment.distance = Math.max(0, moment.distance + wheelPixels(event));
       if (moment.armed && moment.distance > 45) c.continuePortfolio();
@@ -80,82 +65,50 @@ export function setupSceneInput(c: SceneInputHost) {
     }
     if (!vertical(event)) return;
     event.preventDefault();
-    if (phase !== "ready") return void (intro.at = now);
-    if (now - intro.at > 180) Object.assign(intro, { distance: 0, armed: true });
+    if (phase !== "ready") { intro.at = now; return; }
+    if (now - intro.at > 180) { intro.distance = 0; intro.armed = true; }
     intro.at = now;
     if (!intro.armed) return;
     intro.distance = Math.max(0, intro.distance + wheelPixels(event));
     if (intro.distance > 45) c.exitIntro();
-  };
+  }, { passive: false });
 
-  const touchstart = (event: TouchEvent) => {
-    if (inHorizontalStrip(targetEl(event))) return void (touchStartY = null);
+  win.addEventListener("touchstart", (event) => {
+    if (targetEl(event)?.closest(".testimonials,.team-strip")) { touchStartY = null; return; }
     const phase = c.phase();
     storyTouchAtEnd = phase === "story" && c.storyAtEnd();
-    const eligible = phase === "ready" || phase === "final" || (phase === "story" && (c.storyAtTop() || storyTouchAtEnd));
+    const eligible = phase === "ready" || phase === "final" || (phase === "story" && (c.storyRoot.scrollTop <= 1 || storyTouchAtEnd));
     touchStartY = eligible ? event.touches[0].clientY : null;
-  };
-  const touchend = (event: TouchEvent) => {
+  }, { passive: true });
+  win.addEventListener("touchend", (event) => {
     if (touchStartY !== null) {
-      const dy = touchStartY - event.changedTouches[0].clientY;
-      const phase = c.phase();
+      const dy = touchStartY - event.changedTouches[0].clientY, phase = c.phase();
       if (phase === "final" && dy < -45) c.returnToTestimonials();
       else if (phase === "story" && storyTouchAtEnd && dy > 45) c.continueFinal();
-      else if (phase === "story" && dy < -45 && c.storyAtTop()) c.returnToPortfolioFromStory();
+      else if (phase === "story" && dy < -45 && c.storyRoot.scrollTop <= 1) c.returnToPortfolioFromStory();
       else if (phase === "ready" && dy > 45) c.exitIntro();
     }
     touchStartY = null;
-  };
+  }, { passive: true });
 
-  const keydown = (event: KeyboardEvent) => {
-    const phase = c.phase();
-    const target = targetEl(event);
-    if (dialogOpen() || phase === "projects" || phase === "case" || phase === "busy") return;
-    const onControl = Boolean(target?.closest("button,a,input,textarea"));
-    if (phase === "final" && ["ArrowUp", "PageUp"].includes(event.key)) {
-      event.preventDefault();
-      return c.returnToTestimonials();
-    }
+  win.addEventListener("keydown", (event) => {
+    const phase = c.phase(), target = targetEl(event);
+    if (c.videoOpen() || phase === "projects" || phase === "case") return;
+    const onControl = !!target?.closest("button,a,input,textarea");
+    if (phase === "final" && ["ArrowUp", "PageUp"].includes(event.key)) { event.preventDefault(); c.returnToTestimonials(); return; }
     if (phase === "story") {
-      if (c.storyAtEnd() && ["ArrowDown", "PageDown", " "].includes(event.key) && !event.repeat && !onControl) {
-        event.preventDefault();
-        return c.continueFinal();
-      }
-      if (c.storyAtTop() && ["ArrowUp", "PageUp"].includes(event.key) && !onControl) {
-        event.preventDefault();
-        c.returnToPortfolioFromStory();
-      }
+      if (c.storyAtEnd() && ["ArrowDown", "PageDown", " "].includes(event.key) && !event.repeat && !onControl) { event.preventDefault(); c.continueFinal(); return; }
+      if (c.storyRoot.scrollTop <= 1 && ["ArrowUp", "PageUp"].includes(event.key) && !onControl) { event.preventDefault(); c.returnToPortfolioFromStory(); }
       return;
     }
-    if (phase === "next" && ["PageDown", "End", " "].includes(event.key) && !target?.closest("button,a")) {
-      event.preventDefault();
-      return c.continuePortfolio();
-    }
-    const controlSpace = event.key === " " && Boolean(target?.closest('button, a, [role="button"]'));
-    if (!event.defaultPrevented && !controlSpace && ["ArrowDown", "PageDown", "End", " "].includes(event.key)) {
-      event.preventDefault();
-      c.exitIntro();
-    }
-  };
-
-  window.addEventListener("wheel", wheel, { passive: false });
-  window.addEventListener("touchstart", touchstart, { passive: true });
-  window.addEventListener("touchend", touchend, { passive: true });
-  window.addEventListener("keydown", keydown);
-  const now = () => performance.now();
-  return {
-    /** Ignore wheel momentum that started before the stack became ready. */
-    resetIntro: () => Object.assign(intro, { at: now(), distance: 0, armed: false }),
-    resetForward: () => Object.assign(forward, { at: now(), distance: 0, armed: false }),
-    resetMoment: () => {
-      Object.assign(moment, { at: now(), distance: 0, armed: false });
-      back.distance = 0;
-    },
-    dispose: () => {
-      window.removeEventListener("wheel", wheel);
-      window.removeEventListener("touchstart", touchstart);
-      window.removeEventListener("touchend", touchend);
-      window.removeEventListener("keydown", keydown);
-    },
-  };
+    if (phase === "next" && ["PageDown", "End", " "].includes(event.key) && !target?.closest("button,a")) { event.preventDefault(); c.continuePortfolio(); return; }
+    const controlSpace = event.key === " " && !!target?.closest('button, a, [role="button"]');
+    if (!event.defaultPrevented && !controlSpace && ["ArrowDown", "PageDown", "End", " "].includes(event.key)) { event.preventDefault(); c.exitIntro(); }
+    c.unlockAudio();
+  });
+  win.addEventListener("pointerdown", (event) => {
+    if (!targetEl(event)?.closest(".sound-button, .sound-setting")) c.unlockAudio();
+  });
+  /** Ignore wheel momentum that started before the intro became ready. */
+  return { resetIntro() { Object.assign(intro, { at: performance.now(), distance: 0, armed: false }); }, resetForward() { Object.assign(forward, { at: performance.now(), distance: 0, armed: false }); }, resetMoment() { Object.assign(moment, { at: performance.now(), distance: 0, armed: false }); back.distance = 0; } };
 }

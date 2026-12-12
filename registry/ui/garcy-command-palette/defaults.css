@@ -1,0 +1,5 @@
+/* The source styles sit on browser defaults; a host reset (the showcase uses Tailwind's preflight) removes them. Restore the user-agent values; the copied rules still win. */
+@scope ([data-rk-style="garcy-glass-noir"]) {
+:where(:scope) { line-height: normal; } :where(*, ::before, ::after) { margin: revert; padding: revert; border: revert; } :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; } :where(a) { color: revert; text-decoration: revert; } :where(ol, ul, menu) { list-style: revert; } :where(summary) { display: revert; }
+:where(img, svg, video, canvas, audio, iframe, embed, object) { display: revert; vertical-align: revert; } :where(img, video) { max-width: revert; height: revert; } :where(button, input, select, optgroup, textarea) { font: revert; letter-spacing: revert; color: revert; border-radius: revert; background-color: revert; opacity: revert; } :where(::placeholder) { opacity: revert; color: revert; }
+}

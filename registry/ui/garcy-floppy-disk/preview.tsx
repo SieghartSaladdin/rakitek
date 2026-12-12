@@ -1,28 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { ICONS } from "./assets";
 import { GarcyFloppyDisk } from "./component";
 
 export default function GarcyFloppyDiskPreview() {
-  const [hidden, setHidden] = useState(false);
   return (
-    <div style={{ display: "grid", justifyItems: "center", gap: 24, padding: 56, borderRadius: 20, background: "linear-gradient(145deg, var(--rk-surface-elevated) 4%, var(--rk-bg) 91%)" }}>
+    <div style={{ position: "relative", height: 640, borderRadius: 20, overflow: "hidden", background: "linear-gradient(145deg, var(--rk-surface-elevated) 0%, var(--rk-bg) 100%)", color: "color-mix(in srgb, var(--rk-fg) 85.49%, var(--rk-void))" }}>
       <GarcyFloppyDisk
-        tone="ink"
-        labelTitle="northwind*studio"
-        editionLines={["JOY THROUGH DESIGN", "STUDIO ARCHIVE / 01"]}
+        logoSrc={ICONS.logo}
+        letter="n"
+        edition={["JOY THROUGH DESIGN", "STUDIO ARCHIVE / 01"]}
         serial="NW-2026"
-        emboss="n*"
-        etch={"HD · 1.44 MB"}
-        draggable={true}
-        hidden={hidden}
-        scale={1}
-        ariaLabel="Drag to rotate the archive disk"
-        className=""
+        rotateLabel="Drag to rotate floppy"
+        caption={["more discs coming soon", "Drag to rotate"]}
+        engine={true}
+        hidden={false}
       />
-      <button type="button" onClick={() => setHidden((v) => !v)} style={{ font: "500 11px var(--rk-font-body)", color: "var(--rk-fg)", background: "transparent", border: "1px solid var(--rk-border)", borderRadius: 999, padding: "8px 14px" }}>
-        {hidden ? "Show disk" : "Dissolve disk"}
-      </button>
     </div>
   );
 }

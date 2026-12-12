@@ -1,17 +1,25 @@
 # Fidelity Report: garcy-person-chip
 
 - **Kind / Level:** `ui` / `atom`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-person-chip`
-- **Original state measured:** /#/testimonials (`.text-testimonial .person`, `.video-play`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-person-chip?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/#/testimonials`: quote chip and video play chip.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `play-pixels.ts` <- `src/engine/effects/pixel-text.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `chip.css` <- `src/styles/tokens.css` + `src/styles/moment-story.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 8 | **0** | 33 |
-| 1024x768 | 8 | **0** | 33 |
+| 1920x980 | 8 | **0** | 20 |
+| 1024x768 | 8 | **0** | 20 |
 
 ## Screenshot berdampingan
 
@@ -22,8 +30,5 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- width: text width follows the substitute font.
-- x/y: the preview places the component in the showcase stage, not at its spot in the original scene (position is not part of the component).
-- text: white-label sample copy instead of the original brand copy.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
+- x/y: the preview places the component on its own, not at its spot in the source scene (position is not part of the component).
+- text: neutral sample copy instead of the source's brand copy.

@@ -1,47 +1,53 @@
 "use client";
 
-import { forwardRef, type CSSProperties } from "react";
-import styles from "./styles.module.css";
+import { useRef } from "react";
+import { notificationCard } from "./card";
+import { useEngine } from "./scope";
+import "./defaults.css";
+import "./card.css";
 
-export interface GarcyNotificationCardProps {
+export interface GarcyNotificationMessage {
   sender: string;
-  message: string;
-  timestamp?: string;
-  avatarSrc?: string;
-  avatarAlt?: string;
-  /** 0 is the front card; deeper cards turn into darker, empty glass slabs. */
-  depth?: number;
-  /** Fanned-out stacks show every card's content regardless of depth. */
-  expanded?: boolean;
-  as?: "li" | "div";
-  style?: CSSProperties;
-  className?: string;
+  text: string;
+  avatarSrc: string;
 }
 
-export const GarcyNotificationCard = forwardRef<HTMLElement, GarcyNotificationCardProps>(function GarcyNotificationCard(
-  { sender, message, timestamp = "now", avatarSrc, avatarAlt = "", depth = 0, expanded = false, as = "div", style, className },
-  ref,
-) {
-  const Tag = as;
-  const classes = [styles.card, depth > 0 && !expanded ? styles.behind : "", className ?? ""].filter(Boolean).join(" ");
+export interface GarcyNotificationCardProps {
+  /** Newest last: it sits in front, earlier ones tuck behind it (13.5 px steps, 5.5% smaller each). */
+  messages?: GarcyNotificationMessage[];
+  listLabel?: string;
+}
+
+const face = (id: string) => `https://images.unsplash.com/${id}?w=192&h=192&q=80&auto=format&fit=crop`;
+const MESSAGES: GarcyNotificationMessage[] = [
+  { sender: "A familiar stranger", text: "Hey, who made your brand?", avatarSrc: face("photo-1544005313-94ddf0286df2") },
+  { sender: "The one who left you on read", text: "Your site is great. Which studio is that?", avatarSrc: face("photo-1506794778202-cad84cf45f1d") },
+  { sender: "Your old boss", text: "A friend recommended your site to me.", avatarSrc: face("photo-1438761681033-6461ffad8d80") },
+  { sender: "The one who said no", text: "A friend just sent me your site.", avatarSrc: face("photo-1500648767791-00dcc994a43e") },
+];
+
+/** Phone-style frosted message notification built by the source's `notificationCard`, in its collapsed stack. Place it in a positioned parent. */
+export function GarcyNotificationCard({ messages = MESSAGES, listLabel = "Messages" }: GarcyNotificationCardProps) {
+  const ref = useRef<HTMLOListElement>(null);
+  useEngine(ref, (list) => {
+    const cards = messages.map((message) => {
+      const image = Object.assign(new Image(), { alt: "", width: 192, height: 192, src: message.avatarSrc });
+      return list.appendChild(notificationCard(message, image));
+    });
+    // Collapsed layout of the source stack (`layout()` in opening.ts).
+    cards.forEach((card, index) => {
+      const depth = cards.length - 1 - index;
+      card.dataset.depth = String(depth);
+      card.style.zIndex = String(10 - depth);
+      card.style.transform = `translate3d(0, ${depth * 13.5}px, 0) scale(${1 - Math.min(depth, 3) * 0.055})`;
+    });
+    return () => list.replaceChildren();
+  });
   return (
-    <Tag ref={ref as never} className={classes} style={style} data-depth={depth}>
-      <div className={styles.glass}>
-        <div className={styles.content}>
-          <div className={styles.portrait} aria-hidden="true">
-            {avatarSrc && <img src={avatarSrc} alt={avatarAlt} width={192} height={192} decoding="async" />}
-          </div>
-          <div className={styles.copy}>
-            <div className={styles.meta}>
-              <span className={styles.sender}>{sender}</span>
-              <span className={styles.timestamp}>{timestamp}</span>
-            </div>
-            <p className={styles.message}>{message}</p>
-          </div>
-        </div>
-      </div>
-    </Tag>
+    <div className="notifications" data-ready="true">
+      <ol ref={ref} className="notification-list" aria-label={listLabel} />
+    </div>
   );
-});
+}
 
 export default GarcyNotificationCard;

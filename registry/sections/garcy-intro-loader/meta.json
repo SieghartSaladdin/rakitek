@@ -3,14 +3,65 @@
   "kind": "section",
   "level": "organism",
   "category": "hero",
-  "roles": ["hero"],
+  "roles": [
+    "hero"
+  ],
   "name": "Garcy Intro Loader",
-  "description": "Full-stage entry loader: the still image resolves through 4, 3 and 2 px Bayer-dithered canvas frames while a giant edge-to-edge wordmark (text or authored Lottie) fills with load progress, then a slow ambient mosaic plays behind two frosted enter buttons, intro lines and a since-line.",
-  "styling": "css-modules",
-  "vibes": ["cinematic"],
-  "recommendedStyles": ["garcy-glass-noir"],
-  "dependencies": ["lottie-web"],
-  "composes": ["ui/garcy-glass-button"],
+  "description": "Full-stage entry loader: the still image resolves through 4, 3 and 2 px Bayer-dithered canvas frames, an authored Lottie wordmark plays across the bottom (or a static wordmark when none is given), then a slow ambient mosaic plays behind two frosted enter buttons that arrive together with the intro lines and the since-line; a dithered spotlight follows the cursor.",
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
+  "dependencies": [
+    "lottie-web"
+  ],
+  "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["hero", "loader", "intro", "dither", "canvas", "lottie", "organism"]
+  "copiedFrom": [
+    {
+      "file": "atmosphere.ts",
+      "source": "src/engine/entry/atmosphere.ts"
+    },
+    {
+      "file": "dither.ts",
+      "source": "src/engine/entry/dither.ts"
+    },
+    {
+      "file": "entry-background.ts",
+      "source": "src/engine/entry/entry-background.ts"
+    },
+    {
+      "file": "logo-animation.ts",
+      "source": "src/engine/entry/logo-animation.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "button-effects.ts",
+      "source": "src/engine/effects/button-effects.ts"
+    },
+    {
+      "file": "entry.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "hero",
+    "loader",
+    "intro",
+    "dither",
+    "canvas",
+    "lottie",
+    "organism"
+  ]
 }

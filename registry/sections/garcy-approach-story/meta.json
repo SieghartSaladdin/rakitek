@@ -3,14 +3,67 @@
   "kind": "section",
   "level": "organism",
   "category": "story",
-  "roles": ["about", "story", "proof"],
+  "roles": [
+    "about",
+    "story",
+    "proof"
+  ],
   "name": "Garcy Approach Story",
   "description": "Scroll-runway scene pinned in one viewport: large manifesto copy lights up word by word, then shrinks into the corner while a pixel-revealed headline with an italic insert appears, a rotating client logo wall rises in and testimonial cards sweep across from the right.",
-  "styling": "css-modules",
-  "vibes": ["cinematic", "editorial"],
-  "recommendedStyles": ["garcy-glass-noir"],
+  "styling": "hybrid",
+  "vibes": [
+    "cinematic",
+    "editorial"
+  ],
+  "recommendedStyles": [
+    "garcy-glass-noir"
+  ],
   "dependencies": [],
-  "composes": ["ui/garcy-pixel-headline", "ui/garcy-continue-arrow", "sections/garcy-client-logo-wall", "sections/garcy-testimonial-rail", "ui/garcy-project-tile"],
+  "composes": [],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
-  "tags": ["story", "manifesto", "scroll", "sticky", "logos", "testimonials", "organism"]
+  "copiedFrom": [
+    {
+      "file": "story.ts",
+      "source": "src/engine/scenes/story.ts"
+    },
+    {
+      "file": "story-carousel.ts",
+      "source": "src/engine/scenes/story-carousel.ts"
+    },
+    {
+      "file": "scene-effects.ts",
+      "source": "src/engine/scenes/scene-effects.ts"
+    },
+    {
+      "file": "pixel-text.ts",
+      "source": "src/engine/effects/pixel-text.ts"
+    },
+    {
+      "file": "card-effects.ts",
+      "source": "src/engine/effects/card-effects.ts"
+    },
+    {
+      "file": "dom.ts",
+      "source": "src/engine/dom.ts"
+    },
+    {
+      "file": "story.css",
+      "source": [
+        "src/styles/tokens.css",
+        "src/styles/opening.css",
+        "src/styles/moment-story.css",
+        "src/styles/projects-final.css",
+        "src/styles/case.css"
+      ]
+    }
+  ],
+  "tags": [
+    "story",
+    "manifesto",
+    "scroll",
+    "sticky",
+    "logos",
+    "testimonials",
+    "organism"
+  ]
 }

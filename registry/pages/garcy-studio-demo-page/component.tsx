@@ -1,198 +1,98 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { GarcyStageShell } from "@registry/templates/garcy-stage-shell/component";
+import { GarcyIntroLoader } from "@registry/sections/garcy-intro-loader/component";
+import { GarcyTornadoGallery } from "@registry/sections/garcy-tornado-gallery/component";
+import { GarcyApproachStory } from "@registry/sections/garcy-approach-story/component";
+import { GarcyProjectDome } from "@registry/sections/garcy-project-dome/component";
+import { GarcyStudioFinale } from "@registry/sections/garcy-studio-finale/component";
+import { GarcyNotificationStack } from "@registry/sections/garcy-notification-stack/component";
 import { GarcySiteChrome } from "@registry/sections/garcy-site-chrome/component";
-import { GarcyCommandPalette } from "@registry/ui/garcy-command-palette/component";
-import { GarcyContactWindow } from "@registry/ui/garcy-contact-window/component";
-import { GARCY_STUDIO_DEMO_DATA, type GarcyStudioDemoData } from "./demo-data";
-import { setupSceneInput, type ScenePhase } from "./scene-input";
-import { SceneView, SCENES, type Scene, type SceneEntry, type SceneHandles } from "./scene-view";
-import type { GarcyDomeProject } from "@registry/sections/garcy-project-dome/component";
+// Case sections last: their stylesheet restyles `.case-return` after the shared back-pill rule the story also carries.
+import { GarcyCaseHero } from "@registry/sections/garcy-case-hero/component";
+import { GarcyCaseBlocks } from "@registry/sections/garcy-case-blocks/component";
+import { useEngine } from "./scope";
+import { configureStudio, GARCY_STUDIO_DEMO_DATA, type GarcyStudioData } from "./studio";
+import "./defaults.css";
+// The search and contact windows are built by the copied menu engine, so their stylesheet comes with the page.
+import "./menu.css";
+
+export type { GarcyStudioData };
 
 export interface GarcyStudioDemoPageProps {
-  data?: GarcyStudioDemoData;
-  /** Scene shown first; a matching URL hash (#work, #studio, ...) wins. */
-  initialScene?: Scene;
+  data?: GarcyStudioData;
+  regionLabel?: string;
+  backLabel?: string;
+  returnLabel?: string;
+  creditsLabel?: string;
 }
 
-type Shown = { scene: Scene; key: number; entry: SceneEntry; slug?: string };
-const isScene = (value: string): value is Scene => (SCENES as readonly string[]).includes(value);
-/** `#case/<slug>` (or `case/<slug>`) -> slug. */
-const caseSlug = (href: string) => /^#?case\/(.+)$/.exec(href)?.[1];
-
-export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, initialScene = "intro" }: GarcyStudioDemoPageProps) {
-  const [shown, setShown] = useState<Shown>({ scene: initialScene, key: 0, entry: "start" });
-  const [exiting, setExiting] = useState<Shown | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
-  const [disrupting, setDisrupting] = useState(false);
-  /** A project tile was pressed and the dome is zooming into it. */
-  const [opening, setOpening] = useState(false);
-  const dataRef = useRef(data);
-  dataRef.current = data;
-  const handles = useRef<SceneHandles>({ stack: null, tornado: null, story: null });
-  const shownRef = useRef(shown);
-  shownRef.current = shown;
-  const inputRef = useRef<ReturnType<typeof setupSceneInput> | null>(null);
-  const exitTimer = useRef(0);
-  const dialogOpen = searchOpen || contactOpen;
-
-  /** Swap scenes; the outgoing one can stay mounted for `holdMs` (above or below by its own z-index) while it fades. */
-  const go = (scene: Scene, entry: SceneEntry = "start", holdMs = 0, slug?: string) => {
-    const previous = shownRef.current;
-    window.clearTimeout(exitTimer.current);
-    setExiting(holdMs ? previous : null);
-    if (holdMs) exitTimer.current = window.setTimeout(() => setExiting(null), holdMs);
-    setOpening(false);
-    setShown({ scene, key: previous.key + 1, entry, slug });
-    // A case page gets its own history entry, so the browser back button returns to the dome.
-    const hash = slug ? `#case/${slug}` : `#${scene}`;
-    if (slug && window.location.hash !== hash) history.pushState(null, "", hash);
-    else history.replaceState(null, "", hash);
-  };
-  const openCase = (href: string) => {
-    const slug = caseSlug(href);
-    if (!slug || !dataRef.current.cases[slug]) return false;
-    if (shownRef.current.slug !== slug) go("case", "start", 0, slug);
-    return true;
-  };
-
-  useEffect(() => {
-    const read = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (openCase(hash)) return;
-      if (isScene(hash) && hash !== shownRef.current.scene) go(hash);
-      if (hash === "contact") setContactOpen(true);
-    };
-    read();
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, []);
-
-  useEffect(() => {
-    const phase = (): ScenePhase => {
-      const scene = shownRef.current.scene;
-      if (scene === "messages") return handles.current.stack?.isReady() ? "ready" : "arriving";
-      return ({ intro: "intro", moments: "next", work: "projects", approach: "story", studio: "final", case: "case" } as const)[scene];
-    };
-    const input = setupSceneInput({
-      phase,
-      canContinueMoment: () => Boolean(handles.current.tornado?.canProceed()),
-      storyAtEnd: () => Boolean(handles.current.story?.atEnd()),
-      storyAtTop: () => Boolean(handles.current.story?.atTop()),
-      exitIntro: () => handles.current.stack?.proceed(),
-      continuePortfolio: () => handles.current.tornado?.proceed(),
-      continueFinal: () => handles.current.story?.proceed(false),
-      returnToTestimonials: () => {
-        if (shownRef.current.scene !== "studio") return;
-        go("approach", "resume");
-        input.resetForward();
-      },
-      returnToPortfolioFromStory: () => {
-        if (shownRef.current.scene === "approach") go("work", "start", 1400);
-      },
-    });
-    inputRef.current = input;
-    return input.dispose;
-  }, []);
-
-  // Like the original, the tornado imagery starts decoding as soon as the visitor enters.
-  useEffect(() => {
-    data.moments.images.forEach(({ src }) => {
-      const image = new Image();
-      image.decoding = "async";
-      image.src = src;
-    });
-  }, [data.moments.images]);
-
-  useEffect(() => {
-    if (!dialogOpen) return;
-    setDisrupting(true);
-    const timer = window.setTimeout(() => setDisrupting(false), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
-    return () => window.clearTimeout(timer);
-  }, [dialogOpen]);
-
-  const { brand } = data;
-  const transitions = {
-    onEnter: () => go("messages", "fromIntro", 750),
-    onReady: () => inputRef.current?.resetIntro(),
-    toMoments: () => go("moments"),
-    toWork: () => go("work"),
-    backToMoments: () => {
-      go("moments", "resume", 500);
-      inputRef.current?.resetMoment();
-    },
-    toApproach: () => go("approach", "fromWork", 500),
-    toStudio: () => go("studio"),
-    pressProject: (project: GarcyDomeProject) => {
-      setOpening(true);
-      // Start decoding the case cover during the zoom, like the original resolves its deferred sources.
-      const cover = data.cases[caseSlug(project.href) ?? ""]?.hero.coverSrc;
-      if (cover) Object.assign(new Image(), { decoding: "async", src: cover });
-    },
-    openProject: (project: GarcyDomeProject) => {
-      if (!openCase(project.href)) setOpening(false);
-    },
-    // Like the original closeProject: the case page goes at once and the dome starts again.
-    closeCase: () => go("work"),
-  };
-  const onCase = shown.scene === "case" || opening;
-  const view = (s: Shown, leaving: boolean) => (
-    <SceneView key={`${s.scene}:${s.key}`} scene={s.scene} entry={s.entry} slug={s.slug} leaving={leaving} data={data} handles={handles} paused={dialogOpen} on={transitions} />
-  );
-
+/**
+ * The source's single-stage site (Experience.tsx): every scene's markup comes from its registry section, and the
+ * copied orchestrator (`app.ts`) drives them like the source. Deep links: #messages, #moments, #work, #approach,
+ * #clients, #testimonials, #studio, #case/<slug>; `?open=search` or `?open=contact` opens a window on the studio scene.
+ */
+export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, regionLabel = "Project details", backLabel = "Back", returnLabel = "Back to projects", creditsLabel = "Credits" }: GarcyStudioDemoPageProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEngine(ref, () => {
+    configureStudio(data);
+    import("./app").then(({ bootExperience }) => bootExperience());
+  });
+  const { site } = data;
   return (
-    <GarcyStageShell
-      mode="stage"
-      ariaLabel={brand.name}
-      spotlight={!onCase}
-      spotlightTone={shown.scene === "work" ? "deep" : "soft"}
-      dimmed={dialogOpen}
-      disrupting={disrupting}
-      chrome={
-        shown.scene !== "intro" && (
+    <div ref={ref} style={{ display: "contents" }}>
+      <GarcyStageShell
+        phase="loading"
+        ariaLabel={site.name}
+        engine={false}
+        chrome={
           <GarcySiteChrome
-            layout="overlay"
-            logoLabel={brand.wordmark}
-            logoHref="#messages"
-            logoAriaLabel={`${brand.name}, replay intro`}
-            onLogoClick={(event) => {
-              event.preventDefault();
-              go("messages");
-            }}
-            commandBar={{ onSearch: () => setSearchOpen(true), onContact: () => setContactOpen(true), onMenu: () => setSearchOpen(true) }}
-            tracks={data.tracks}
-            sinceLabel={brand.since}
-            showSinceLabel={!onCase}
-            showMotionToggle={!onCase}
+            logo={{ ...site.logo, href: "#", label: `${site.name}, replay intro` }}
+            music={data.tracks.music}
+            podcast={data.tracks.podcast}
+            sinceLabel={site.since}
+            stage={false}
+            engine={false}
           />
-        )
-      }
-      overlays={
-        <>
-          <GarcyCommandPalette
-            open={searchOpen}
-            onClose={() => setSearchOpen(false)}
-            defaultItems={data.palette.pages}
-            searchableItems={data.palette.index}
-            filters={[{ label: "Our work", type: "Project" }]}
-            placeholder="Studio search"
-            brandLabel={brand.wordmark}
-            floppy={{ labelTitle: brand.wordmark, serial: "NW-2026" }}
-            onSelect={(item) => {
-              const target = item.href.replace("#", "");
-              if (target === "contact") setContactOpen(true);
-              else if (openCase(item.href)) return;
-              else if (isScene(target)) go(target);
-            }}
-          />
-          <GarcyContactWindow open={contactOpen} onClose={() => setContactOpen(false)} services={data.services} />
-        </>
-      }
-    >
-      {[...(exiting ? [view(exiting, true)] : []), view(shown, false)]}
-    </GarcyStageShell>
+        }
+      >
+        <GarcyIntroLoader imageSrc={data.entry.imageSrc} introLines={data.entry.introLines} sinceLabel={site.since} logo={data.entry.logo} ariaLabel={`Welcome to ${site.name}`} stage={false} engine={false} />
+        <GarcyTornadoGallery stage={false} engine={false} />
+        <section className="case-studies" aria-label={regionLabel} tabIndex={-1} hidden inert>
+          <a className="case-back" href="#work">
+            ← <span>{backLabel}</span>
+          </a>
+          {data.projects.map((project) => (
+            <article className="case-page" data-case={project.slug} hidden key={project.slug}>
+              <GarcyCaseHero project={project} bare />
+              <GarcyCaseBlocks project={project} bare returnLabel={returnLabel} backHref="#work" creditsLabel={creditsLabel} />
+            </article>
+          ))}
+        </section>
+        <GarcyApproachStory paragraphs={data.story.paragraphs} logos={data.story.logos} testimonials={data.story.testimonials} stage={false} engine={false} />
+        <GarcyProjectDome
+          projects={data.projects.map((p) => ({ id: p.id, name: p.name, services: p.services, imageSrc: p.cardImage, href: `#case/${p.slug}` }))}
+          stage={false}
+          engine={false}
+        />
+        <GarcyStudioFinale
+          copy={data.finale.copy}
+          titleLines={data.finale.titleLines}
+          mark={data.finale.mark}
+          name={site.name}
+          address={site.address}
+          copyright={site.copyright}
+          email={site.email}
+          team={data.finale.team}
+          gallery={data.moments}
+          studioPhotoAlt={data.finale.studioPhotoAlt}
+          stage={false}
+          engine={false}
+        />
+        <GarcyNotificationStack title={data.messages.title} posterSrc={data.messages.posterSrc} videoSrc={data.messages.videoSrc} stage={false} engine={false} />
+      </GarcyStageShell>
+    </div>
   );
 }
 

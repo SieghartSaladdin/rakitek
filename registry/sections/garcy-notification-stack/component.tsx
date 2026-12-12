@@ -1,233 +1,166 @@
 "use client";
 
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { GarcyContinueArrow } from "@registry/ui/garcy-continue-arrow/component";
-import { GarcyNotificationCard } from "@registry/ui/garcy-notification-card/component";
-import { arrive, deliveryClock, drop, dropScreen, revealReel } from "./motion";
-import styles from "./styles.module.css";
-
-export interface GarcyStackMessage {
-  sender: string;
-  text: string;
-  avatarSrc?: string;
-  timestamp?: string;
-}
-
-/** Lets a host drive the scene from its own gestures (wheel, swipe, keys). */
-export interface GarcyNotificationStackHandle {
-  /** Same as clicking the stack: drop the cards (and the screen) away, then call onContinue. */
-  proceed: () => void;
-  isReady: () => boolean;
-}
+import { useId, useRef, type RefObject } from "react";
+import { setupArrowReveals, setupButtonPixels } from "./button-effects";
+import { MESSAGES, PORTRAIT_SRCS } from "./content";
+import { DEMO_MESSAGES, DEMO_PORTRAITS, DEMO_REEL_POSTER } from "./demo-messages";
+import { $, reducedMotion, settle } from "./dom";
+import { useEngine, win } from "./scope";
+import "./defaults.css";
+import "./opening.css";
 
 export interface GarcyNotificationStackProps {
-  ref?: Ref<GarcyNotificationStackHandle>;
   id?: string;
-  layout?: "standalone" | "scene";
-  /** Screen-reader heading of the scene. */
-  title: string;
-  messages: GarcyStackMessage[];
+  /** Arrive one by one (the source delivers four). */
+  messages?: { sender: string; text: string }[];
+  /** Sixteen portraits in four balanced rows; one row is shuffled per replay. */
+  portraits?: string[];
+  /** Muted looping reel behind the stack, and its poster. */
   videoSrc?: string;
   posterSrc?: string;
-  /** Start delivering when the section scrolls into view (or immediately with "mount"). */
-  start?: "visible" | "mount";
-  firstDelayMs?: number;
-  intervalMs?: number;
-  cardGap?: number;
-  arrivingLabel?: string;
-  readyLabel?: string;
+  title?: string;
   continueLabel?: string;
-  showContinue?: boolean;
-  /** Pause after the last card lands before the stack becomes clickable. */
-  settleMs?: number;
-  /** Image held over the reel until its first video frame paints, then faded away. */
-  revealImageSrc?: string;
-  revealFadeMs?: number;
-  /** After the cards fall, the whole screen drops below the stage. */
-  exitDrop?: boolean;
-  /** Stops the delivery clock (e.g. while a dialog is open). */
-  paused?: boolean;
-  /** Touch: the first tap fans the stack out, the next tap continues. */
-  pinnedLabel?: string;
-  /** Called after the cards drop away. */
+  listLabel?: string;
+  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template or the demo page. */
+  stage?: boolean;
+  /** Mount the copied engine (`opening.ts`). The demo page sets false and drives it from its own orchestrator. */
+  engine?: boolean;
+  /** After the cards and the screen have dropped away. Without it the messages arrive again. */
   onContinue?: () => void;
-  onReady?: () => void;
 }
 
-const CARD_HEIGHT = 103.142;
-
 export function GarcyNotificationStack({
-  ref,
   id,
-  layout = "standalone",
-  title,
-  messages,
+  messages = DEMO_MESSAGES,
+  portraits = DEMO_PORTRAITS,
   videoSrc,
-  posterSrc,
-  start = "visible",
-  firstDelayMs = 1000,
-  intervalMs = 1900,
-  cardGap = 12,
-  arrivingLabel = "Notifications arriving",
-  readyLabel = "Continue. Hover or focus to fan out the messages.",
-  continueLabel = "Continue",
-  showContinue = true,
-  settleMs = 600,
-  revealImageSrc,
-  revealFadeMs = 1400,
-  exitDrop = true,
-  paused = false,
-  pinnedLabel = "Messages expanded. Tap a message to continue.",
+  posterSrc = DEMO_REEL_POSTER,
+  title = "Brands people text each other about.",
+  continueLabel = "Continue to our work",
+  listLabel = "Messages",
+  stage = true,
+  engine = true,
   onContinue,
-  onReady,
 }: GarcyNotificationStackProps) {
-  const rootRef = useRef<HTMLElement | null>(null);
-  const cardRefs = useRef<(HTMLElement | null)[]>([]);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const revealRef = useRef<HTMLDivElement | null>(null);
-  const pausedRef = useRef(paused);
-  pausedRef.current = paused;
-  const readyRef = useRef(onReady);
-  readyRef.current = onReady;
-  const touchRef = useRef(false);
-  const [started, setStarted] = useState(start === "mount");
-  const [count, setCount] = useState(0);
-  const [settled, setSettled] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const [pinned, setPinned] = useState(false);
-  const [leaving, setLeaving] = useState(false);
-  const ready = settled && count > 0;
+  const ref = useRef<HTMLElement>(null);
+  const listId = useId();
+  const done = useRef(onContinue);
+  done.current = onContinue;
 
-  useEffect(() => {
-    if (started || !rootRef.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setStarted(true);
-        observer.disconnect();
+  useEngine(ref, (root) => {
+    if (!engine) return;
+    MESSAGES.splice(0, MESSAGES.length, ...messages);
+    PORTRAIT_SRCS.splice(0, PORTRAIT_SRCS.length, ...portraits);
+    let cancelled = false, generation = 0;
+    import("./opening").then(({ createNotifications }) => {
+      if (cancelled) return;
+      const reduced = reducedMotion();
+      const opening = root.matches(".opening") ? root : $(".opening", root);
+      const video = $<HTMLVideoElement>(".reel", opening), videoReveal = $(".video-reveal", opening);
+      const openingContinue = $<HTMLButtonElement>(".opening-continue", opening);
+      let phase = "loading", pinnedOpen = false;
+      const notes = createNotifications({
+        reduced, phase: () => phase, clockRunning: () => !document.hidden, onArrive: () => undefined,
+        onReady() { phase = "ready"; openingContinue.disabled = false; },
+      });
+      setupButtonPixels(reduced);
+      setupArrowReveals(reduced);
+      // Same sequence as the source orchestrator's replay() and exitIntro().
+      function replay() {
+        generation++;
+        openingContinue.disabled = true;
+        notes.reset();
+        pinnedOpen = false;
+        opening.inert = false;
+        opening.getAnimations().forEach((a) => a.cancel());
+        videoReveal.style.opacity = "1";
+        videoReveal.style.background = "var(--rk-void)";
+        opening.removeAttribute("aria-hidden");
+        phase = "arriving";
+        video.currentTime = 0;
+        const run = generation;
+        let revealed = false;
+        const reveal = () => {
+          if (run !== generation || revealed) return;
+          revealed = true;
+          notes.track(videoReveal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced.matches ? 180 : notes.videoFade, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }));
+        };
+        if (reduced.matches) reveal();
+        else if (typeof video.requestVideoFrameCallback === "function") video.requestVideoFrameCallback(reveal);
+        else video.addEventListener("loadeddata", reveal, { once: true });
+        window.setTimeout(reveal, 3000);
+        if (!document.hidden) video.play().catch(() => {});
+        notes.begin(() => run === generation);
       }
+      async function exitIntro() {
+        if (phase !== "ready") return;
+        const run = generation;
+        phase = "exiting";
+        const drops = notes.drop();
+        const screenDrop = notes.track(opening.animate(reduced.matches ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,105%,0)" }], {
+          duration: reduced.matches ? 180 : 1100, delay: reduced.matches ? 0 : 850, easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards",
+        }));
+        await Promise.all([...drops, settle(screenDrop)]);
+        if (generation !== run) return;
+        if (done.current) done.current();
+        else replay();
+      }
+      const { stack } = notes;
+      stack.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") notes.setExpanded(true); });
+      stack.addEventListener("pointerleave", () => { if (!pinnedOpen && document.activeElement !== stack) notes.setExpanded(false); });
+      stack.addEventListener("focus", () => { if (stack.matches(":focus-visible")) notes.setExpanded(true); });
+      stack.addEventListener("blur", () => { pinnedOpen = false; notes.setExpanded(false); });
+      let stackTouch = false;
+      stack.addEventListener("pointerdown", (e) => { stackTouch = e.pointerType === "touch"; });
+      stack.addEventListener("click", (event) => {
+        if (phase !== "ready" || !(event.target as Element).closest(".notification")) return;
+        if ((stackTouch || matchMedia("(hover: none), (max-width: 520px)").matches) && !pinnedOpen) {
+          pinnedOpen = true;
+          notes.setExpanded(true);
+          return;
+        }
+        exitIntro();
+      });
+      stack.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); exitIntro(); }
+        if (e.key === "Escape") { pinnedOpen = false; notes.setExpanded(false); }
+      });
+      openingContinue.addEventListener("click", () => exitIntro());
+      win.addEventListener("resize", () => { if (phase !== "exiting") notes.layout(); });
+      replay();
     });
-    observer.observe(rootRef.current);
-    return () => observer.disconnect();
-  }, [started]);
+    return () => { cancelled = true; generation++; };
+  });
 
-  useEffect(() => {
-    if (!started || !messages.length) return;
-    const stopReveal = revealRef.current ? revealReel(revealRef.current, videoRef.current, revealFadeMs) : () => undefined;
-    const stopClock = deliveryClock(messages.length, firstDelayMs, intervalMs, settleMs, () => !pausedRef.current, setCount, () => {
-      setSettled(true);
-      readyRef.current?.();
-    });
-    return () => {
-      stopReveal();
-      stopClock();
-    };
-  }, [started, messages, firstDelayMs, intervalMs, settleMs, revealFadeMs]);
-
-  useEffect(() => {
-    if (count > 0) arrive(cardRefs.current[count - 1]);
-  }, [count]);
-
-  const proceed = useCallback(async () => {
-    if (!ready || leaving) return;
-    setLeaving(true);
-    const cards = drop(cardRefs.current.slice(0, count));
-    const screen = exitDrop && rootRef.current ? dropScreen(rootRef.current) : Promise.resolve();
-    await Promise.all([cards, screen]);
-    onContinue?.();
-  }, [ready, leaving, count, exitDrop, onContinue]);
-  useImperativeHandle(ref, () => ({ proceed: () => void proceed(), isReady: () => ready && !leaving }), [proceed, ready, leaving]);
-
-  const reach = ((count - 1) * (CARD_HEIGHT + cardGap)) / 2;
-  return (
-    <section
-      ref={rootRef}
-      id={id}
-      className={[styles.opening, styles[layout], started ? styles.started : ""].filter(Boolean).join(" ")}
-      aria-label={title}
-    >
-      <h2 className={styles.srOnly}>{title}</h2>
-      {(videoSrc || posterSrc) && <video ref={videoRef} className={styles.reel} src={videoSrc} poster={posterSrc} muted loop playsInline autoPlay={Boolean(videoSrc)} preload="metadata" aria-hidden="true" />}
-      <div className={styles.shade} aria-hidden="true" />
-      <div className={styles.dither} aria-hidden="true" />
+  const scene = (
+    <section ref={stage ? undefined : ref} id={id} className="opening" aria-label={title} tabIndex={-1} inert>
+      <h1 className="sr-only">{title}</h1>
+      <button className="opening-continue section-continue" type="button" aria-label={continueLabel} disabled>↓</button>
+      <video className="reel" muted loop playsInline preload="none" poster={posterSrc} aria-hidden="true">
+        {videoSrc && <source src={videoSrc} type="video/mp4" />}
+      </video>
+      <div className="reel-shade" aria-hidden="true" />
+      <div className="reel-dither" aria-hidden="true" />
+      <div className="video-reveal" aria-hidden="true" />
       <div
-        ref={revealRef}
-        className={styles.reveal}
-        aria-hidden="true"
-        style={revealImageSrc ? { background: `url("${revealImageSrc}") var(--focal, 50%) center / cover` } : undefined}
-      />
-      <div
-        className={styles.stack}
+        className="notifications"
         role="button"
-        tabIndex={leaving ? -1 : 0}
-        aria-label={pinned ? pinnedLabel : ready ? readyLabel : arrivingLabel}
-        aria-expanded={expanded}
-        aria-disabled={!ready}
-        data-ready={ready}
-        data-expanded={expanded}
-        style={{ ["--fan-reach" as string]: `${reach}px` }}
-        onPointerEnter={(e) => e.pointerType === "mouse" && ready && !leaving && setExpanded(true)}
-        onPointerLeave={(e) => !pinned && document.activeElement !== e.currentTarget && !leaving && setExpanded(false)}
-        onPointerDown={(e) => (touchRef.current = e.pointerType === "touch")}
-        onFocus={(e) => e.currentTarget.matches(":focus-visible") && ready && !leaving && setExpanded(true)}
-        onBlur={() => {
-          setPinned(false);
-          if (!leaving) setExpanded(false);
-        }}
-        onClick={(e) => {
-          if (!ready || leaving || !(e.target as Element).closest("li")) return;
-          const touch = touchRef.current || matchMedia("(hover: none), (max-width: 520px)").matches;
-          if (touch && !pinned) {
-            setPinned(true);
-            setExpanded(true);
-            return;
-          }
-          void proceed();
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            void proceed();
-          }
-          if (e.key === "Escape") {
-            setPinned(false);
-            setExpanded(false);
-          }
-        }}
+        tabIndex={0}
+        aria-label="Notifications arriving"
+        aria-expanded="false"
+        aria-controls={listId}
+        aria-disabled="true"
       >
-        <ol className={styles.list} aria-label={arrivingLabel}>
-          {messages.slice(0, count).map((m, index) => {
-            const depth = count - 1 - index;
-            const y = expanded ? (depth - (count - 1) / 2) * (CARD_HEIGHT + cardGap) : depth * 13.5;
-            const scale = expanded ? 1 : 1 - Math.min(depth, 3) * 0.055;
-            return (
-              <GarcyNotificationCard
-                key={`${m.sender}-${index}`}
-                ref={(node) => {
-                  cardRefs.current[index] = node;
-                }}
-                as="li"
-                className={styles.card}
-                sender={m.sender}
-                message={m.text}
-                timestamp={m.timestamp}
-                avatarSrc={m.avatarSrc}
-                depth={depth}
-                expanded={expanded}
-                style={{ zIndex: 10 - depth, transform: `translate3d(0, ${y}px, 0) scale(${scale})` }}
-              />
-            );
-          })}
-        </ol>
+        <ol id={listId} className="notification-list" aria-label={listLabel} />
       </div>
-      <p className={styles.srOnly} role="status" aria-live="polite" aria-atomic="true">
-        {count > 0 ? `${messages[count - 1].sender}: ${messages[count - 1].text}` : ""}
-      </p>
-      {showContinue && (
-        <div className={styles.continue}>
-          <GarcyContinueArrow ready={ready} ariaLabel={continueLabel} onClick={() => void proceed()} />
-        </div>
-      )}
+      <p className="sr-only announcements" role="status" aria-live="polite" aria-atomic="true" />
     </section>
+  );
+  if (!stage) return scene;
+  return (
+    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="arriving">
+      {scene}
+    </div>
   );
 }
 

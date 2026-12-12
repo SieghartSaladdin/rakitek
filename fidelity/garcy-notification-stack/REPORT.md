@@ -1,17 +1,26 @@
 # Fidelity Report: garcy-notification-stack
 
 - **Kind / Level:** `section` / `organism`
-- **Composes:** `ui/garcy-notification-card`, `ui/garcy-continue-arrow`
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-notification-stack`
-- **Original state measured:** /#/opening after all four messages arrived (`.opening`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/section/garcy-notification-stack?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/#/opening`: stack ready (four messages, continue arrow).
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `opening.ts` <- `src/engine/opening.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `button-effects.ts` <- `src/engine/effects/button-effects.ts`
+- `opening.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/projects-final.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 7 | **0** | 17 |
-| 1024x768 | 7 | **0** | 17 |
+| 1920x980 | 7 | **0** | 5 |
+| 1024x768 | 7 | **0** | 5 |
 
 ## Screenshot berdampingan
 
@@ -22,7 +31,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- text: white-label sample copy instead of the original brand copy.
-- color/backgroundColor: colours come from `--rk-*` tokens through color-mix, so they round by a few units (e.g. #000 -> 2,2,2).
-- borderTop/borderBottom: 0px borders inherit the token text colour.
+- text: neutral sample copy instead of the source's brand copy.

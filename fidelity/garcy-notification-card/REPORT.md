@@ -1,17 +1,25 @@
 # Fidelity Report: garcy-notification-card
 
 - **Kind / Level:** `ui` / `molecule`
-- **Composes:** -
-- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`)
-- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-notification-card`
-- **Original state measured:** /#/opening (front `.notification`)
+- **Composes:** none
+- **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
+- **Live Extract Preview:** `http://localhost:3085/preview/ui/garcy-notification-card?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
+- **Original state measured:** `/#/opening`: front card of the collapsed stack after all four messages arrived.
+
+## Copy-first
+
+Engine and CSS are copied from the source (`rakitek/source-parity`):
+
+- `card.ts` <- `src/engine/opening.ts`
+- `dom.ts` <- `src/engine/dom.ts`
+- `card.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 8 | **0** | 23 |
-| 1024x768 | 8 | **0** | 23 |
+| 1920x980 | 8 | **0** | 4 |
+| 1024x768 | 8 | **0** | 4 |
 
 ## Screenshot berdampingan
 
@@ -22,7 +30,4 @@
 
 ## Beda yang disengaja (WARN)
 
-- fontRendered: proprietary Restart Soft / ABC Diatype Mono / Perfectly Nineties replaced by Figtree / Geist Mono / Newsreader italic (chosen by measured glyph width and inline line height).
-- width: text width follows the substitute font.
-- x/y: the preview places the component in the showcase stage, not at its spot in the original scene (position is not part of the component).
-- text: white-label sample copy instead of the original brand copy.
+- text: neutral sample copy instead of the source's brand copy.
