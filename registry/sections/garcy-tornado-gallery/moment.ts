@@ -1,6 +1,6 @@
 import { GALLERY_IMAGES } from "./content";
 import { $, baselineOf, clamp, ctx2d, mix, settle, shuffle, smooth, targetEl, type Motion } from "./dom";
-import { doc, win } from "./scope";
+import { doc, fontFamily, win } from "./scope";
 
 type Item = { card: HTMLDivElement; image: HTMLImageElement; index: number; scatter: number; spin: number };
 
@@ -44,8 +44,8 @@ export function createMomentScene(scene: HTMLElement, reducedMotion: Motion) {
     });
     preparePromise = Promise.allSettled([
       ...items.map(({ image }) => image.decode()),
-      document.fonts.load('600 25px "Restart Soft"'),
-      document.fonts.load('600 25px "Perfectly Nineties"'),
+      document.fonts.load(`600 25px ${fontFamily("display")}`),
+      document.fonts.load(`600 25px ${fontFamily("accent")}`),
     ]);
     position();
     return preparePromise;

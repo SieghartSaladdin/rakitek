@@ -29,7 +29,7 @@ export interface GarcyCommandPaletteProps {
  * The source's Ctrl/Command K studio search: the header keys that open it, then a glass window that grows from its
  * trigger over a pixel "TV" disruption, filters, keyboard results, the floppy disk and the contact window.
  */
-export function GarcyCommandPalette({
+function GarcyCommandPaletteMarkup({
   data = DEMO_MENU,
   defaultOpen = false,
   onNavigate,
@@ -76,6 +76,15 @@ export function GarcyCommandPalette({
           </button>
         </div>
       </header>
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyCommandPalette(props: GarcyCommandPaletteProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyCommandPaletteMarkup {...props} />
     </div>
   );
 }

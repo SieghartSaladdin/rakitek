@@ -29,7 +29,7 @@ export interface GarcyNotificationStackProps {
   onContinue?: () => void;
 }
 
-export function GarcyNotificationStack({
+function GarcyNotificationStackMarkup({
   id,
   messages = DEMO_MESSAGES,
   portraits = DEMO_PORTRAITS,
@@ -160,6 +160,15 @@ export function GarcyNotificationStack({
   return (
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="arriving">
       {scene}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyNotificationStack(props: GarcyNotificationStackProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyNotificationStackMarkup {...props} />
     </div>
   );
 }

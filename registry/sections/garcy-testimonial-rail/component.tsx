@@ -28,7 +28,7 @@ export interface GarcyTestimonialRailProps {
 }
 
 /** The source's testimonial carousel from the approach scene, at the foot of its stage. */
-export function GarcyTestimonialRail({
+function GarcyTestimonialRailMarkup({
   id,
   testimonials = DEMO_TESTIMONIALS,
   ariaLabel = "Client testimonials. Drag or use left and right arrows.",
@@ -80,6 +80,15 @@ export function GarcyTestimonialRail({
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="story">
       {rail}
       {dialog}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyTestimonialRail(props: GarcyTestimonialRailProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyTestimonialRailMarkup {...props} />
     </div>
   );
 }

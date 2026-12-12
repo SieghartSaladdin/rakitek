@@ -1,7 +1,7 @@
-@scope ([data-rk-style="garcy-glass-noir"]) {
+@scope ([data-garcy]) {
 :scope {
   color-scheme: dark;
-  font-family: var(--rk-font-display), Arial, sans-serif;
+  font-family: var(--rk-font-body), Arial, sans-serif;
   font-synthesis: none;
   --paper: var(--rk-paper);
   --mono: var(--rk-font-mono), "SFMono-Regular", Consolas, monospace;
@@ -42,13 +42,13 @@ button { border: 0; }
 .audio-channel { display: flex; align-items: center; gap: 12px; padding: 4px 4px 4px 12px; border-radius: 8px; background: color-mix(in srgb, var(--rk-fg) 20%, transparent); }
 .channel-icon { width: 15px; height: 11px; object-fit: contain; }
 .channel-icon.waveform { height: 14px; }
-.audio-channel button { display: grid; place-items: center; width: 39.5px; height: 39.32px; padding: 0; border-radius: 4px; background: color-mix(in srgb, var(--rk-fg) 3.53%, var(--rk-void)); }
+.audio-channel button { display: grid; place-items: center; width: 39.5px; height: 39.32px; padding: 0; border-radius: 4px; background: color-mix(in srgb, var(--rk-fg) 0.4%, var(--rk-bg)); }
 .audio-channel button.playing { background: var(--rk-fg); }
 .audio-channel button img { width: 11px; height: 12px; object-fit: contain; }
 .audio-channel button.playing img { width: 6px; }
 .audio-channel button:disabled { cursor: default; }
 .stage:is([data-phase="loading"],[data-phase="entry"],[data-phase="starting"]) .audio-controls { visibility: hidden; }
-.joy-label { position:absolute; z-index:10; left:35px; bottom:17px; margin:0; font:8px/1 monospace; text-transform:uppercase; color:color-mix(in srgb, var(--rk-fg) 81.57%, var(--rk-void)); opacity:0; pointer-events:none; }
+.joy-label { position:absolute; z-index:10; left:35px; bottom:17px; margin:0; font:8px/1 monospace; text-transform:uppercase; color:color-mix(in srgb, var(--rk-fg) 80.97%, var(--rk-bg)); opacity:0; pointer-events:none; }
 .stage[data-phase="story"] .joy-label { opacity:1; }
 @media(max-width:699px) {
  .joy-label { bottom:20px; }
@@ -65,7 +65,7 @@ button { isolation:isolate; }
 @media(max-width:699px){.joy-label { bottom:19px; }.project-controls { right:12px;bottom:90px; }}
 .stage:is([data-phase="case"],[data-phase="case-transition"]) .joy-label,.stage:is([data-phase="case"],[data-phase="case-transition"]) .audio-controls,.stage:is([data-phase="case"],[data-phase="case-transition"])>.spotlight,.stage:is([data-phase="case"],[data-phase="case-transition"]) .motion-toggle {visibility:hidden;}
 /* Shared Figma header: logo, platform search shortcut, contact. */
-.search-shortcut { display:grid; place-items:center; padding:0; width:45.925px; height:45.702px; border-radius:8px; background:var(--rk-void); color:color-mix(in srgb, var(--rk-fg) 72.16%, var(--rk-void)); }
+.search-shortcut { display:grid; place-items:center; padding:0; width:45.925px; height:45.702px; border-radius:8px; background:var(--rk-void); color:color-mix(in srgb, var(--rk-fg) 71.26%, var(--rk-bg)); }
 .shortcut-label { display:flex; align-items:center; gap:2px; padding:3px; border-radius:4.5px; font-size:14px; font-weight:400; letter-spacing:-.04em; line-height:1; }
 .shortcut-command { display:block; width:11.068px; height:11.045px; }
 .shortcut-command[hidden],.shortcut-control[hidden] { display:none; }

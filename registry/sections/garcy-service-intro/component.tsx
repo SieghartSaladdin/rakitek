@@ -26,7 +26,7 @@ export interface GarcyServiceIntroProps {
 }
 
 /** The source's service landing opener: eyebrow and muted lead column, centred uppercase headline, client wall. */
-export function GarcyServiceIntro({
+function GarcyServiceIntroMarkup({
   id,
   eyebrow = "Brand identity & packaging design · Berlin / Worldwide",
   intro = "Your brand should be recognisable before anyone reads its name.\n\nWe help new businesses find their visual voice and established brands move forward without losing what makes them valuable. From the first mark to the packaging, website and everyday communication, we build a system that belongs to you.\n\nWe are an independent design studio working across brand strategy, visual identity and packaging. Our starting point is your business, your audience and the difference you need people to notice.",
@@ -64,6 +64,15 @@ export function GarcyServiceIntro({
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyServiceIntro(props: GarcyServiceIntroProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyServiceIntroMarkup {...props} />
     </div>
   );
 }

@@ -19,7 +19,7 @@ export interface GarcyClientLogoWallProps {
 }
 
 /** The source's service-page client wall: one evenly spaced row that keeps swapping logos while it is on screen. */
-export function GarcyClientLogoWall({ logos = DEMO_LOGOS, ariaLabel = "Selected studio clients", stage = true, engine = true }: GarcyClientLogoWallProps) {
+function GarcyClientLogoWallMarkup({ logos = DEMO_LOGOS, ariaLabel = "Selected studio clients", stage = true, engine = true }: GarcyClientLogoWallProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEngine(ref, () => {
     if (!engine) return;
@@ -37,6 +37,15 @@ export function GarcyClientLogoWall({ logos = DEMO_LOGOS, ariaLabel = "Selected 
     </div>
   );
   return <div ref={ref} className={stage ? "stage service-surface" : undefined}>{wall}</div>;
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyClientLogoWall(props: GarcyClientLogoWallProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyClientLogoWallMarkup {...props} />
+    </div>
+  );
 }
 
 export default GarcyClientLogoWall;

@@ -32,7 +32,7 @@ export interface GarcyCaseBlocksProps {
   onBack?: () => void;
 }
 
-export function GarcyCaseBlocks({
+function GarcyCaseBlocksMarkup({
   id,
   project = DEMO_CASES[0],
   regionLabel = "Project details",
@@ -76,6 +76,17 @@ export function GarcyCaseBlocks({
   return (
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="case">
       {region}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyCaseBlocks(props: GarcyCaseBlocksProps) {
+  // `bare` renders inside a parent case region that already sits in a [data-garcy] root (the demo page).
+  if (props.bare) return <GarcyCaseBlocksMarkup {...props} />;
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyCaseBlocksMarkup {...props} />
     </div>
   );
 }

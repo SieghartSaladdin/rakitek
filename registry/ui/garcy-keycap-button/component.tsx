@@ -25,7 +25,7 @@ export interface GarcyKeycapButtonProps {
 const CLASS: Record<GarcyKeycapVariant, string> = { menu: "profile-button", search: "search-shortcut", contact: "contact" };
 
 /** One key of the source header tray. */
-export function GarcyKeycapButton({ variant = "search", ariaLabel = "Open studio search", imageSrc = ICONS.profile, onClick, disabled = false, engine = true }: GarcyKeycapButtonProps) {
+function GarcyKeycapButtonMarkup({ variant = "search", ariaLabel = "Open studio search", imageSrc = ICONS.profile, onClick, disabled = false, engine = true }: GarcyKeycapButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
   useEngine(ref, (root) => {
     if (!engine) return;
@@ -48,6 +48,15 @@ export function GarcyKeycapButton({ variant = "search", ariaLabel = "Open studio
       )}
       {variant === "contact" && <img src={ICONS.contact} alt="" width={46} height={46} />}
     </button>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyKeycapButton(props: GarcyKeycapButtonProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyKeycapButtonMarkup {...props} />
+    </div>
   );
 }
 

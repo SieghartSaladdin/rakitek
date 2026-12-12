@@ -1,9 +1,10 @@
-@scope ([data-rk-style="garcy-glass-noir"]) {
+@scope ([data-garcy]) {
 :scope {
   color-scheme: dark;
-  font-family: var(--rk-font-display), Arial, sans-serif;
+  font-family: var(--rk-font-body), Arial, sans-serif;
   font-synthesis: none;
   --paper: var(--rk-paper);
+  --mono: var(--rk-font-mono), "SFMono-Regular", Consolas, monospace;
   --card-width: 414px;
   --card-height: 103.142px;
   --card-gap: 12px;
@@ -19,7 +20,7 @@ button { isolation:isolate; }
 .button-pixelating .button-pixels { opacity:1; }
 .button-yellow { background:var(--rk-highlight)!important; color:var(--rk-accent-fg)!important; }
 .button-yellow img { filter:brightness(0); }
-.section-continue {position:absolute;bottom:75px;left:50%;transform:translateX(-50%);z-index:8;width:36px;height:36px;border:0;border-radius:50%;background:color-mix(in srgb, var(--rk-fg) 9.41%, transparent);color:color-mix(in srgb, var(--rk-fg) 73.33%, var(--rk-void));cursor:pointer;}
+.section-continue {position:absolute;bottom:75px;left:50%;transform:translateX(-50%);z-index:8;width:36px;height:36px;border:0;border-radius:50%;background:color-mix(in srgb, var(--rk-fg) 9.41%, transparent);color:color-mix(in srgb, var(--rk-fg) 72.47%, var(--rk-bg));cursor:pointer;}
 .section-continue:disabled {opacity:.25;cursor:default;}
 .story-continue {bottom:18px;opacity:0;visibility:hidden;}
 .story-continue.available {opacity:1;visibility:visible;}

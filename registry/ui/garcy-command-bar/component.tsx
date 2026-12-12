@@ -24,7 +24,7 @@ export interface GarcyCommandBarProps {
 }
 
 /** The source header tray: frosted glass holding the menu key, the search shortcut key and the contact key. */
-export function GarcyCommandBar({ onMenu, onSearch, onContact, menuLabel = "Studio navigation", searchLabel = "Open studio search", contactLabel = "Contact the studio", menuImageSrc = ICONS.profile, shortcut = true, engine = true }: GarcyCommandBarProps) {
+function GarcyCommandBarMarkup({ onMenu, onSearch, onContact, menuLabel = "Studio navigation", searchLabel = "Open studio search", contactLabel = "Contact the studio", menuImageSrc = ICONS.profile, shortcut = true, engine = true }: GarcyCommandBarProps) {
   const ref = useRef<HTMLDivElement>(null);
   const search = useRef(onSearch);
   search.current = onSearch;
@@ -68,6 +68,15 @@ export function GarcyCommandBar({ onMenu, onSearch, onContact, menuLabel = "Stud
           <img src={ICONS.contact} alt="" width={46} height={46} />
         </button>
       )}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyCommandBar(props: GarcyCommandBarProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyCommandBarMarkup {...props} />
     </div>
   );
 }

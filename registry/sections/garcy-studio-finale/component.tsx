@@ -73,7 +73,7 @@ function grain() {
   return `url("${canvas.toDataURL()}")`;
 }
 
-export function GarcyStudioFinale({
+function GarcyStudioFinaleMarkup({
   id,
   copy = [
     "You have seen what bold looks like. You know the difference between a brand that fits and one that defines. We build for people who refuse to be forgettable, who want something they are proud of before it even launches and that stays above the average.",
@@ -154,6 +154,15 @@ export function GarcyStudioFinale({
   return (
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="final">
       {scene}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyStudioFinale(props: GarcyStudioFinaleProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyStudioFinaleMarkup {...props} />
     </div>
   );
 }

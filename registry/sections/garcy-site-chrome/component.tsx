@@ -32,7 +32,7 @@ export interface GarcySiteChromeProps {
   engine?: boolean;
 }
 
-export function GarcySiteChrome({
+function GarcySiteChromeMarkup({
   id,
   logo = { src: ICONS.logo, label: "varsa studio, replay intro", href: "#" },
   onMenu,
@@ -132,6 +132,15 @@ export function GarcySiteChrome({
   return (
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="next">
       {chrome}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcySiteChrome(props: GarcySiteChromeProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcySiteChromeMarkup {...props} />
     </div>
   );
 }

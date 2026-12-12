@@ -38,7 +38,7 @@ const TESTIMONIALS: GarcyTestimonial[] = [
  * The source's ServiceDetails block (the FAQ is one part of that module): process, testimonial strip,
  * native-details FAQ, closing call to action and links to the other services.
  */
-export function GarcyServiceFaq({
+function GarcyServiceFaqMarkup({
   process = DEMO_PROCESS,
   testimonials = TESTIMONIALS,
   faqTitle = "A few things you might be wondering.",
@@ -109,6 +109,15 @@ export function GarcyServiceFaq({
         </button>
         <video className="testimonial-player" controls playsInline preload="none" aria-label="Client testimonial" />
       </dialog>
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyServiceFaq(props: GarcyServiceFaqProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyServiceFaqMarkup {...props} />
     </div>
   );
 }

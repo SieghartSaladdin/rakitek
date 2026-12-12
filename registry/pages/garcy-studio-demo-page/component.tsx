@@ -41,7 +41,7 @@ export function GarcyStudioDemoPage({ data = GARCY_STUDIO_DEMO_DATA, regionLabel
   });
   const { site } = data;
   return (
-    <div ref={ref} style={{ display: "contents" }}>
+    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
       <GarcyStageShell
         phase="loading"
         ariaLabel={site.name}

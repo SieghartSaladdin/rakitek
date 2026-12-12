@@ -21,7 +21,7 @@ export interface GarcyStageShellProps {
 }
 
 /** The source's page frame: a 4px paper bezel around one fixed, rounded, clipped stage with a soft cursor spotlight. */
-export function GarcyStageShell({ children, chrome, overlays, phase = "next", ariaLabel, engine = true }: GarcyStageShellProps) {
+function GarcyStageShellMarkup({ children, chrome, overlays, phase = "next", ariaLabel, engine = true }: GarcyStageShellProps) {
   const ref = useRef<HTMLElement>(null);
   useEngine(ref, (root) => {
     if (engine) setupSpotlight(root);
@@ -36,6 +36,15 @@ export function GarcyStageShell({ children, chrome, overlays, phase = "next", ar
       </main>
       {overlays}
     </>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyStageShell(props: GarcyStageShellProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyStageShellMarkup {...props} />
+    </div>
   );
 }
 

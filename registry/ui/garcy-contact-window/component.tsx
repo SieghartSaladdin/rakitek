@@ -19,7 +19,7 @@ export interface GarcyContactWindowProps {
 }
 
 /** The source's five-step "Let’s talk" window: details, service, budget slider, note, then a pixel-resolving check. */
-export function GarcyContactWindow({ data = DEMO_MENU, open = false, onClose, engine = true }: GarcyContactWindowProps) {
+function GarcyContactWindowMarkup({ data = DEMO_MENU, open = false, onClose, engine = true }: GarcyContactWindowProps) {
   const ref = useRef<HTMLDivElement>(null);
   const modal = useRef<{ open: () => void; close: () => void } | null>(null);
   const closed = useRef(onClose);
@@ -46,6 +46,15 @@ export function GarcyContactWindow({ data = DEMO_MENU, open = false, onClose, en
   }, [open]);
 
   return <div ref={ref} />;
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyContactWindow(props: GarcyContactWindowProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyContactWindowMarkup {...props} />
+    </div>
+  );
 }
 
 export default GarcyContactWindow;

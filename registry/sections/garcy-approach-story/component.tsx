@@ -44,7 +44,7 @@ function rich(text: string): ReactNode {
   ));
 }
 
-export function GarcyApproachStory({
+function GarcyApproachStoryMarkup({
   id,
   paragraphs = DEMO_PARAGRAPHS,
   title = { first: "For those", before: "who", insert: "don’t", after: "want", last: "to play it safe." },
@@ -136,6 +136,15 @@ export function GarcyApproachStory({
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="story">
       {scene}
       {dialog}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyApproachStory(props: GarcyApproachStoryProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyApproachStoryMarkup {...props} />
     </div>
   );
 }

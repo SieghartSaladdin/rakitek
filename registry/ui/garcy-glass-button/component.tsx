@@ -20,7 +20,7 @@ export interface GarcyGlassButtonProps {
 }
 
 /** The source's `.project-controls`: glass pills centred on the scene's continue baseline. Place it in a positioned parent. */
-export function GarcyGlassButton({ backLabel = "Back", nextLabel = "Continue", onBack, onNext, navLabel = "Project gallery navigation", engine = true }: GarcyGlassButtonProps) {
+function GarcyGlassButtonMarkup({ backLabel = "Back", nextLabel = "Continue", onBack, onNext, navLabel = "Project gallery navigation", engine = true }: GarcyGlassButtonProps) {
   const ref = useRef<HTMLElement>(null);
   useEngine(ref, () => {
     if (engine) setupButtonPixels(reducedMotion());
@@ -40,6 +40,15 @@ export function GarcyGlassButton({ backLabel = "Back", nextLabel = "Continue", o
         </button>
       )}
     </nav>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyGlassButton(props: GarcyGlassButtonProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyGlassButtonMarkup {...props} />
+    </div>
   );
 }
 

@@ -5,6 +5,11 @@ type Listening<T> = Pick<T, Extract<keyof T, "addEventListener" | "removeEventLi
 
 /** Root of the mounted component: the copied engine queries and appends inside it instead of `document`. */
 export const scope = { root: null as unknown as HTMLElement };
+/** Font stack behind a `--rk-font-*` token at the component root (the copied engine loads and draws with it). */
+export function fontFamily(role: "body" | "display" | "mono" | "accent") {
+  return getComputedStyle(scope.root).getPropertyValue(`--rk-font-${role}`).trim() || "sans-serif";
+}
+
 const added: Listener[] = [];
 
 function tracked<T extends EventTarget>(get: () => T): Listening<T> {

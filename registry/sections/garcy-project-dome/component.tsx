@@ -38,7 +38,7 @@ export interface GarcyProjectDomeProps {
   onOpenProject?: (project: GarcyDomeProject) => void;
 }
 
-export function GarcyProjectDome({
+function GarcyProjectDomeMarkup({
   id,
   projects = DEMO_PROJECTS,
   title = "Selected projects",
@@ -120,6 +120,15 @@ export function GarcyProjectDome({
   return (
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="projects">
       {scene}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyProjectDome(props: GarcyProjectDomeProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyProjectDomeMarkup {...props} />
     </div>
   );
 }

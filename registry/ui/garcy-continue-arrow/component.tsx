@@ -19,7 +19,7 @@ export interface GarcyContinueArrowProps {
 }
 
 /** The source's round scene-continue button. Place it in a positioned parent. */
-export function GarcyContinueArrow({ label = "Continue to final screen", available = true, placement = "story", onClick, engine = true }: GarcyContinueArrowProps) {
+function GarcyContinueArrowMarkup({ label = "Continue to final screen", available = true, placement = "story", onClick, engine = true }: GarcyContinueArrowProps) {
   const ref = useRef<HTMLButtonElement>(null);
   useEngine(ref, () => {
     if (!engine) return;
@@ -39,6 +39,15 @@ export function GarcyContinueArrow({ label = "Continue to final screen", availab
     >
       ↓
     </button>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyContinueArrow(props: GarcyContinueArrowProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyContinueArrowMarkup {...props} />
+    </div>
   );
 }
 

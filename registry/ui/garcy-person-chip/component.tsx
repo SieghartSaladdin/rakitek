@@ -22,7 +22,7 @@ export interface GarcyPersonChipProps {
 }
 
 /** Black attribution pill signing a testimonial: portrait or white play key, then name, role and company. Sits at the bottom-left of a positioned card. */
-export function GarcyPersonChip({ name, role, company, avatarSrc, onPlay, playLabel = `Play ${name}'s testimonial`, engine = true }: GarcyPersonChipProps) {
+function GarcyPersonChipMarkup({ name, role, company, avatarSrc, onPlay, playLabel = `Play ${name}'s testimonial`, engine = true }: GarcyPersonChipProps) {
   const ref = useRef<HTMLButtonElement>(null);
   useEngine(ref, (button) => {
     if (engine) setupPixelPlay(button, reducedMotion());
@@ -51,6 +51,15 @@ export function GarcyPersonChip({ name, role, company, avatarSrc, onPlay, playLa
         <span>{company}</span>
       </span>
     </button>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyPersonChip(props: GarcyPersonChipProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyPersonChipMarkup {...props} />
+    </div>
   );
 }
 

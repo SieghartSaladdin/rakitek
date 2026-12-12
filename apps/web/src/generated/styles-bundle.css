@@ -116,6 +116,50 @@
   }
 }
 /* Style: garcy-glass-noir */
+/* Extra tokens the garcy components read, defined for every style root so the components still render
+   under other styles: the black and paper of the source stage, an accent font that falls back to the
+   display font, and the source's fixed decorative colours (floppy disk plastics, stage gradient ends,
+   tile shading), keyed by their exact source value. */
+[data-rk-style] {
+  --rk-void: #000000;
+  --rk-paper: #fafafa;
+  --rk-font-accent: var(--rk-font-display);
+  --rk-garcy-000101: #000101;
+  --rk-garcy-070909: #070909;
+  --rk-garcy-090b08: #090b08;
+  --rk-garcy-0b0e10: #0b0e10;
+  --rk-garcy-101111: #101111;
+  --rk-garcy-101212: #101212;
+  --rk-garcy-121416: #121416;
+  --rk-garcy-181919: #181919;
+  --rk-garcy-1a1003: #1a1003;
+  --rk-garcy-25271c: #25271c;
+  --rk-garcy-25272a: #25272a;
+  --rk-garcy-292c1c: #292c1c;
+  --rk-garcy-2f3131: #2f3131;
+  --rk-garcy-33393b: #33393b;
+  --rk-garcy-414648: #414648;
+  --rk-garcy-49ff62: #49ff62;
+  --rk-garcy-72777b: #72777b;
+  --rk-garcy-7dff8b: #7dff8b;
+  --rk-garcy-804e0d: #804e0d;
+  --rk-garcy-82ffff: #82ffff;
+  --rk-garcy-8e938b: #8e938b;
+  --rk-garcy-909697: #909697;
+  --rk-garcy-94999a: #94999a;
+  --rk-garcy-9d9e80: #9d9e80;
+  --rk-garcy-9fa5a5: #9fa5a5;
+  --rk-garcy-c4c8c8: #c4c8c8;
+  --rk-garcy-c9ff47: #c9ff47;
+  --rk-garcy-d6d9d9: #d6d9d9;
+  --rk-garcy-d9ff47: #d9ff47;
+  --rk-garcy-dde1dd: #dde1dd;
+  --rk-garcy-dfdfd7: #dfdfd7;
+  --rk-garcy-e1e3df: #e1e3df;
+  --rk-garcy-efff47: #efff47;
+  --rk-garcy-ff85bb: #ff85bb;
+}
+
 [data-rk-style="garcy-glass-noir"] {
   --rk-bg: #080808;
   --rk-surface: #1c1c1c;

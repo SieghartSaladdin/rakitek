@@ -1,9 +1,10 @@
-@scope ([data-rk-style="garcy-glass-noir"]) {
+@scope ([data-garcy]) {
 :scope {
   color-scheme: dark;
-  font-family: var(--rk-font-display), Arial, sans-serif;
+  font-family: var(--rk-font-body), Arial, sans-serif;
   font-synthesis: none;
   --paper: var(--rk-paper);
+  --mono: var(--rk-font-mono), "SFMono-Regular", Consolas, monospace;
   --card-width: 414px;
   --card-height: 103.142px;
   --card-gap: 12px;

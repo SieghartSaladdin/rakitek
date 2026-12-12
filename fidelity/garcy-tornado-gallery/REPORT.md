@@ -31,3 +31,4 @@ Engine and CSS are copied from the source (`rakitek/source-parity`):
 
 ## Beda yang disengaja (WARN)
 
+- Tidak ada.

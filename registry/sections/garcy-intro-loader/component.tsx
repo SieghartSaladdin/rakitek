@@ -34,7 +34,7 @@ export interface GarcyIntroLoaderProps {
   onEnter?: (sound: boolean) => void | Promise<void>;
 }
 
-export function GarcyIntroLoader({
+function GarcyIntroLoaderMarkup({
   id,
   imageSrc = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=75&auto=format&fit=crop",
   introLines = ["A brand that feels like you.", "Something people stop for, mid-scroll and mid-street.", "That is what you are after."],
@@ -106,6 +106,15 @@ export function GarcyIntroLoader({
   return (
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="loading">
       {scene}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyIntroLoader(props: GarcyIntroLoaderProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyIntroLoaderMarkup {...props} />
     </div>
   );
 }

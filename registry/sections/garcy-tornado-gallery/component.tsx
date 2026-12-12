@@ -30,7 +30,7 @@ export interface GarcyTornadoGalleryProps {
   onContinue?: () => void;
 }
 
-export function GarcyTornadoGallery({
+function GarcyTornadoGalleryMarkup({
   id,
   images = DEMO_GALLERY,
   headline = { first: "We design", insert: "for", last: "that moment." },
@@ -103,6 +103,15 @@ export function GarcyTornadoGallery({
   return (
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="next">
       {scene}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyTornadoGallery(props: GarcyTornadoGalleryProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyTornadoGalleryMarkup {...props} />
     </div>
   );
 }

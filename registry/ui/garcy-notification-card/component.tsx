@@ -27,7 +27,7 @@ const MESSAGES: GarcyNotificationMessage[] = [
 ];
 
 /** Phone-style frosted message notification built by the source's `notificationCard`, in its collapsed stack. Place it in a positioned parent. */
-export function GarcyNotificationCard({ messages = MESSAGES, listLabel = "Messages" }: GarcyNotificationCardProps) {
+function GarcyNotificationCardMarkup({ messages = MESSAGES, listLabel = "Messages" }: GarcyNotificationCardProps) {
   const ref = useRef<HTMLOListElement>(null);
   useEngine(ref, (list) => {
     const cards = messages.map((message) => {
@@ -46,6 +46,15 @@ export function GarcyNotificationCard({ messages = MESSAGES, listLabel = "Messag
   return (
     <div className="notifications" data-ready="true">
       <ol ref={ref} className="notification-list" aria-label={listLabel} />
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyNotificationCard(props: GarcyNotificationCardProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyNotificationCardMarkup {...props} />
     </div>
   );
 }

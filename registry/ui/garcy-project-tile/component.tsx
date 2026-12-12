@@ -30,7 +30,7 @@ const PROJECTS: GarcyProjectTileItem[] = [
 ];
 
 /** The source's portfolio tile rail: full-bleed 458:498 tiles with a darkening gradient, name and stacked service tags. */
-export function GarcyProjectTile({ projects = PROJECTS, ariaLabel = "Selected projects", engine = true }: GarcyProjectTileProps) {
+function GarcyProjectTileMarkup({ projects = PROJECTS, ariaLabel = "Selected projects", engine = true }: GarcyProjectTileProps) {
   const ref = useRef<HTMLElement>(null);
   useEngine(ref, () => {
     if (engine) bootServicePage();
@@ -54,6 +54,15 @@ export function GarcyProjectTile({ projects = PROJECTS, ariaLabel = "Selected pr
         </a>
       ))}
     </section>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyProjectTile(props: GarcyProjectTileProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyProjectTileMarkup {...props} />
+    </div>
   );
 }
 

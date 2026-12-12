@@ -29,7 +29,7 @@ export interface GarcyCaseHeroProps {
   onBack?: () => void;
 }
 
-export function GarcyCaseHero({
+function GarcyCaseHeroMarkup({
   id,
   project = DEMO_CASES[0],
   regionLabel = "Project details",
@@ -71,6 +71,17 @@ export function GarcyCaseHero({
   return (
     <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="case">
       {region}
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyCaseHero(props: GarcyCaseHeroProps) {
+  // `bare` renders inside a parent case region that already sits in a [data-garcy] root (the demo page).
+  if (props.bare) return <GarcyCaseHeroMarkup {...props} />;
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyCaseHeroMarkup {...props} />
     </div>
   );
 }

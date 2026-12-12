@@ -1,6 +1,6 @@
 import { ENTRY_LOGO, ENTRY_PRELOAD } from "./content";
 import { $, ctx2d, reducedMotion } from "./dom";
-import { scope, win } from "./scope";
+import { fontFamily, scope, win } from "./scope";
 import { animateEntryBackground } from "./entry-background";
 import { drawCover, orderedDither } from "./dither";
 import { animateEntryLogo } from "./logo-animation";
@@ -28,9 +28,9 @@ export async function prepareEntry({ stage, soundBytes, onEnter }: EntryOptions)
   const assets: Promise<unknown>[] = [
     image.decode(),
     ...ENTRY_PRELOAD.map((src, i) => loadImage(src, i ? "auto" : "high")),
-    document.fonts.load('18px "Restart Soft"'),
-    document.fonts.load('500 11px "Restart Soft"'),
-    document.fonts.load('10px "ABC Diatype Mono"'),
+    document.fonts.load(`18px ${fontFamily("body")}`),
+    document.fonts.load(`500 11px ${fontFamily("body")}`),
+    document.fonts.load(`10px ${fontFamily("mono")}`),
     soundBytes,
   ];
   let completed = 0, resourcesReady = false, lastStep = -1;

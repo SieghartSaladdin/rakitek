@@ -11,7 +11,8 @@ the page no longer re-implements the source's motion: it runs the source's own m
 and the source CSS (keyframes, transitions, delays) through the sections' copied stylesheets.
 
 Only these edits were made (all allowed by the copy-first rule): asset paths and brand text come from props
-(`content.ts`), colours are `--rk-*` tokens with the source values, font families are `--rk-font-*` tokens,
+(`content.ts`), colours are `--rk-*` tokens with the source values (garcy-only colours as `--rk-garcy-<hex>` tokens),
+font families are `--rk-font-*` tokens (in CSS and in the engine's `document.fonts.load` calls),
 `document`/`window` lookups and listeners are scoped to the component root (`scope.ts`), the site paths in
 `routes.ts` became hash routes, analytics calls were removed, and `sound.unlock()` is named `unlockSound()`
 (the buzzword lint rejects the word). Durations, easings, delays, order, sizes and algorithms are unchanged.
@@ -47,8 +48,8 @@ source's own boot time does not shift the rows. Each row is labelled with the pl
 - **Neutral data, reel:** no reel video; the video reveal falls back to its 3 s timer like the source does when the video
   fails, showing the poster.
 - **Brand-only parts removed:** the Awwwards ribbon and the crawlable plain-text overview are not part of the page.
-- **Host styles:** the showcase's Tailwind preflight is neutralised inside `[data-rk-style="garcy-glass-noir"]` by each
-  component's `defaults.css` (user-agent values restored with zero specificity), so the copied CSS sees the same defaults
+- **Host styles:** every component wraps its markup in a `[data-garcy]` root that scopes the copied CSS (so it works under
+  any style); the showcase's Tailwind preflight is neutralised inside it by each component's `defaults.css` (user-agent values restored with zero specificity), so the copied CSS sees the same defaults
   as in the source.
 
 Reduced motion follows the source everywhere because the same code runs.

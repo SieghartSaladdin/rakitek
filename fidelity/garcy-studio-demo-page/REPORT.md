@@ -37,6 +37,7 @@ Engine and CSS are copied from the source (`rakitek/source-parity`):
 - `story.ts` <- `src/engine/scenes/story.ts`
 - `story-carousel.ts` <- `src/engine/scenes/story-carousel.ts`
 - `types.ts` <- `src/data/types.ts`
+- `menu.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/moment-story.css` + `src/styles/projects-final.css` + `src/styles/case.css` + `src/styles/menu.css` + `src/styles/contact-floppy.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
@@ -55,6 +56,7 @@ Engine and CSS are copied from the source (`rakitek/source-parity`):
 ## Beda yang disengaja (WARN)
 
 - text: neutral sample copy instead of the source's brand copy.
+
 ## Verifikasi 2 langkah
 
 1. **Data asli (assembly check):** the page rendered with the source's own data module and media (temporary, not committed: the source `src/data` and a local symlink to its `public/assets`, so the copied engine runs on the same files).

@@ -1,15 +1,16 @@
-@scope ([data-rk-style="garcy-glass-noir"]) {
+@scope ([data-garcy]) {
 :scope {
   color-scheme: dark;
-  font-family: var(--rk-font-display), Arial, sans-serif;
+  font-family: var(--rk-font-body), Arial, sans-serif;
   font-synthesis: none;
   --paper: var(--rk-paper);
+  --mono: var(--rk-font-mono), "SFMono-Regular", Consolas, monospace;
   --card-width: 414px;
   --card-height: 103.142px;
   --card-gap: 12px;
   --opening-position: 50%;
 }
-.moment-title { position: absolute; z-index: 3; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 230px; margin: 0; color: color-mix(in srgb, var(--rk-fg) 90.59%, var(--rk-void)); font: 600 24.615px/.9 var(--rk-font-display), sans-serif; letter-spacing: -1.4769px; text-transform: uppercase; text-align: center; perspective: 500px; text-shadow: 0 1px 12px color-mix(in srgb, var(--rk-void) 26.67%, transparent); }
+.moment-title { position: absolute; z-index: 3; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 230px; margin: 0; color: color-mix(in srgb, var(--rk-fg) 90.28%, var(--rk-bg)); font: 600 24.615px/.9 var(--rk-font-display), sans-serif; letter-spacing: -1.4769px; text-transform: uppercase; text-align: center; perspective: 500px; text-shadow: 0 1px 12px color-mix(in srgb, var(--rk-void) 26.67%, transparent); }
 .moment-words { display: block; opacity: 0; }
 .moment-words>span { display: block; }
 .moment-words .moment-line { display: flex; justify-content: center; align-items: baseline; }

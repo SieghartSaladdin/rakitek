@@ -26,7 +26,7 @@ export interface GarcyFloppyDiskProps {
 }
 
 /** The source's solid CSS 3D floppy disk from the studio search window. Place it in a positioned parent. */
-export function GarcyFloppyDisk({
+function GarcyFloppyDiskMarkup({
   logoSrc = ICONS.logo,
   letter = "n",
   edition = ["JOY THROUGH DESIGN", "STUDIO ARCHIVE / 01"],
@@ -56,6 +56,15 @@ export function GarcyFloppyDisk({
         {caption[0]}
         <span>{caption[1]}</span>
       </p>
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyFloppyDisk(props: GarcyFloppyDiskProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyFloppyDiskMarkup {...props} />
     </div>
   );
 }

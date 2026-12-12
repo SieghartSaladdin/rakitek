@@ -1,7 +1,7 @@
-@scope ([data-rk-style="garcy-glass-noir"]) {
+@scope ([data-garcy]) {
 :scope {
   color-scheme: dark;
-  font-family: var(--rk-font-display), Arial, sans-serif;
+  font-family: var(--rk-font-body), Arial, sans-serif;
   font-synthesis: none;
   --paper: var(--rk-paper);
   --mono: var(--rk-font-mono), "SFMono-Regular", Consolas, monospace;
@@ -17,8 +17,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 button { border: 0; }
 .person { position:absolute; left:10px; bottom:10px; display:flex; align-items:center; gap:8px; background:var(--rk-void); border-radius:6px; padding:2px 14px 2px 2px; text-align:left; }
 .person>img { width:45px; height:45px; object-fit:cover; border-radius:6px; }
-.person p,.person-label { margin:0; color:var(--rk-fg); font:500 9.354px/1.2 var(--rk-font-display),sans-serif; }
-.person p span,.person-label>span { display:block; color:color-mix(in srgb, var(--rk-fg) 55.29%, var(--rk-void)); }
+.person p,.person-label { margin:0; color:var(--rk-fg); font:500 9.354px/1.2 var(--rk-font-body),sans-serif; }
+.person p span,.person-label>span { display:block; color:color-mix(in srgb, var(--rk-fg) 53.85%, var(--rk-bg)); }
 .play-square { position:relative; display:block; flex:0 0 45px; width:45px; height:45px; border-radius:6px; overflow:hidden; }
 .play-square>img,.play-pixels { position:absolute; inset:0; width:45px; height:45px; }
 .play-pixels { opacity:0; pointer-events:none; }

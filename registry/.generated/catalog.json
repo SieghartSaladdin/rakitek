@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:15:49.563Z",
+  "generatedAt": "2026-12-12T16:41:24.872Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -2085,6 +2085,10 @@
         {
           "name": "defaults.css",
           "path": "registry/ui/garcy-testimonial-card/defaults.css"
+        },
+        {
+          "name": "demo-card.ts",
+          "path": "registry/ui/garcy-testimonial-card/demo-card.ts"
         },
         {
           "name": "dom.ts",

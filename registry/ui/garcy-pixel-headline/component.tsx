@@ -22,7 +22,7 @@ export interface GarcyPixelHeadlineProps {
 }
 
 /** Compact uppercase headline that rasterises its own words, reveals them through 8, 4 and 2 px noise cells and flips an italic word in. */
-export function GarcyPixelHeadline({ first = "We design", insert = "for", last = "that moment.", delayMs = 1300, height = 240, engine = true, onComplete }: GarcyPixelHeadlineProps) {
+function GarcyPixelHeadlineMarkup({ first = "We design", insert = "for", last = "that moment.", delayMs = 1300, height = 240, engine = true, onComplete }: GarcyPixelHeadlineProps) {
   const ref = useRef<HTMLDivElement>(null);
   const done = useRef(onComplete);
   done.current = onComplete;
@@ -47,6 +47,15 @@ export function GarcyPixelHeadline({ first = "We design", insert = "for", last =
         </span>
         <canvas className="headline-pixels" aria-hidden="true" />
       </h2>
+    </div>
+  );
+}
+
+/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
+export function GarcyPixelHeadline(props: GarcyPixelHeadlineProps) {
+  return (
+    <div data-garcy="" style={{ display: "contents" }}>
+      <GarcyPixelHeadlineMarkup {...props} />
     </div>
   );
 }

@@ -6,7 +6,8 @@ const card = { position: "relative" as const, width: 331, height: 120, borderRad
 
 export default function GarcyPersonChipPreview() {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", padding: 40, borderRadius: 20, background: "var(--rk-bg)" }}>
+    // The quote chip sits in a supplied-testimonial card in the source; data-garcy puts that card inside the copied CSS scope.
+    <div data-garcy="" style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", padding: 40, borderRadius: 20, background: "var(--rk-bg)" }}>
       <div className="supplied-testimonial" style={card}>
         <GarcyPersonChip name="Ana Kovac" role="Head of Marketing" company="Northwind" avatarSrc="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&q=80&auto=format&fit=crop" />
       </div>

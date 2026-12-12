@@ -21,8 +21,8 @@ Engine and CSS are copied from the source (`rakitek/source-parity`):
 
 | Viewport | Elemen | FAIL | WARN |
 | --- | ---: | ---: | ---: |
-| 1920x980 | 10 | **0** | 19 |
-| 1024x768 | 10 | **0** | 19 |
+| 1920x980 | 10 | **0** | 2 |
+| 1024x768 | 10 | **0** | 2 |
 
 ## Screenshot berdampingan
 
@@ -33,6 +33,4 @@ Engine and CSS are copied from the source (`rakitek/source-parity`):
 
 ## Beda yang disengaja (WARN)
 
-- color/backgroundColor: colours come from `--rk-*` tokens (exact values, through `color-mix`), reported as `color(srgb ...)` instead of `rgb(...)`.
-- borderTop/borderBottom: 0px borders report the inherited text colour, which follows the token colour.
 - text: neutral sample copy instead of the source's brand copy.
