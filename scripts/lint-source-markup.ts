@@ -24,12 +24,13 @@ export function isJsxTextLine(raw: string): boolean {
 
 /** Extra normalisation for an already normalised .tsx line. */
 export function normaliseJsx(norm: string): string {
-  let s = norm.toLowerCase();
-  s = s.replace(/(aria-label|aria-description|alt|title|placeholder|label|content)=("[^"]*"|\{[^{}]*\})/g, "$1=TEXT");
-  s = s.replace(/(href|src|poster)=("[^"]*"|\{[^{}]*\}|URL)/g, "$1=URL");
+  // Attribute values: "literal", {`template ${x}`}, {expr}, or a path already folded to URL.
+  const value = String.raw`("[^"]*"|\{` + "`[^`]*`" + String.raw`\}|\{[^{}]*\}|URL)`;
+  let s = norm.replace(new RegExp(String.raw`(aria-label|aria-description|alt|title|placeholder|label|content)=` + value, "g"), "$1=TEXT");
+  s = s.replace(new RegExp(String.raw`(href|src|poster)=` + value, "g"), "$1=URL");
   for (let i = 0; i < 3; i += 1) s = s.replace(/>([^<>{}]+|\{[^{}]*\})</g, ">TEXT<");
-  s = s.replace(/^export(default)?function[\w$]+\(.*\)\{$/, "FN");
-  return s;
+  s = s.toLowerCase();
+  return s.replace(/^export(default)?function[\w$]+\(.*\)\{$/, "FN");
 }
 
 function resolveSourceRoot(base: string, sourceRef: string): string | null {

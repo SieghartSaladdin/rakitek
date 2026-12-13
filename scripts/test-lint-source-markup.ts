@@ -41,6 +41,12 @@ export function testSourceMarkup(makeFixture: MakeFixture) {
     .replace("        Back\n", "        {labels.back}\n");
   const ok = compareCopy(copyTsx, SOURCE_TSX, true);
   assert.ok(ok.ratio >= 0.85 && ok.numberDrift.length === 0, `markup copy should pass: ${JSON.stringify(ok)}`);
+  const pathToProp = compareCopy(
+    '<img src={media.back} alt="" width={10} />\n<a href={project.href}>x</a>\n<a href={to}>y</a>',
+    '<img src="/assets/a.svg" alt="" width={10} />\n<a href={`/projects/${project.slug}/`}>x</a>\n<a href="/contact/">y</a>',
+    true,
+  );
+  assert.equal(pathToProp.ratio, 1, `src/href literal -> prop must count as allowed: ${JSON.stringify(pathToProp)}`);
   const resized = compareCopy(copyTsx.replace("width={10}", "width={12}"), SOURCE_TSX, true);
   assert.ok(resized.numberDrift.length > 0, "changed size in markup must still be caught");
 
