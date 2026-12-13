@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { ImportLintIssue } from "./lint-imports";
+import { isJsxTextLine, normaliseJsx } from "./lint-source-markup";
 
 
 // rakitek/source-parity: extraction copies the REA source, it does not rewrite it.
@@ -56,12 +57,12 @@ export function normaliseLine(raw: string): string {
   return s.replace(/\s+/g, "").replace(/[;,]+$/, "");
 }
 
-function codeLines(text: string): { norm: string; line: number }[] {
+function codeLines(text: string, jsx = false): { norm: string; line: number }[] {
   const out: { norm: string; line: number }[] = [];
   text.split(/\r?\n/).forEach((raw, i) => {
     const t = raw.trim();
     if (!t || isComment(t)) return;
-    const norm = normaliseLine(t);
+    const norm = jsx && isJsxTextLine(t) ? "TEXT" : jsx ? normaliseJsx(normaliseLine(t)) : normaliseLine(t);
     if (norm) out.push({ norm, line: i + 1 });
   });
   return out;
@@ -102,9 +103,10 @@ export interface ParityResult {
   numberDrift: Array<{ line: number; values: string[] }>;
 }
 
-export function compareCopy(copyText: string, sourceText: string): ParityResult {
-  const copy = codeLines(copyText);
-  const source = codeLines(sourceText);
+/** `jsx`: the copy is a .tsx/.jsx file, so JSX text and media moved to props count as allowed edits. */
+export function compareCopy(copyText: string, sourceText: string, jsx = false): ParityResult {
+  const copy = codeLines(copyText, jsx);
+  const source = codeLines(sourceText, jsx);
   const pairs = align(copy.map((l) => l.norm), source.map((l) => l.norm));
   const drift: ParityResult["numberDrift"] = [];
   const anchors: Array<[number, number]> = [[-1, -1], ...pairs, [copy.length, source.length]];
@@ -204,7 +206,7 @@ export function checkSourceParity(root: string, issues: ImportLintIssue[], optio
         }
         copiedLines += nonBlankLines(copyPath);
         const sourceText = sources.map((s) => fs.readFileSync(path.join(sourceRoot, s), "utf8")).join("\n");
-        const result = compareCopy(fs.readFileSync(copyPath, "utf8"), sourceText);
+        const result = compareCopy(fs.readFileSync(copyPath, "utf8"), sourceText, /\.[jt]sx$/.test(ref.file));
         if (result.ratio < MIN_COPY_RATIO) {
           push(copyRel, 1, `Hanya ${(result.ratio * 100).toFixed(0)}% baris sama dengan ${sources.join(" + ")} (minimal ${MIN_COPY_RATIO * 100}%). Salin kodenya; yang boleh diubah hanya aset, teks brand, warna->token, font, dan scoping ke root.`);
         }

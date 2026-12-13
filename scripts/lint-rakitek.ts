@@ -7,6 +7,7 @@ import { checkReuse } from "./lint-reuse";
 import { checkLintSuppressions } from "./lint-suppressions";
 import { checkSourceParity, copiedFiles } from "./lint-source-parity";
 import { checkCopyHygiene } from "./lint-copy-hygiene";
+import { checkSourceMarkup } from "./lint-source-markup";
 
 interface LintIssue {
   rule: string;
@@ -211,6 +212,7 @@ function main() {
   const notices: string[] = [];
   checkSourceParity(ROOT, issues, { notices });
   checkCopyHygiene(ROOT, issues);
+  checkSourceMarkup(ROOT, issues);
   notices.forEach((n) => console.log(n));
 
   if (issues.length === 0) {
