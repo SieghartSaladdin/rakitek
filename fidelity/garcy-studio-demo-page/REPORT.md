@@ -1,15 +1,19 @@
 # Fidelity Report: garcy-studio-demo-page
 
 - **Kind / Level:** `page` / `page`
-- **Composes:** `templates/garcy-stage-shell`, `sections/garcy-intro-loader`, `sections/garcy-tornado-gallery`, `sections/garcy-case-hero`, `sections/garcy-case-blocks`, `sections/garcy-approach-story`, `sections/garcy-project-dome`, `sections/garcy-studio-finale`, `sections/garcy-notification-stack`, `sections/garcy-site-chrome`
+- **Composes:** `templates/garcy-stage-shell`, `sections/garcy-intro-loader`, `sections/garcy-tornado-gallery`, `sections/garcy-case-blocks`, `sections/garcy-approach-story`, `sections/garcy-project-dome`, `sections/garcy-studio-finale`, `sections/garcy-notification-stack`, `sections/garcy-site-chrome`
 - **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
 - **Live Extract Preview:** `http://localhost:3085/preview/page/garcy-studio-demo-page?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
 - **Original state measured:** `/studio/` vs `#studio` (full stage: chrome + studio finale), neutral data.
 
 ## Copy-first
 
-Engine and CSS are copied from the source (`rakitek/source-parity`):
+Markup (the source React components), engine and CSS are copied from the source (`rakitek/source-parity`). The `data-rk-garcy` scope attribute sits on the copied root element itself, so the DOM has no extra wrapper:
 
+- `Experience.tsx` <- `src/components/experience/Experience.tsx`
+- `CaseStudies.tsx` <- `src/components/experience/CaseStudies.tsx`
+- `CasePage.tsx` <- `src/components/case/CasePage.tsx`
+- `routes.ts` <- `src/engine/routes.ts`
 - `app.ts` <- `src/engine/app.ts`
 - `scene-input.ts` <- `src/engine/scene-input.ts`
 - `notification-sound.ts` <- `src/engine/notification-sound.ts`
@@ -38,6 +42,9 @@ Engine and CSS are copied from the source (`rakitek/source-parity`):
 - `story-carousel.ts` <- `src/engine/scenes/story-carousel.ts`
 - `types.ts` <- `src/data/types.ts`
 - `menu.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/moment-story.css` + `src/styles/projects-final.css` + `src/styles/case.css` + `src/styles/menu.css` + `src/styles/contact-floppy.css`
+- `testimonial-videos.ts` <- `src/engine/testimonial-videos.ts`
+- `contact-steps.ts` <- `src/engine/menu/contact-steps.ts`
+- `menu-markup.ts` <- `src/engine/menu/menu-markup.ts`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
@@ -63,11 +70,19 @@ Engine and CSS are copied from the source (`rakitek/source-parity`):
    - `/studio/` vs `#studio`: 14 elements, **0 FAIL, 0 WARN** at 1920 and 1024 (`step1-original-*` vs `step1-extract-*`).
    - Case hero `/projects/aomu/` vs `#case/aomu`: 12 elements, **0 FAIL, 0 WARN** at 1920 and 1024 (`step1-case-hero-*`).
    - Case body (every block revealed, first row scrolled to the top): 11 elements, **0 FAIL, 0 WARN** at 1920 and 1024 (`step1-case-body-*`).
-2. **Data netral:** `studio.ts` + `demo-*.ts` (varsa.studio, Unsplash photos, nine neutral case studies). `original-*`/`extract-*` here are the neutral `#studio` run: 0 FAIL at 1920 and 1024 (WARN: neutral copy and photos). Every scene (`#messages`, `#moments`, `#work`, `#approach` at its end, `#studio`, `#case/harbor` scrolled to its end) was checked at 1920, 1024 and 375: `scrollWidth - innerWidth = 0`, the case region has no horizontal overflow, and no text box is clipped (the only clipped boxes are screen-reader-only text, the warped dome tiles and the finale scene's own `overflow: hidden`). The fixed Back pill covers content while the case scrolls, as in the source.
+2. **Data netral:** `studio.ts` + `demo-*.ts` (varsa.studio, Unsplash photos, nine neutral case studies). `original-*`/`extract-*` here are the neutral `#studio` run: 0 FAIL at 1920 and 1024 (WARN: neutral copy and photos). Every scene (`#messages`, `#moments`, `#work`, `#approach` at its end, `#studio`, `#case/harbor` scrolled to its end) was checked at 1920, 1024 and 375: `scrollWidth - innerWidth = 0`, the case region has no horizontal overflow, and no visible text box is clipped. The fixed Back pill covers content while the case scrolls, as in the source.
+
+## DOM structure
+
+The page renders the source's `Experience.tsx` (copied), and each scene renders its section's copy of the source scene component with `data-rk-garcy` on the copied root, so there is no wrapper element. Element tree under `main.stage` (tag and classes, three levels, repeated lists collapsed): `dom-source.txt` (source `/`) vs `dom-extract.txt` (this page). They are identical except for content: the source's Awwwards ribbon (`a.awwwards-ribbon`, a brand part not copied), four more `article.case-page` (the source has 13 case studies, the neutral data 9), and the reel's `<source>` (the neutral data has no reel video).
+
+## Fonts
+
+The public substitutes were chosen by measurement: [FONTS.md](FONTS.md) (score tables and `fonts-compare.jpg`).
 
 ## Scene orchestration
 
-The page runs the source orchestrator itself: `app.ts`, `scene-input.ts`, `routes.ts` (hash routes instead of the source's site paths) and every scene module are copied into this folder, and the sections only supply markup and CSS (`stage={false}`, `engine={false}`). Deep links: `#messages`, `#moments`, `#work`, `#approach`, `#clients`, `#testimonials`, `#studio`, `#case/<slug>`; `?open=search` / `?open=contact` open a window on the studio scene. A dome tile or a "Project" search result opens `#case/<slug>` (new history entry); Back, "Back to projects" and Escape return to the dome.
+The page runs the source orchestrator itself: `app.ts`, `scene-input.ts`, `routes.ts` (the source file; site paths became hashes) and every scene module are copied into this folder, the stage is the copied `Experience.tsx`, and the sections only supply their copied scene markup and CSS (`stage={false}`, `engine={false}`). Deep links: `#messages`, `#moments`, `#work`, `#approach`, `#clients`, `#testimonials`, `#studio`, `#case/<slug>`; `?open=search` / `?open=contact` open a window on the studio scene. A dome tile or a "Project" search result opens `#case/<slug>` (new history entry); Back, "Back to projects" and Escape return to the dome.
 
 ## Motion
 

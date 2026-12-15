@@ -3,7 +3,7 @@ import type { GarcyTeamMember } from "@registry/sections/garcy-studio-finale/com
 import { ICONS } from "./assets";
 import { configureMenu, DEMO_MENU, type GarcyMenuData } from "./configure";
 import {
-  CLIENT_LOGOS, ENTRY_LOGO, ENTRY_PRELOAD, GALLERY_IMAGES, LOGO_SRC, MESSAGES, PORTRAIT_SRCS, PROJECTS, REEL, SITE, SOUND,
+  CLIENT_LOGOS, ENTRY_LOGO, ENTRY_PRELOAD, GALLERY_IMAGES, LOGO_SRC, MESSAGES, PORTRAIT_SRCS, PROJECTS, REEL, SECTION_PAGES, SITE, SOUND,
   STUDIO_PHOTO_ALT, TRACKS, VIDEO_FULL, VIDEO_PORTRAIT, type GalleryImage,
 } from "./content";
 import { DEMO_CASES } from "./demo-cases";
@@ -21,7 +21,7 @@ export interface GarcyStudioData {
   /** Dome cards and case pages (`#case/<slug>`). */
   projects: CaseStudy[];
   story: { paragraphs: string[]; logos: { name: string; src: string }[]; testimonials: GarcyTestimonial[] };
-  finale: { copy: string[]; titleLines: string[]; mark: { src: string; alt: string }; team: GarcyTeamMember[]; studioPhotoAlt: string };
+  finale: { copy: string[]; titleLines: [string, string, string]; mark: { src: string; alt: string }; team: GarcyTeamMember[]; studioPhotoAlt: string };
   tracks: { music: { src?: string; title: string }; podcast: { src?: string; title: string } };
   menu: GarcyMenuData;
 }
@@ -71,6 +71,8 @@ export const GARCY_STUDIO_DEMO_DATA: GarcyStudioData = {
 /** Fill the data module the copied engine reads, before `app.ts` is imported. */
 export function configureStudio(data: GarcyStudioData) {
   SITE.title = data.site.title;
+  const hashes = { opening: "#messages", moment: "#moments", approach: "#approach", clients: "#clients", testimonials: "#testimonials", projects: "#work", studio: "#studio" };
+  for (const [route, path] of Object.entries(hashes)) SECTION_PAGES[route as keyof typeof hashes] = { title: data.site.title, description: "", path };
   ENTRY_PRELOAD.splice(0, ENTRY_PRELOAD.length, ...[...data.entry.preload, data.messages.portraits[0], data.site.logo.src, data.entry.logo.src, data.entry.logo.src, data.entry.logo.src].slice(0, 5));
   Object.assign(ENTRY_LOGO, { src: data.entry.logo.src, alt: data.entry.logo.label, lottie: data.entry.logo.lottieSrc ?? "data:," });
   REEL.still = data.entry.imageSrc;

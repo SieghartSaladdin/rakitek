@@ -22,6 +22,14 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "EntryScene.tsx",
+      "source": "src/components/experience/EntryScene.tsx"
+    },
+    {
+      "file": "MultiLine.tsx",
+      "source": "src/components/shared/MultiLine.tsx"
+    },
+    {
       "file": "atmosphere.ts",
       "source": "src/engine/entry/atmosphere.ts"
     },

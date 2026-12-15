@@ -1,24 +1,32 @@
 "use client";
 
 import { useRef } from "react";
-import { ICONS } from "./assets";
 import { VIDEO_FULL } from "./content";
+import { DEMO_CLOSING, DEMO_FAQS, DEMO_PROCESS, DEMO_TESTIMONIALS } from "./demo-details";
 import { useEngine } from "./scope";
+import { ServiceDetails } from "./ServiceDetails";
 import { bootServicePage } from "./service-page";
-import { TestimonialCard, type GarcyTestimonial } from "./testimonial-card";
+import type { TestimonialRef } from "./TestimonialCard";
+import { VideoDialog } from "./VideoDialog";
 import "./defaults.css";
 import "./details.css";
-import { DEMO_CLOSING, DEMO_FAQS, DEMO_PROCESS } from "./demo-details";
+
+/** The copied source markup, for a host that renders its own service page. */
+export { ServiceDetails };
+export type GarcyTestimonial = TestimonialRef;
 
 export interface GarcyServiceFaqProps {
+  id?: string;
   process?: { title: string; items: string[]; text: string };
   testimonials?: GarcyTestimonial[];
   faqTitle?: string;
   faqs?: { question: string; answer: string }[];
   closing?: { text: string; ctaLabel: string; ctaHref: string };
-  /** Links to the other services, then the way home. */
-  related?: { title: string; href: string; type: string }[];
+  /** Links to the other services; the way home follows them. */
+  related?: { title: string; href: string }[];
   relatedLabel?: string;
+  serviceType?: string;
+  home?: { label: string; href: string; type: string };
   testimonialsLabel?: string;
   closeLabel?: string;
   /** Render on the source's scrolling service surface (rounded dark panel inside a 4px paper bezel). */
@@ -27,25 +35,21 @@ export interface GarcyServiceFaqProps {
   engine?: boolean;
 }
 
-const face = (id: string) => `https://images.unsplash.com/${id}?w=200&h=200&q=80&auto=format&fit=crop`;
-const TESTIMONIALS: GarcyTestimonial[] = [
-  { kind: "text", id: "ana", headline: "From where we started to where we are now, the difference is night and day.", quote: "They took a rough mock-up and an idea and turned it into something better than we had imagined.", person: "Ana Kovac", role: "Head of Marketing", company: "Northwind", avatar: face("photo-1494790108377-be9c29b29330"), tags: ["Branding", "Website design", "Strategy"] },
-  { kind: "video", id: "lukas", person: "Lukas Weber", role: "CEO", company: "Woodland Research", poster: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=75&auto=format&fit=crop" },
-  { kind: "text", id: "maja", headline: "Our new brand lifted us to a whole new level.", quote: "It confirmed our credibility with partners and opened doors to work we could not reach before.", person: "Maja Novak", role: "Project Lead", company: "Civic Lab", avatar: face("photo-1438761681033-6461ffad8d80"), tags: ["Branding", "Website design"] },
-];
-
 /**
  * The source's ServiceDetails block (the FAQ is one part of that module): process, testimonial strip,
  * native-details FAQ, closing call to action and links to the other services.
  */
-function GarcyServiceFaqMarkup({
+export function GarcyServiceFaq({
+  id,
   process = DEMO_PROCESS,
-  testimonials = TESTIMONIALS,
+  testimonials = DEMO_TESTIMONIALS,
   faqTitle = "A few things you might be wondering.",
   faqs = DEMO_FAQS,
   closing = DEMO_CLOSING,
-  related = [{ title: "Website design", href: "#websites", type: "Service" }, { title: "App & SaaS product design", href: "#apps", type: "Service" }, { title: "Back home", href: "#", type: "Page" }],
+  related = [{ title: "Website design", href: "#websites" }, { title: "App & SaaS product design", href: "#apps" }],
   relatedLabel = "Other services",
+  serviceType = "Service",
+  home = { label: "Back home", href: "#", type: "Page" },
   testimonialsLabel = "Client testimonials",
   closeLabel = "Close",
   stage = true,
@@ -54,72 +58,19 @@ function GarcyServiceFaqMarkup({
   const ref = useRef<HTMLDivElement>(null);
   useEngine(ref, () => {
     if (!engine) return;
-    testimonials.forEach((t) => { if (t.kind === "video" && t.full) VIDEO_FULL[t.id] = t.full; });
+    for (const t of testimonials) if (t.kind === "video" && t.full) VIDEO_FULL[t.id] = t.full;
     bootServicePage();
-  });
-  return (
-    <div ref={ref} className={stage ? "stage service-surface" : undefined}>
-      <section className="service-process service-reveal">
-        <div>
-          <h2>{process.title}</h2>
-          <ul>
-            {process.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-        <p>{process.text}</p>
-      </section>
-      <section className="service-testimonials" aria-label={testimonialsLabel} tabIndex={0}>
-        {testimonials.map((item) => (
-          <TestimonialCard key={`${item.kind}-${item.id}`} item={item} playIcon={ICONS.play} playLabel={(person) => `Play ${person}'s testimonial`} extraClass="service-reveal" />
-        ))}
-      </section>
-      <section className="service-faq" aria-label={faqTitle}>
-        <h2>{faqTitle}</h2>
-        {faqs.map((faq) => (
-          <details key={faq.question}>
-            <summary>{faq.question}</summary>
-            <p>{faq.answer}</p>
-          </details>
-        ))}
-      </section>
-      <section className="service-closing service-reveal">
-        <p>{closing.text}</p>
-        <a className="case-return" href={closing.ctaHref} data-contact="">
-          <span>{closing.ctaLabel}</span>
-          <img src={ICONS.arrow} alt="" width={16} height={16} />
-        </a>
-      </section>
-      <nav className="service-related" aria-label={relatedLabel}>
-        {related.map((link, i) => (
-          <a className={`menu-result${i === related.length - 1 ? " service-home" : ""}`} href={link.href} key={link.href}>
-            <span className="menu-result-title">
-              {i === related.length - 1 && <img src={ICONS.arrow} alt="" />}
-              {link.title}
-              {i < related.length - 1 && <img src={ICONS.arrow} alt="" />}
-            </span>
-            <span className="menu-result-type">{link.type}</span>
-          </a>
-        ))}
-      </nav>
-      <dialog className="video-dialog" aria-label="Client testimonial video">
-        <button className="video-close" type="button" aria-label="Close video">
-          <span aria-hidden="true">×</span> <span>{closeLabel}</span>
-        </button>
-        <video className="testimonial-player" controls playsInline preload="none" aria-label="Client testimonial" />
-      </dialog>
-    </div>
+  }, stage ? "self" : "parent");
+  // The source keys testimonials and the related list by the current service path; here the page is its own service.
+  const service = { path: "", processTitle: process.title, items: process.items, process: process.text, faqs, closing: closing.text };
+  const labels = { testimonials: testimonialsLabel, faq: faqTitle, cta: closing.ctaLabel, ctaHref: closing.ctaHref, related: relatedLabel, service: serviceType, home: home.label, homeHref: home.href, page: home.type };
+  const scene = (
+    <>
+      <ServiceDetails ref={stage ? undefined : ref} service={service} SERVICES={related.map((r) => ({ path: r.href, title: r.title }))} TESTIMONIAL_ORDER={{ "": testimonials }} labels={labels} />
+      <VideoDialog labels={{ dialog: "Client testimonial video", close: closeLabel, closeAria: "Close video", player: "Client testimonial" }} />
+    </>
   );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyServiceFaq(props: GarcyServiceFaqProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyServiceFaqMarkup {...props} />
-    </div>
-  );
+  return stage ? <div ref={ref} id={id} className="stage service-surface" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyServiceFaq;

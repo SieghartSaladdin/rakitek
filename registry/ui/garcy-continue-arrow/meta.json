@@ -18,6 +18,14 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "StoryContinue.tsx",
+      "source": "src/components/experience/StoryScene.tsx"
+    },
+    {
+      "file": "OpeningContinue.tsx",
+      "source": "src/components/experience/OpeningScene.tsx"
+    },
+    {
       "file": "button-effects.ts",
       "source": "src/engine/effects/button-effects.ts"
     },

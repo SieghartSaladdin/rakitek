@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { ImportLintIssue } from "./lint-imports";
+import { isJsxTextLine, normaliseJsx, stripRakitekAttrs } from "./lint-source-markup";
 
 
 // rakitek/source-parity: extraction copies the REA source, it does not rewrite it.
@@ -42,6 +43,9 @@ export function normaliseLine(raw: string): string {
   // One quoted string at a time, so a path check never spans two strings on a minified line.
   s = s.replace(/"[^"]*"/g, (str) => (/\/|\.(jpe?g|png|webp|avif|gif|svg|mp4|webm|mp3|json|woff2?|ttf|otf)\b/i.test(str) ? "URL" : str));
   s = s.replace(/url\([^)]*\)/gi, "URL");
+  s = s.replace(/`[^`]*(\/|\.(jpe?g|png|webp|avif|gif|svg|mp4|webm|mp3|json|woff2?))[^`]*`/gi, "URL");
+  // Media assigned in code (video.poster = `/assets/...` -> video.poster = media.poster) is an asset edit.
+  s = s.replace(/(\.(?:src|srcset|poster|href))\s*=\s*[^;=][^;]*/g, "$1=URL");
   s = s.replace(/font-family\s*:[^;]*/gi, "font-family:F");
   // Font families (source names or --rk-font-* tokens) inside `font:` shorthands and custom properties.
   const family = String.raw`(?:"[^"]*"|var\(--rk-font-[a-z]+\))(?:\s*,\s*(?:"[^"]*"|[\w-]+))*`;
@@ -56,12 +60,17 @@ export function normaliseLine(raw: string): string {
   return s.replace(/\s+/g, "").replace(/[;,]+$/, "");
 }
 
-function codeLines(text: string): { norm: string; line: number }[] {
+function codeLines(text: string, jsx = false): { norm: string; line: number }[] {
   const out: { norm: string; line: number }[] = [];
   text.split(/\r?\n/).forEach((raw, i) => {
     const t = raw.trim();
     if (!t || isComment(t)) return;
-    const norm = normaliseLine(t);
+    // Imports are an allowed edit (paths, renamed data bindings): any import matches any import.
+    if (/^import\b.*\bfrom\b|^import\s+["']/.test(t)) {
+      out.push({ norm: "IMPORT", line: i + 1 });
+      return;
+    }
+    const norm = jsx && isJsxTextLine(t) ? "TEXT" : jsx ? normaliseJsx(normaliseLine(stripRakitekAttrs(t))) : normaliseLine(t);
     if (norm) out.push({ norm, line: i + 1 });
   });
   return out;
@@ -102,9 +111,10 @@ export interface ParityResult {
   numberDrift: Array<{ line: number; values: string[] }>;
 }
 
-export function compareCopy(copyText: string, sourceText: string): ParityResult {
-  const copy = codeLines(copyText);
-  const source = codeLines(sourceText);
+/** `jsx`: the copy is a .tsx/.jsx file, so JSX text and media moved to props count as allowed edits. */
+export function compareCopy(copyText: string, sourceText: string, jsx = false): ParityResult {
+  const copy = codeLines(copyText, jsx);
+  const source = codeLines(sourceText, jsx);
   const pairs = align(copy.map((l) => l.norm), source.map((l) => l.norm));
   const drift: ParityResult["numberDrift"] = [];
   const anchors: Array<[number, number]> = [[-1, -1], ...pairs, [copy.length, source.length]];
@@ -127,7 +137,10 @@ export function compareCopy(copyText: string, sourceText: string): ParityResult 
       if (extra.length) drift.push({ line: copy[c].line, values: extra });
     }
   }
-  return { ratio: copy.length ? pairs.length / copy.length : 1, numberDrift: drift };
+  // Extra imports in the copy (local helpers, data props) do not count against it.
+  const matched = new Set(pairs.map(([c]) => c));
+  const counted = copy.filter((l, i) => matched.has(i) || l.norm !== "IMPORT").length;
+  return { ratio: counted ? pairs.length / counted : 1, numberDrift: drift };
 }
 
 function nonBlankLines(file: string) {
@@ -204,7 +217,7 @@ export function checkSourceParity(root: string, issues: ImportLintIssue[], optio
         }
         copiedLines += nonBlankLines(copyPath);
         const sourceText = sources.map((s) => fs.readFileSync(path.join(sourceRoot, s), "utf8")).join("\n");
-        const result = compareCopy(fs.readFileSync(copyPath, "utf8"), sourceText);
+        const result = compareCopy(fs.readFileSync(copyPath, "utf8"), sourceText, /\.[jt]sx$/.test(ref.file));
         if (result.ratio < MIN_COPY_RATIO) {
           push(copyRel, 1, `Hanya ${(result.ratio * 100).toFixed(0)}% baris sama dengan ${sources.join(" + ")} (minimal ${MIN_COPY_RATIO * 100}%). Salin kodenya; yang boleh diubah hanya aset, teks brand, warna->token, font, dan scoping ke root.`);
         }

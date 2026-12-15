@@ -6,7 +6,8 @@ import { checkRegistryImports } from "./lint-imports";
 import { checkReuse } from "./lint-reuse";
 import { checkLintSuppressions } from "./lint-suppressions";
 import { checkSourceParity, copiedFiles } from "./lint-source-parity";
-import { checkCopyHygiene } from "./lint-copy-hygiene";
+import { checkCopyHygiene, stripCodeNames } from "./lint-copy-hygiene";
+import { checkSourceMarkup } from "./lint-source-markup";
 
 interface LintIssue {
   rule: string;
@@ -158,8 +159,10 @@ function checkSourceFiles(issues: LintIssue[]) {
           });
         }
 
-        if (isUiCopyFile && BUZZWORD_RE.test(line)) {
-          const hit = line.match(BUZZWORD_RE)?.[0];
+        // In verbatim source copies, code names (sound.unlock(), function unlockAudio) are not UI copy.
+        const copyText = isCopy ? stripCodeNames(line) : line;
+        if (isUiCopyFile && BUZZWORD_RE.test(copyText)) {
+          const hit = copyText.match(BUZZWORD_RE)?.[0];
           issues.push({
             rule: "antislop/no-ai-buzzwords (R-16)",
             file: rPath,
@@ -211,6 +214,7 @@ function main() {
   const notices: string[] = [];
   checkSourceParity(ROOT, issues, { notices });
   checkCopyHygiene(ROOT, issues);
+  checkSourceMarkup(ROOT, issues);
   notices.forEach((n) => console.log(n));
 
   if (issues.length === 0) {

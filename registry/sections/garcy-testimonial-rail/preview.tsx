@@ -11,7 +11,6 @@ export default function GarcyTestimonialRailPreview() {
         id="testimonials"
         testimonials={DEMO_TESTIMONIALS}
         ariaLabel="Client testimonials. Drag or use left and right arrows."
-        playLabel={(person) => `Play ${person}'s testimonial`}
         closeLabel="Close"
         stage={true}
         engine={true}

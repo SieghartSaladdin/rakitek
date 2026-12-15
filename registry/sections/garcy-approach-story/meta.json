@@ -23,6 +23,22 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "StoryScene.tsx",
+      "source": "src/components/experience/StoryScene.tsx"
+    },
+    {
+      "file": "TestimonialCard.tsx",
+      "source": "src/components/shared/TestimonialCard.tsx"
+    },
+    {
+      "file": "MultiLine.tsx",
+      "source": "src/components/shared/MultiLine.tsx"
+    },
+    {
+      "file": "VideoDialog.tsx",
+      "source": "src/components/layout/VideoDialog.tsx"
+    },
+    {
       "file": "story.ts",
       "source": "src/engine/scenes/story.ts"
     },
@@ -55,6 +71,10 @@
         "src/styles/projects-final.css",
         "src/styles/case.css"
       ]
+    },
+    {
+      "file": "testimonial-videos.ts",
+      "source": "src/engine/testimonial-videos.ts"
     }
   ],
   "tags": [

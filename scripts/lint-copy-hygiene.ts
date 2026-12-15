@@ -11,6 +11,17 @@ import type { ImportLintIssue } from "./lint-imports";
 
 const FOLDERS = ["ui", "sections", "templates", "pages"];
 
+/** Drop identifiers used as code (calls, property access, declarations) so only text and strings remain. */
+export function stripCodeNames(line: string): string {
+  return line
+    .replace(/\b(const|let|var|function|class)\s+[\w$]+/g, " ")
+    .replace(/\.\s*[\w$]+/g, " ")
+    .replace(/\b[\w$]+(?=\s*\()/g, " ")
+    .replace(/^\s*[\w$]+\s*,\s*$/, " ")
+    .replace(/\b[\w$]+(?=\s*:(?!:))/g, " ");
+}
+
+
 function walk(dir: string, out: string[] = []): string[] {
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

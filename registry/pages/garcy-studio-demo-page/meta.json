@@ -19,7 +19,6 @@
     "templates/garcy-stage-shell",
     "sections/garcy-intro-loader",
     "sections/garcy-tornado-gallery",
-    "sections/garcy-case-hero",
     "sections/garcy-case-blocks",
     "sections/garcy-approach-story",
     "sections/garcy-project-dome",
@@ -29,6 +28,22 @@
   ],
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
+    {
+      "file": "Experience.tsx",
+      "source": "src/components/experience/Experience.tsx"
+    },
+    {
+      "file": "CaseStudies.tsx",
+      "source": "src/components/experience/CaseStudies.tsx"
+    },
+    {
+      "file": "CasePage.tsx",
+      "source": "src/components/case/CasePage.tsx"
+    },
+    {
+      "file": "routes.ts",
+      "source": "src/engine/routes.ts"
+    },
     {
       "file": "app.ts",
       "source": "src/engine/app.ts"
@@ -148,6 +163,18 @@
         "src/styles/menu.css",
         "src/styles/contact-floppy.css"
       ]
+    },
+    {
+      "file": "testimonial-videos.ts",
+      "source": "src/engine/testimonial-videos.ts"
+    },
+    {
+      "file": "contact-steps.ts",
+      "source": "src/engine/menu/contact-steps.ts"
+    },
+    {
+      "file": "menu-markup.ts",
+      "source": "src/engine/menu/menu-markup.ts"
     }
   ],
   "tags": [

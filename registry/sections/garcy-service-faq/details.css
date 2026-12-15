@@ -1,5 +1,6 @@
-@scope ([data-garcy]) {
-:scope {
+/* In scope: each [data-rk-garcy] root with its subtree, the root itself included (@scope ([data-rk-garcy]) would skip the root). */
+@scope (*) to (:not([data-rk-garcy], [data-rk-garcy] *)) {
+[data-rk-garcy]:where(:not([data-rk-garcy] *)) {
   color-scheme: dark;
   font-family: var(--rk-font-body), Arial, sans-serif;
   font-synthesis: none;
@@ -65,7 +66,7 @@ button { isolation:isolate; }
 .supplied-testimonial .person p{min-width:0;font-size:9px}.supplied-testimonial .person p span{max-width:125px;white-space:normal}
 .supplied-testimonial .testimonial-tags{font-size:8px;line-height:1.15;bottom:10px;right:10px;left:auto;display:block;text-align:right;max-width:115px}
 @media(max-width:699px){.supplied-testimonial .testimonial-copy{inset:16px 16px 82px}.supplied-testimonial .testimonial-copy h3{font-size:14px}.supplied-testimonial .testimonial-copy blockquote{top:130px;font-size:11px}.supplied-testimonial .person{max-width:160px}.supplied-testimonial .person p{font-size:8px}.supplied-testimonial .testimonial-tags{font-size:7px;max-width:95px}}
-:scope{height:auto;min-height:100%;overflow:auto;overscroll-behavior:auto;color:color-mix(in srgb, var(--rk-fg) 90.28%, var(--rk-bg))}
+[data-rk-garcy]:where(:not([data-rk-garcy] *)){height:auto;min-height:100%;overflow:auto;overscroll-behavior:auto;color:color-mix(in srgb, var(--rk-fg) 90.28%, var(--rk-bg))}
 .service-surface.stage{position:relative;inset:auto;margin:4px;min-height:calc(100dvh - 8px);background:linear-gradient(110deg,color-mix(in srgb, var(--rk-fg) 12.15%, var(--rk-bg)),var(--rk-garcy-000101) 94%);overflow:hidden}
 .service-surface:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
 .service-process{min-height:420px;padding:65px 5.6vw 80px;display:flex;justify-content:space-between;gap:10vw}.service-process>div{align-self:end;max-width:390px}.service-process h2,.service-faq h2{font:600 24px/1 var(--rk-font-display);text-transform:uppercase;letter-spacing:-.06em}.service-process>p{max-width:289px;margin:0 8vw 0 0}.service-process>p,.service-faq p{color:var(--rk-fg-muted);font:500 14px/1.12 var(--rk-font-body);letter-spacing:-.04em}.service-process ul{padding:0;list-style:none;font:11px/1.5 var(--mono);color:color-mix(in srgb, var(--rk-fg) 58.7%, var(--rk-bg))}

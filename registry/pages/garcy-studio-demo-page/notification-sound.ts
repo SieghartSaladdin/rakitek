@@ -16,7 +16,7 @@ export function createNotificationSound() {
     decoding ??= load().then((b) => (b ? ctx.decodeAudioData(b.slice(0)) : null)).catch(() => null);
     buffer = await decoding;
   }
-  async function unlockSound() {
+  async function unlock() {
     if (!enabled) return;
     try {
       const Ctor: AudioCtor = window.AudioContext || (window as unknown as { webkitAudioContext: AudioCtor }).webkitAudioContext;
@@ -38,7 +38,7 @@ export function createNotificationSound() {
   }
   return {
     load,
-    unlockSound,
+    unlock,
     ping,
     get enabled() { return enabled; },
     set enabled(value: boolean) { enabled = value; },

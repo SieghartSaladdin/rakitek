@@ -20,6 +20,18 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "ProjectsDome.tsx",
+      "source": "src/components/experience/ProjectsDome.tsx"
+    },
+    {
+      "file": "ProjectCard.tsx",
+      "source": "src/components/shared/ProjectCard.tsx"
+    },
+    {
+      "file": "MultiLine.tsx",
+      "source": "src/components/shared/MultiLine.tsx"
+    },
+    {
       "file": "dome.ts",
       "source": "src/engine/scenes/dome.ts"
     },

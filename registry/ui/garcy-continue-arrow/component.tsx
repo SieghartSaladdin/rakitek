@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { setupArrowReveals, setupButtonPixels } from "./button-effects";
 import { reducedMotion } from "./dom";
+import { OpeningContinue } from "./OpeningContinue";
 import { useEngine } from "./scope";
+import { StoryContinue } from "./StoryContinue";
 import "./defaults.css";
 import "./continue.css";
 
@@ -18,37 +20,23 @@ export interface GarcyContinueArrowProps {
   engine?: boolean;
 }
 
-/** The source's round scene-continue button. Place it in a positioned parent. */
-function GarcyContinueArrowMarkup({ label = "Continue to final screen", available = true, placement = "story", onClick, engine = true }: GarcyContinueArrowProps) {
+/** The source's round scene-continue button (copied from StoryScene and OpeningScene). Place it in a positioned parent. */
+export function GarcyContinueArrow({ label = "Continue to final screen", available = true, placement = "story", onClick, engine = true }: GarcyContinueArrowProps) {
   const ref = useRef<HTMLButtonElement>(null);
+  // The source engines flip these: story.ts toggles `available`, the orchestrator clears `disabled`.
+  useLayoutEffect(() => {
+    const button = ref.current;
+    if (button && placement === "story") button.classList.toggle("available", available);
+    else if (button) button.disabled = !available;
+  }, [available, placement]);
   useEngine(ref, () => {
     if (!engine) return;
     const reduced = reducedMotion();
     setupButtonPixels(reduced);
     setupArrowReveals(reduced);
   });
-  const story = placement === "story";
-  return (
-    <button
-      ref={ref}
-      className={`${story ? "story-continue " : ""}section-continue${story && available ? " available" : ""}`}
-      type="button"
-      aria-label={label}
-      disabled={!story && !available}
-      onClick={onClick}
-    >
-      ↓
-    </button>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyContinueArrow(props: GarcyContinueArrowProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyContinueArrowMarkup {...props} />
-    </div>
-  );
+  const props = { ref, onClick, labels: { continueLabel: label } };
+  return placement === "story" ? <StoryContinue {...props} /> : <OpeningContinue {...props} />;
 }
 
 export default GarcyContinueArrow;

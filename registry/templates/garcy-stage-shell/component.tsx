@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
 import { useEngine } from "./scope";
 import { setupSpotlight } from "./spotlight";
 import "./defaults.css";
@@ -18,33 +18,26 @@ export interface GarcyStageShellProps {
   ariaLabel?: string;
   /** Cursor spotlight (`setupSpotlight` from the source). The demo page sets false and runs its own copy. */
   engine?: boolean;
+  /** The stage element, for a host orchestrator that mounts on it (the demo page). */
+  stageRef?: RefObject<HTMLElement | null>;
 }
 
-/** The source's page frame: a 4px paper bezel around one fixed, rounded, clipped stage with a soft cursor spotlight. */
-function GarcyStageShellMarkup({ children, chrome, overlays, phase = "next", ariaLabel, engine = true }: GarcyStageShellProps) {
-  const ref = useRef<HTMLElement>(null);
+/** The source's page frame (the `main.stage` of Experience.tsx; the host paints the paper page behind it): a 4px paper bezel around one fixed, rounded, clipped stage with a soft cursor spotlight. */
+export function GarcyStageShell({ children, chrome, overlays, phase = "next", ariaLabel, engine = true, stageRef }: GarcyStageShellProps) {
+  const own = useRef<HTMLElement>(null);
+  const ref = stageRef ?? own;
   useEngine(ref, (root) => {
     if (engine) setupSpotlight(root);
   });
   return (
     <>
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, background: "var(--rk-paper)" }} />
-      <main ref={ref} className="stage" data-phase={phase} aria-label={ariaLabel}>
+      <main ref={ref} data-rk-garcy="" className="stage" data-phase={phase} aria-label={ariaLabel}>
         {children}
         <div className="spotlight" aria-hidden="true" />
         {chrome}
       </main>
       {overlays}
     </>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyStageShell(props: GarcyStageShellProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyStageShellMarkup {...props} />
-    </div>
   );
 }
 

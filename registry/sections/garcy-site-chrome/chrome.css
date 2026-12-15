@@ -1,5 +1,6 @@
-@scope ([data-garcy]) {
-:scope {
+/* In scope: each [data-rk-garcy] root with its subtree, the root itself included (@scope ([data-rk-garcy]) would skip the root). */
+@scope (*) to (:not([data-rk-garcy], [data-rk-garcy] *)) {
+[data-rk-garcy]:where(:not([data-rk-garcy] *)) {
   color-scheme: dark;
   font-family: var(--rk-font-body), Arial, sans-serif;
   font-synthesis: none;
@@ -29,7 +30,7 @@ button { border: 0; }
 .sound-button:hover, .sound-button[aria-pressed="true"] { opacity: 1; }
 .sound-button img { width: 10.604px; height: 11.722px; }
 @media (max-width: 520px) {
-  :scope { --card-height: 103.142px; --card-gap: 10px; --opening-position: 65%; }
+  [data-rk-garcy]:where(:not([data-rk-garcy] *)) { --card-height: 103.142px; --card-gap: 10px; --opening-position: 65%; }
   .stage { border-radius: 16px; }
   .logo { top: 16px; left: 12px; }
   .header-actions { right: 10px; transform: scale(.86); transform-origin: top right; }

@@ -9,6 +9,7 @@ import { checkReuse } from "./lint-reuse";
 import { checkLintSuppressions } from "./lint-suppressions";
 import { testSourceParity } from "./test-lint-source-parity";
 import { testCopyHygiene } from "./test-lint-copy-hygiene";
+import { testSourceMarkup } from "./test-lint-source-markup";
 
 function writeFile(root: string, relPath: string, content: string) {
   const full = path.join(root, relPath);
@@ -239,8 +240,9 @@ function runTests() {
 
   testSourceParity(makeFixture);
   testCopyHygiene(makeFixture);
+  testSourceMarkup(makeFixture);
 
-  console.log("[rakitek lint-rules test] All 10 synthetic lint rule assertions passed.");
+  console.log("[rakitek lint-rules test] All 11 synthetic lint rule assertions passed.");
 }
 
 runTests();

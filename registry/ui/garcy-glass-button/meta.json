@@ -18,6 +18,10 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "ProjectControls.tsx",
+      "source": "src/components/experience/ProjectsDome.tsx"
+    },
+    {
       "file": "button-effects.ts",
       "source": "src/engine/effects/button-effects.ts"
     },

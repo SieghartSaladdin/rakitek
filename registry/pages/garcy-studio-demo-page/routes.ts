@@ -1,27 +1,37 @@
-import { PROJECTS, SITE } from "./content";
-
-// Same exports as the source's routes.ts. The source maps scenes to its own site paths (/projects/, /studio/,
-// /projects/<slug>/) and page metadata; inside a host page every scene is a hash instead (#work, #case/<slug>).
+import { PROJECTS, SECTION_PAGES, SITE, type SectionRoute } from "./content";
 
 /** Gallery id (data-project) -> URL slug. */
-export const PROJECT_SLUGS: Record<string, string> = new Proxy({}, { get: (_, id: string) => PROJECTS.find((p) => p.id === id)?.slug });
-export const PROJECT_NAMES: Record<string, string> = new Proxy({}, { get: (_, slug: string) => PROJECTS.find((p) => p.slug === slug)?.name });
+export const PROJECT_SLUGS: Record<string, string> = Object.fromEntries(PROJECTS.map((p) => [p.id, p.slug]));
+export const PROJECT_NAMES: Record<string, string> = Object.fromEntries(PROJECTS.map((p) => [p.slug, p.name]));
 
 export const SECTION_ROUTES = ["loader", "opening", "moment", "approach", "clients", "testimonials", "projects", "studio"];
-const HASHES: Record<string, string> = { opening: "messages", moment: "moments", projects: "work", approach: "approach", clients: "clients", testimonials: "testimonials", studio: "studio" };
+const slugs = Object.values(PROJECT_SLUGS);
 
-export function readRoute(hash: string, _pathname = "/"): string {
-  const name = hash.replace(/^#\/?/, "");
-  const slug = /^case\/(.+)$/.exec(name)?.[1];
-  if (slug && PROJECTS.some((p) => p.slug === slug)) return `project/${slug}`;
-  return Object.keys(HASHES).find((route) => HASHES[route] === name) ?? "loader";
+export function readRoute(hash: string, pathname = "/"): string {
+  const project = hash.match(/^#case\/([^/]+)\/?$/);
+  if (project && slugs.includes(project[1])) return `project/${project[1]}`;
+  const clean = (p: string) => p.replace(/\/$/, "");
+  const section = (Object.keys(SECTION_PAGES) as SectionRoute[]).find((key) => clean(SECTION_PAGES[key].path) === clean(hash));
+  if (section) return section;
+  const route = hash.replace(/^#\/?/, "");
+  const known = SECTION_ROUTES.includes(route) || (route.startsWith("project/") && slugs.includes(route.slice(8)));
+  return known ? route : "loader";
 }
 
-/** Mirror the current scene in the URL hash and the document title (no router round-trip). */
-export function updateRoute(route: string, push = false) {
+type Meta = { title: string; description: string; path: string; image?: string; indexable?: boolean };
+
+export function routeMeta(route: string): Meta {
   const slug = route.startsWith("project/") ? route.slice(8) : null;
-  const hash = slug ? `#case/${slug}` : `#${HASHES[route] ?? route}`;
-  if (location.hash !== hash) history[push ? "pushState" : "replaceState"](history.state, "", hash);
   const project = slug ? PROJECTS.find((p) => p.slug === slug) : undefined;
-  if (SITE.title) document.title = project?.meta.title ?? SITE.title;
+  if (project) return { ...project.meta, path: `#case/${project.slug}` };
+  const section = SECTION_PAGES[route as SectionRoute];
+  return section ?? { title: SITE.title, description: SITE.description, path: "/" };
+}
+
+/** Mirror the current scene in the URL hash and the document title (no Next router round-trip). */
+export function updateRoute(route: string, push = false) {
+  const meta = routeMeta(route);
+  const url = meta.path !== "/" ? meta.path : `/#/${route}`;
+  if (location.hash !== url) history[push ? "pushState" : "replaceState"](history.state, "", url);
+  document.title = meta.title;
 }

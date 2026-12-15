@@ -29,6 +29,8 @@ export function setupStudioMenu({ onToggle = () => {}, onNavigate }: Options = {
   dialog.id = "studio-menu";
   dialog.setAttribute("aria-label", "Studio search and navigation");
   dialog.innerHTML = STUDIO_MENU_HTML;
+  // Appended next to the component root, so the dialog is its own `@scope` root.
+  dialog.setAttribute("data-rk-garcy", "");
   scope.root.append(dialog);
   // iOS keeps the layout viewport tall under the keyboard; follow the visual viewport.
   function fitKeyboard() {

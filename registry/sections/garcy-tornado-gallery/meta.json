@@ -21,6 +21,10 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "MomentScene.tsx",
+      "source": "src/components/experience/MomentScene.tsx"
+    },
+    {
       "file": "moment.ts",
       "source": "src/engine/scenes/moment.ts"
     },

@@ -21,6 +21,14 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "OpeningScene.tsx",
+      "source": "src/components/experience/OpeningScene.tsx"
+    },
+    {
+      "file": "opening-host.ts",
+      "source": "src/engine/app.ts"
+    },
+    {
       "file": "opening.ts",
       "source": "src/engine/opening.ts"
     },

@@ -25,8 +25,8 @@ export interface GarcyFloppyDiskProps {
   hidden?: boolean;
 }
 
-/** The source's solid CSS 3D floppy disk from the studio search window. Place it in a positioned parent. */
-function GarcyFloppyDiskMarkup({
+/** The source's solid CSS 3D floppy disk from the studio search window (the `.menu-floppy` part of menu-markup.ts, as JSX). Place it in a positioned parent. */
+export function GarcyFloppyDisk({
   logoSrc = ICONS.logo,
   letter = "n",
   edition = ["JOY THROUGH DESIGN", "STUDIO ARCHIVE / 01"],
@@ -50,21 +50,12 @@ function GarcyFloppyDiskMarkup({
     dissolve.current(hidden);
   }
   return (
-    <div ref={ref} className="menu-floppy">
+    <div ref={ref} data-rk-garcy="" className="menu-floppy">
       <button className="floppy-grip" aria-label={rotateLabel} dangerouslySetInnerHTML={{ __html: floppyModel("garcy") }} />
       <p className="menu-eject">
         {caption[0]}
         <span>{caption[1]}</span>
       </p>
-    </div>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyFloppyDisk(props: GarcyFloppyDiskProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyFloppyDiskMarkup {...props} />
     </div>
   );
 }

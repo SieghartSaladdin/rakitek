@@ -1,4 +1,4 @@
-import type { GarcyTestimonial } from "./testimonial-card";
+import type { TestimonialRef as GarcyTestimonial } from "./TestimonialCard";
 
 /** Neutral sample quote card. */
 export const DEMO: GarcyTestimonial = {

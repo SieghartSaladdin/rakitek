@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import type { ImportLintIssue } from "./lint-imports";
-import { checkCopyHygiene } from "./lint-copy-hygiene";
+import { checkCopyHygiene, stripCodeNames } from "./lint-copy-hygiene";
 import { normaliseLine } from "./lint-source-parity";
 
 type MakeFixture = (files: Record<string, string>) => { root: string; cleanup: () => void };
@@ -16,6 +16,15 @@ export function testCopyHygiene(makeFixture: MakeFixture) {
     ".a,.b{font:500 11px/1 var(--rk-font-body);color:var(--rk-fg)}.c[data-step=\"5\"]{font:400 10px var(--rk-font-body)}",
   );
   assert.notEqual(normaliseLine(".a{font:500 14px 'X',sans-serif}"), normaliseLine(".a{font:500 15px var(--rk-font-body)}"));
+
+  const BUZZ = /\bunlock\b/i;
+  assert.ok(!BUZZ.test(stripCodeNames("if (withSound) await sound.unlock();")), "method call is code");
+  assert.ok(!BUZZ.test(stripCodeNames("async function unlock() {")), "declaration is code");
+  assert.ok(!BUZZ.test(stripCodeNames("const unlock = () => ctx.resume();")), "binding is code");
+  assert.ok(!BUZZ.test(stripCodeNames("  unlock,")), "shorthand property is code");
+  assert.ok(!BUZZ.test(stripCodeNames("  unlock: () => ctx.resume(),")), "object key is code");
+  assert.ok(BUZZ.test(stripCodeNames('<p>Unlock your brand</p>')), "JSX text is still checked");
+  assert.ok(BUZZ.test(stripCodeNames('label: "Unlock the studio",')), "string copy is still checked");
 
   const fx = makeFixture({
     "registry/styles/demo-style/meta.json": JSON.stringify({
