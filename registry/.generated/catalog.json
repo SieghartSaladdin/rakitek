@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:14:25.655Z",
+  "generatedAt": "2026-12-15T09:18:48.106Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -9712,6 +9712,7 @@
         "lottie-web"
       ],
       "composes": [
+        "templates/garcy-stage-shell",
         "sections/garcy-intro-loader",
         "sections/garcy-tornado-gallery",
         "sections/garcy-case-blocks",
@@ -9870,15 +9871,6 @@
         {
           "file": "menu-markup.ts",
           "source": "src/engine/menu/menu-markup.ts"
-        },
-        {
-          "file": "stage.css",
-          "source": [
-            "src/styles/tokens.css",
-            "src/styles/opening.css",
-            "src/styles/projects-final.css",
-            "src/styles/case.css"
-          ]
         }
       ],
       "tags": [
@@ -10034,10 +10026,6 @@
           "path": "registry/pages/garcy-studio-demo-page/project-pages.ts"
         },
         {
-          "name": "real-data.ts",
-          "path": "registry/pages/garcy-studio-demo-page/real-data.ts"
-        },
-        {
           "name": "routes.ts",
           "path": "registry/pages/garcy-studio-demo-page/routes.ts"
         },
@@ -10056,10 +10044,6 @@
         {
           "name": "scope.ts",
           "path": "registry/pages/garcy-studio-demo-page/scope.ts"
-        },
-        {
-          "name": "stage.css",
-          "path": "registry/pages/garcy-studio-demo-page/stage.css"
         },
         {
           "name": "story-carousel.ts",

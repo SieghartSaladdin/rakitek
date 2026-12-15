@@ -16,6 +16,7 @@
     "lottie-web"
   ],
   "composes": [
+    "templates/garcy-stage-shell",
     "sections/garcy-intro-loader",
     "sections/garcy-tornado-gallery",
     "sections/garcy-case-blocks",
@@ -174,15 +175,6 @@
     {
       "file": "menu-markup.ts",
       "source": "src/engine/menu/menu-markup.ts"
-    },
-    {
-      "file": "stage.css",
-      "source": [
-        "src/styles/tokens.css",
-        "src/styles/opening.css",
-        "src/styles/projects-final.css",
-        "src/styles/case.css"
-      ]
     }
   ],
   "tags": [

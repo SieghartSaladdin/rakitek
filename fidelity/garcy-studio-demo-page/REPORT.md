@@ -1,7 +1,7 @@
 # Fidelity Report: garcy-studio-demo-page
 
 - **Kind / Level:** `page` / `page`
-- **Composes:** `sections/garcy-intro-loader`, `sections/garcy-tornado-gallery`, `sections/garcy-case-blocks`, `sections/garcy-approach-story`, `sections/garcy-project-dome`, `sections/garcy-studio-finale`, `sections/garcy-notification-stack`, `sections/garcy-site-chrome`
+- **Composes:** `templates/garcy-stage-shell`, `sections/garcy-intro-loader`, `sections/garcy-tornado-gallery`, `sections/garcy-case-blocks`, `sections/garcy-approach-story`, `sections/garcy-project-dome`, `sections/garcy-studio-finale`, `sections/garcy-notification-stack`, `sections/garcy-site-chrome`
 - **Reference Source:** `agency-portfolio/garcy-studio-nextjs` (`http://localhost:3081`, the source app in dev mode)
 - **Live Extract Preview:** `http://localhost:3085/preview/page/garcy-studio-demo-page?rkFonts=original` (licensed source fonts from `apps/web/public/local-fonts/garcy-glass-noir/`)
 - **Original state measured:** `/studio/` vs `#studio` (full stage: chrome + studio finale), neutral data.
@@ -45,7 +45,6 @@ Markup (the source React components), engine and CSS are copied from the source 
 - `testimonial-videos.ts` <- `src/engine/testimonial-videos.ts`
 - `contact-steps.ts` <- `src/engine/menu/contact-steps.ts`
 - `menu-markup.ts` <- `src/engine/menu/menu-markup.ts`
-- `stage.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/projects-final.css` + `src/styles/case.css`
 
 ## Hasil pengukuran (`npm run fidelity`)
 

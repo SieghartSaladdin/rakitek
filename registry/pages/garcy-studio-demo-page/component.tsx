@@ -11,8 +11,6 @@ import { configureStudio, GARCY_STUDIO_DEMO_DATA, type GarcyStudioData } from ".
 import "./defaults.css";
 // The search and contact windows are built by the copied menu engine, so their stylesheet comes with the page.
 import "./menu.css";
-// The stage frame and its cursor spotlight (the stage-shell template's stylesheet, copied from the same source lines).
-import "./stage.css";
 
 export type { GarcyStudioData };
 
