@@ -22,6 +22,11 @@ export function isJsxTextLine(raw: string): boolean {
   return /[A-Za-z]/.test(t) && /^[^<>{}=;()[\]:"'`]+$/.test(t) && !t.endsWith(",") && !KEYWORD.test(t);
 }
 
+/** Raw .tsx line minus rakitek-owned additions on a copied element: ref, event handlers, data-rk-* attributes. */
+export function stripRakitekAttrs(raw: string): string {
+  return raw.replace(/\s(ref|on[A-Z]\w*)=\{[^{}]*\}/g, "").replace(/\sdata-rk-[\w-]+(=("[^"]*"|'[^']*'|\{[^{}]*\}))?/g, "");
+}
+
 /** Extra normalisation for an already normalised .tsx line. */
 export function normaliseJsx(norm: string): string {
   // Attribute values: "literal", {`template ${x}`}, {expr}, or a path already folded to URL.

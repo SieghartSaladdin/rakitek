@@ -21,6 +21,8 @@ export function testCopyHygiene(makeFixture: MakeFixture) {
   assert.ok(!BUZZ.test(stripCodeNames("if (withSound) await sound.unlock();")), "method call is code");
   assert.ok(!BUZZ.test(stripCodeNames("async function unlock() {")), "declaration is code");
   assert.ok(!BUZZ.test(stripCodeNames("const unlock = () => ctx.resume();")), "binding is code");
+  assert.ok(!BUZZ.test(stripCodeNames("  unlock,")), "shorthand property is code");
+  assert.ok(!BUZZ.test(stripCodeNames("  unlock: () => ctx.resume(),")), "object key is code");
   assert.ok(BUZZ.test(stripCodeNames('<p>Unlock your brand</p>')), "JSX text is still checked");
   assert.ok(BUZZ.test(stripCodeNames('label: "Unlock the studio",')), "string copy is still checked");
 

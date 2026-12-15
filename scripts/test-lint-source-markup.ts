@@ -47,6 +47,28 @@ export function testSourceMarkup(makeFixture: MakeFixture) {
     true,
   );
   assert.equal(pathToProp.ratio, 1, `src/href literal -> prop must count as allowed: ${JSON.stringify(pathToProp)}`);
+  const root = compareCopy(
+    '<button ref={ref} className="story-continue" type="button" aria-label={labels.go} data-rk-garcy="" onClick={onClick}>x</button>',
+    '<button className="story-continue" type="button" aria-label="Continue">x</button>',
+    true,
+  );
+  assert.equal(root.ratio, 1, `ref/handlers/data-rk-* on a copied root are allowed: ${JSON.stringify(root)}`);
+  const videoSrc = [
+    'const FULL: Record<string, string> = {', '  andy: "/assets/andy-full.mp4",', "};",
+    "export function testimonialVideo(id: string) {", "  return FULL[id];", "}",
+    "export function setup(root: ParentNode = document) {",
+    "  root.querySelectorAll<HTMLVideoElement>(\"video[data-person]\").forEach((video) => {",
+    "    const id = video.dataset.person;", "    video.poster = `/assets/${id}-poster.webp`;", "    video.src = `/assets/${id}-loop.mp4`;", "  });", "}",
+  ].join("\n");
+  const videoCopy = [
+    'import { VIDEO_FULL as FULL, VIDEO_PORTRAIT } from "./content";',
+    "export function testimonialVideo(id: string) {", "  return FULL[id];", "}",
+    "export function setup(root: ParentNode = scope.root) {",
+    "  root.querySelectorAll<HTMLVideoElement>(\"video[data-person]\").forEach((video) => {",
+    "    const id = video.dataset.person;", "    video.poster = VIDEO_PORTRAIT[id].poster;", "    video.src = VIDEO_PORTRAIT[id].loop;", "  });", "}",
+  ].join("\n");
+  const video = compareCopy(videoCopy, videoSrc);
+  assert.ok(video.ratio >= 0.85 && !video.numberDrift.length, `media data -> parameters should pass: ${JSON.stringify(video)}`);
   const resized = compareCopy(copyTsx.replace("width={10}", "width={12}"), SOURCE_TSX, true);
   assert.ok(resized.numberDrift.length > 0, "changed size in markup must still be caught");
 

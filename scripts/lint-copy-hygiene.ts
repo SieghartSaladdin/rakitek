@@ -16,7 +16,9 @@ export function stripCodeNames(line: string): string {
   return line
     .replace(/\b(const|let|var|function|class)\s+[\w$]+/g, " ")
     .replace(/\.\s*[\w$]+/g, " ")
-    .replace(/\b[\w$]+(?=\s*\()/g, " ");
+    .replace(/\b[\w$]+(?=\s*\()/g, " ")
+    .replace(/^\s*[\w$]+\s*,\s*$/, " ")
+    .replace(/\b[\w$]+(?=\s*:(?!:))/g, " ");
 }
 
 
