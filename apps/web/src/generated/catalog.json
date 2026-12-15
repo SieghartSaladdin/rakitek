@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:42:53.484Z",
+  "generatedAt": "2026-12-15T04:49:21.695Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -1413,6 +1413,14 @@
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
         {
+          "file": "StoryContinue.tsx",
+          "source": "src/components/experience/StoryScene.tsx"
+        },
+        {
+          "file": "OpeningContinue.tsx",
+          "source": "src/components/experience/OpeningScene.tsx"
+        },
+        {
           "file": "button-effects.ts",
           "source": "src/engine/effects/button-effects.ts"
         },
@@ -1457,8 +1465,16 @@
           "path": "registry/ui/garcy-continue-arrow/dom.ts"
         },
         {
+          "name": "OpeningContinue.tsx",
+          "path": "registry/ui/garcy-continue-arrow/OpeningContinue.tsx"
+        },
+        {
           "name": "scope.ts",
           "path": "registry/ui/garcy-continue-arrow/scope.ts"
+        },
+        {
+          "name": "StoryContinue.tsx",
+          "path": "registry/ui/garcy-continue-arrow/StoryContinue.tsx"
         }
       ]
     },
@@ -1578,6 +1594,10 @@
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
         {
+          "file": "ProjectControls.tsx",
+          "source": "src/components/experience/ProjectsDome.tsx"
+        },
+        {
           "file": "button-effects.ts",
           "source": "src/engine/effects/button-effects.ts"
         },
@@ -1624,6 +1644,10 @@
         {
           "name": "dom.ts",
           "path": "registry/ui/garcy-glass-button/dom.ts"
+        },
+        {
+          "name": "ProjectControls.tsx",
+          "path": "registry/ui/garcy-glass-button/ProjectControls.tsx"
         },
         {
           "name": "scope.ts",
@@ -1874,6 +1898,10 @@
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
         {
+          "file": "MomentTitle.tsx",
+          "source": "src/components/experience/MomentScene.tsx"
+        },
+        {
           "file": "headline.ts",
           "source": "src/engine/scenes/moment.ts"
         },
@@ -1916,6 +1944,10 @@
         {
           "name": "headline.ts",
           "path": "registry/ui/garcy-pixel-headline/headline.ts"
+        },
+        {
+          "name": "MomentTitle.tsx",
+          "path": "registry/ui/garcy-pixel-headline/MomentTitle.tsx"
         },
         {
           "name": "scope.ts",
@@ -5107,6 +5139,26 @@
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
         {
+          "file": "CaseStudies.tsx",
+          "source": "src/components/experience/CaseStudies.tsx"
+        },
+        {
+          "file": "CasePage.tsx",
+          "source": "src/components/case/CasePage.tsx"
+        },
+        {
+          "file": "CaseBlocks.tsx",
+          "source": "src/components/case/CaseBlocks.tsx"
+        },
+        {
+          "file": "CaseMedia.tsx",
+          "source": "src/components/case/CaseMedia.tsx"
+        },
+        {
+          "file": "FactList.tsx",
+          "source": "src/components/case/FactList.tsx"
+        },
+        {
           "file": "project-pages.ts",
           "source": "src/engine/scenes/project-pages.ts"
         },
@@ -5153,12 +5205,24 @@
           "path": "registry/sections/garcy-case-blocks/card-effects.ts"
         },
         {
-          "name": "case-markup.tsx",
-          "path": "registry/sections/garcy-case-blocks/case-markup.tsx"
-        },
-        {
           "name": "case.css",
           "path": "registry/sections/garcy-case-blocks/case.css"
+        },
+        {
+          "name": "CaseBlocks.tsx",
+          "path": "registry/sections/garcy-case-blocks/CaseBlocks.tsx"
+        },
+        {
+          "name": "CaseMedia.tsx",
+          "path": "registry/sections/garcy-case-blocks/CaseMedia.tsx"
+        },
+        {
+          "name": "CasePage.tsx",
+          "path": "registry/sections/garcy-case-blocks/CasePage.tsx"
+        },
+        {
+          "name": "CaseStudies.tsx",
+          "path": "registry/sections/garcy-case-blocks/CaseStudies.tsx"
         },
         {
           "name": "content.ts",
@@ -5175,6 +5239,10 @@
         {
           "name": "dom.ts",
           "path": "registry/sections/garcy-case-blocks/dom.ts"
+        },
+        {
+          "name": "FactList.tsx",
+          "path": "registry/sections/garcy-case-blocks/FactList.tsx"
         },
         {
           "name": "project-pages.ts",
@@ -5213,6 +5281,22 @@
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
+        {
+          "file": "CaseStudies.tsx",
+          "source": "src/components/experience/CaseStudies.tsx"
+        },
+        {
+          "file": "CasePage.tsx",
+          "source": "src/components/case/CasePage.tsx"
+        },
+        {
+          "file": "CaseMedia.tsx",
+          "source": "src/components/case/CaseMedia.tsx"
+        },
+        {
+          "file": "FactList.tsx",
+          "source": "src/components/case/FactList.tsx"
+        },
         {
           "file": "project-pages.ts",
           "source": "src/engine/scenes/project-pages.ts"
@@ -5259,12 +5343,20 @@
           "path": "registry/sections/garcy-case-hero/card-effects.ts"
         },
         {
-          "name": "case-markup.tsx",
-          "path": "registry/sections/garcy-case-hero/case-markup.tsx"
-        },
-        {
           "name": "case.css",
           "path": "registry/sections/garcy-case-hero/case.css"
+        },
+        {
+          "name": "CaseMedia.tsx",
+          "path": "registry/sections/garcy-case-hero/CaseMedia.tsx"
+        },
+        {
+          "name": "CasePage.tsx",
+          "path": "registry/sections/garcy-case-hero/CasePage.tsx"
+        },
+        {
+          "name": "CaseStudies.tsx",
+          "path": "registry/sections/garcy-case-hero/CaseStudies.tsx"
         },
         {
           "name": "content.ts",
@@ -5281,6 +5373,10 @@
         {
           "name": "dom.ts",
           "path": "registry/sections/garcy-case-hero/dom.ts"
+        },
+        {
+          "name": "FactList.tsx",
+          "path": "registry/sections/garcy-case-hero/FactList.tsx"
         },
         {
           "name": "project-pages.ts",
@@ -5318,6 +5414,10 @@
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
+        {
+          "file": "ClientLogos.tsx",
+          "source": "src/components/service/ServiceIntro.tsx"
+        },
         {
           "file": "service-page.ts",
           "source": "src/engine/service-page.ts"
@@ -5368,6 +5468,10 @@
         {
           "name": "card-effects.ts",
           "path": "registry/sections/garcy-client-logo-wall/card-effects.ts"
+        },
+        {
+          "name": "ClientLogos.tsx",
+          "path": "registry/sections/garcy-client-logo-wall/ClientLogos.tsx"
         },
         {
           "name": "content.ts",
@@ -5792,6 +5896,22 @@
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
         {
+          "file": "ServiceDetails.tsx",
+          "source": "src/components/service/ServiceDetails.tsx"
+        },
+        {
+          "file": "TestimonialCard.tsx",
+          "source": "src/components/shared/TestimonialCard.tsx"
+        },
+        {
+          "file": "MultiLine.tsx",
+          "source": "src/components/shared/MultiLine.tsx"
+        },
+        {
+          "file": "VideoDialog.tsx",
+          "source": "src/components/layout/VideoDialog.tsx"
+        },
+        {
           "file": "service-page.ts",
           "source": "src/engine/service-page.ts"
         },
@@ -5867,6 +5987,10 @@
           "path": "registry/sections/garcy-service-faq/dom.ts"
         },
         {
+          "name": "MultiLine.tsx",
+          "path": "registry/sections/garcy-service-faq/MultiLine.tsx"
+        },
+        {
           "name": "pixel-text.ts",
           "path": "registry/sections/garcy-service-faq/pixel-text.ts"
         },
@@ -5879,12 +6003,20 @@
           "path": "registry/sections/garcy-service-faq/service-page.ts"
         },
         {
-          "name": "testimonial-card.tsx",
-          "path": "registry/sections/garcy-service-faq/testimonial-card.tsx"
+          "name": "ServiceDetails.tsx",
+          "path": "registry/sections/garcy-service-faq/ServiceDetails.tsx"
         },
         {
           "name": "testimonial-videos.ts",
           "path": "registry/sections/garcy-service-faq/testimonial-videos.ts"
+        },
+        {
+          "name": "TestimonialCard.tsx",
+          "path": "registry/sections/garcy-service-faq/TestimonialCard.tsx"
+        },
+        {
+          "name": "VideoDialog.tsx",
+          "path": "registry/sections/garcy-service-faq/VideoDialog.tsx"
         }
       ]
     },
@@ -5911,6 +6043,10 @@
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
+        {
+          "file": "ServiceIntro.tsx",
+          "source": "src/components/service/ServiceIntro.tsx"
+        },
         {
           "file": "service-page.ts",
           "source": "src/engine/service-page.ts"
@@ -5992,6 +6128,10 @@
         {
           "name": "service-page.ts",
           "path": "registry/sections/garcy-service-intro/service-page.ts"
+        },
+        {
+          "name": "ServiceIntro.tsx",
+          "path": "registry/sections/garcy-service-intro/ServiceIntro.tsx"
         },
         {
           "name": "testimonial-videos.ts",

@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef, type MouseEvent } from "react";
 import { ICONS } from "./assets";
 import { setupButtonPixels } from "./button-effects";
 import { reducedMotion } from "./dom";
+import { ProjectControls } from "./ProjectControls";
 import { useEngine } from "./scope";
 import "./defaults.css";
 import "./controls.css";
@@ -19,35 +20,24 @@ export interface GarcyGlassButtonProps {
   engine?: boolean;
 }
 
-/** The source's `.project-controls`: glass pills centred on the scene's continue baseline. Place it in a positioned parent. */
-function GarcyGlassButtonMarkup({ backLabel = "Back", nextLabel = "Continue", onBack, onNext, navLabel = "Project gallery navigation", engine = true }: GarcyGlassButtonProps) {
-  const ref = useRef<HTMLElement>(null);
+/** The source's `.project-controls` (copied from ProjectsDome): glass pills centred on the scene's continue baseline. Place it in a positioned parent. */
+export function GarcyGlassButton({ backLabel = "Back", nextLabel = "Continue", onBack, onNext, navLabel = "Project gallery navigation", engine = true }: GarcyGlassButtonProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    ref.current?.querySelector<HTMLElement>(".projects-back")?.toggleAttribute("hidden", !backLabel);
+    ref.current?.querySelector<HTMLElement>(".projects-next")?.toggleAttribute("hidden", !nextLabel);
+  }, [backLabel, nextLabel]);
   useEngine(ref, () => {
     if (engine) setupButtonPixels(reducedMotion());
   });
+  const click = (event: MouseEvent<HTMLDivElement>) => {
+    const target = event.target as Element;
+    if (target.closest(".projects-back")) onBack?.();
+    else if (target.closest(".projects-next")) onNext?.();
+  };
   return (
-    <nav ref={ref} className="project-controls" aria-label={navLabel}>
-      {backLabel && (
-        <button className="projects-back" type="button" onClick={onBack}>
-          <img src={ICONS.back} alt="" width={10} height={10} />
-          {backLabel}
-        </button>
-      )}
-      {nextLabel && (
-        <button className="projects-next" type="button" onClick={onNext}>
-          {nextLabel}
-          <img src={ICONS.forward} alt="" width={10} height={10} />
-        </button>
-      )}
-    </nav>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyGlassButton(props: GarcyGlassButtonProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyGlassButtonMarkup {...props} />
+    <div ref={ref} data-garcy="" style={{ display: "contents" }} onClick={click}>
+      <ProjectControls labels={{ nav: navLabel, back: backLabel, next: nextLabel }} media={ICONS} />
     </div>
   );
 }

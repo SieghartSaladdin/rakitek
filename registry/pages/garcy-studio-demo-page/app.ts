@@ -33,7 +33,7 @@ export function bootExperience() {
   const sound = createNotificationSound();
   let phase = "loading", generation = 0, paused = reduced.matches, menuOpen = false, pinnedOpen = false;
   const setPhase = (value: string) => { phase = value; stage.dataset.phase = value; const route = PHASE_ROUTES[value]; if (route) updateRoute(route); };
-  const unlockAudio = () => { if (!["loading", "entry", "starting"].includes(stage.dataset.phase ?? "")) sound.unlockSound(); };
+  const unlockAudio = () => { if (!["loading", "entry", "starting"].includes(stage.dataset.phase ?? "")) sound.unlock(); };
 
   const moment = createMomentScene(nextScene, reduced);
   const music = createMusicPlayer();
@@ -249,7 +249,7 @@ export function bootExperience() {
         if (withSound) music.play();
         else music.pause();
         moment.prepare();
-        if (withSound) await Promise.race([sound.unlockSound(), new Promise((r) => setTimeout(r, 1500))]);
+        if (withSound) await Promise.race([sound.unlock(), new Promise((r) => setTimeout(r, 1500))]);
         replay(true);
       },
     });

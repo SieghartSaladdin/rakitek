@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { reducedMotion } from "./dom";
 import { createHeadline } from "./headline";
+import { MomentTitle } from "./MomentTitle";
 import { useEngine } from "./scope";
 import "./defaults.css";
 import "./headline.css";
@@ -21,8 +22,8 @@ export interface GarcyPixelHeadlineProps {
   onComplete?: () => void;
 }
 
-/** Compact uppercase headline that rasterises its own words, reveals them through 8, 4 and 2 px noise cells and flips an italic word in. */
-function GarcyPixelHeadlineMarkup({ first = "We design", insert = "for", last = "that moment.", delayMs = 1300, height = 240, engine = true, onComplete }: GarcyPixelHeadlineProps) {
+/** Compact uppercase headline (copied from MomentScene) that rasterises its own words, reveals them through 8, 4 and 2 px noise cells and flips an italic word in. */
+export function GarcyPixelHeadline({ first = "We design", insert = "for", last = "that moment.", delayMs = 1300, height = 240, engine = true, onComplete }: GarcyPixelHeadlineProps) {
   const ref = useRef<HTMLDivElement>(null);
   const done = useRef(onComplete);
   done.current = onComplete;
@@ -36,26 +37,10 @@ function GarcyPixelHeadlineMarkup({ first = "We design", insert = "for", last = 
     return () => { window.clearTimeout(timer); headline.stop(); };
   });
   return (
-    <div ref={ref} style={{ position: "relative", height }}>
-      <h2 className="moment-title" aria-label={`${first} ${insert} ${last}`}>
-        <span className="moment-words" aria-hidden="true">
-          <span>{first}</span>
-          <span className="moment-line">
-            <em>{insert}</em>
-            <span>{last}</span>
-          </span>
-        </span>
-        <canvas className="headline-pixels" aria-hidden="true" />
-      </h2>
-    </div>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyPixelHeadline(props: GarcyPixelHeadlineProps) {
-  return (
     <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyPixelHeadlineMarkup {...props} />
+      <div ref={ref} style={{ position: "relative", height }}>
+        <MomentTitle labels={{ title: `${first} ${insert} ${last}`, first, insert, last }} />
+      </div>
     </div>
   );
 }

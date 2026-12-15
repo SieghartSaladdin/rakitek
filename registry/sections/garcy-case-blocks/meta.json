@@ -22,6 +22,26 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "CaseStudies.tsx",
+      "source": "src/components/experience/CaseStudies.tsx"
+    },
+    {
+      "file": "CasePage.tsx",
+      "source": "src/components/case/CasePage.tsx"
+    },
+    {
+      "file": "CaseBlocks.tsx",
+      "source": "src/components/case/CaseBlocks.tsx"
+    },
+    {
+      "file": "CaseMedia.tsx",
+      "source": "src/components/case/CaseMedia.tsx"
+    },
+    {
+      "file": "FactList.tsx",
+      "source": "src/components/case/FactList.tsx"
+    },
+    {
       "file": "project-pages.ts",
       "source": "src/engine/scenes/project-pages.ts"
     },

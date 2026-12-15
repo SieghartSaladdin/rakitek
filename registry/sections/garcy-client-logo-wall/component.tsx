@@ -2,11 +2,15 @@
 
 import { useRef } from "react";
 import { CLIENT_LOGOS, LOGO_SRC } from "./content";
+import { ClientLogos } from "./ClientLogos";
 import { DEMO_LOGOS } from "./demo-logos";
 import { useEngine } from "./scope";
 import { bootServicePage } from "./service-page";
 import "./defaults.css";
 import "./logos.css";
+
+/** The copied source markup (client wall subtree of ServiceIntro). */
+export { ClientLogos };
 
 export interface GarcyClientLogoWallProps {
   /** The first eleven sit on the wall; the rest rotate in one slot at a time through a pixelated vertical swap. */
@@ -19,7 +23,7 @@ export interface GarcyClientLogoWallProps {
 }
 
 /** The source's service-page client wall: one evenly spaced row that keeps swapping logos while it is on screen. */
-function GarcyClientLogoWallMarkup({ logos = DEMO_LOGOS, ariaLabel = "Selected studio clients", stage = true, engine = true }: GarcyClientLogoWallProps) {
+export function GarcyClientLogoWall({ logos = DEMO_LOGOS, ariaLabel = "Selected studio clients", stage = true, engine = true }: GarcyClientLogoWallProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEngine(ref, () => {
     if (!engine) return;
@@ -27,23 +31,11 @@ function GarcyClientLogoWallMarkup({ logos = DEMO_LOGOS, ariaLabel = "Selected s
     logos.forEach((l) => { LOGO_SRC[l.name] = l.src; });
     bootServicePage();
   });
-  const wall = (
-    <div className="service-logos" aria-label={ariaLabel}>
-      {logos.slice(0, 11).map((logo) => (
-        <div className="logo-slot" data-logo={logo.name} key={logo.name}>
-          <img src={logo.src} alt={logo.name} loading="lazy" />
-        </div>
-      ))}
-    </div>
-  );
-  return <div ref={ref} className={stage ? "stage service-surface" : undefined}>{wall}</div>;
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyClientLogoWall(props: GarcyClientLogoWallProps) {
   return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyClientLogoWallMarkup {...props} />
+    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
+      <div className={stage ? "stage service-surface" : undefined}>
+        <ClientLogos CLIENT_LOGOS={logos.map((l) => l.name)} LOGO_SRC={Object.fromEntries(logos.map((l) => [l.name, l.src]))} labels={{ logos: ariaLabel }} />
+      </div>
     </div>
   );
 }

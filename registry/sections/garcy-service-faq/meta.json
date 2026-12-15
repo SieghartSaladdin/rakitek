@@ -21,6 +21,22 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "ServiceDetails.tsx",
+      "source": "src/components/service/ServiceDetails.tsx"
+    },
+    {
+      "file": "TestimonialCard.tsx",
+      "source": "src/components/shared/TestimonialCard.tsx"
+    },
+    {
+      "file": "MultiLine.tsx",
+      "source": "src/components/shared/MultiLine.tsx"
+    },
+    {
+      "file": "VideoDialog.tsx",
+      "source": "src/components/layout/VideoDialog.tsx"
+    },
+    {
       "file": "service-page.ts",
       "source": "src/engine/service-page.ts"
     },

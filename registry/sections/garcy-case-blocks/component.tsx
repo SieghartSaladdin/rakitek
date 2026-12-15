@@ -1,16 +1,22 @@
 "use client";
 
-import { useRef, type RefObject } from "react";
+import { useRef } from "react";
 import { ICONS } from "./assets";
-import { CaseBody } from "./case-markup";
+import { CaseBlocks } from "./CaseBlocks";
+import { CaseMedia } from "./CaseMedia";
+import { CaseLabels, CasePage } from "./CasePage";
+import { CaseStudies } from "./CaseStudies";
 import { PROJECTS } from "./content";
 import { DEMO_CASES } from "./demo-cases";
 import { reducedMotion } from "./dom";
+import { FactList } from "./FactList";
 import { useEngine } from "./scope";
 import type { CaseStudy } from "./types";
 import "./defaults.css";
 import "./case.css";
 
+/** The copied source markup (blocks and footer part of CasePage), for a host that runs its own orchestrator. */
+export { CaseBlocks, CaseLabels, CaseMedia, CasePage, CaseStudies, FactList };
 export type { CaseStudy };
 
 export interface GarcyCaseBlocksProps {
@@ -24,15 +30,13 @@ export interface GarcyCaseBlocksProps {
   creditsLabel?: string;
   /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template. */
   stage?: boolean;
-  /** Only the blocks and footer, for a parent that renders the case region itself (the demo page). No engine. */
-  bare?: boolean;
   /** Mount the copied engine (`project-pages.ts`): blocks pixel-resolve and rise in as they scroll into view. */
   engine?: boolean;
   /** Back pill, "Back to projects" and Escape. Without it the page scrolls back up and reveals again. */
   onBack?: () => void;
 }
 
-function GarcyCaseBlocksMarkup({
+export function GarcyCaseBlocks({
   id,
   project = DEMO_CASES[0],
   regionLabel = "Project details",
@@ -41,16 +45,14 @@ function GarcyCaseBlocksMarkup({
   backHref = "#work",
   creditsLabel = "Credits",
   stage = true,
-  bare = false,
   engine = true,
   onBack,
 }: GarcyCaseBlocksProps) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const back = useRef(onBack);
   back.current = onBack;
-
   useEngine(ref, () => {
-    if (!engine || bare) return;
+    if (!engine) return;
     PROJECTS.splice(0, PROJECTS.length, project);
     const pages = import("./project-pages").then(({ createProjectPages }) => {
       const p = createProjectPages(reducedMotion(), () => (back.current ? back.current() : p.start(project.slug)));
@@ -59,34 +61,14 @@ function GarcyCaseBlocksMarkup({
     });
     return () => { pages.then((p) => p.reset()); };
   });
-
-  const body = <CaseBody project={project} returnLabel={returnLabel} returnIcon={ICONS.back} returnHref={backHref} creditsLabel={creditsLabel} />;
-  if (bare) return body;
-  const region = (
-    <section ref={stage ? undefined : ref} id={id} className="case-studies" aria-label={regionLabel} tabIndex={-1} hidden inert>
-      <a className="case-back" href={backHref}>
-        ← <span>{backLabel}</span>
-      </a>
-      <article className="case-page" data-case={project.slug} hidden>
-        {body}
-      </article>
-    </section>
+  const scene = (
+    <CaseLabels.Provider value={{ returnHref: backHref, returnIcon: ICONS.back, returnLabel, credits: creditsLabel }}>
+      <CaseStudies id={id} PROJECTS={[project]} labels={{ region: regionLabel, back: backLabel, backHref }} />
+    </CaseLabels.Provider>
   );
-  if (!stage) return region;
   return (
-    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="case">
-      {region}
-    </div>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyCaseBlocks(props: GarcyCaseBlocksProps) {
-  // `bare` renders inside a parent case region that already sits in a [data-garcy] root (the demo page).
-  if (props.bare) return <GarcyCaseBlocksMarkup {...props} />;
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyCaseBlocksMarkup {...props} />
+    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
+      {stage ? <div className="stage" data-phase="case">{scene}</div> : scene}
     </div>
   );
 }
