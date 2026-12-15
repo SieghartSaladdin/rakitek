@@ -1,25 +1,25 @@
 "use client";
 
-import { useRef, type RefObject } from "react";
-import { ICONS } from "./assets";
+import { useRef } from "react";
 import { VIDEO_FULL, VIDEO_PORTRAIT } from "./content";
 import { DEMO_TESTIMONIALS } from "./demo-story";
 import { $, $$, reducedMotion } from "./dom";
 import { setupPixelPlay } from "./play-pixels";
-import { scope, useEngine } from "./scope";
+import { useEngine } from "./scope";
 import { setupCarousel, setupTestimonialDialog } from "./story-carousel";
-import { TestimonialCard, type GarcyTestimonial } from "./testimonial-card";
+import type { TestimonialRef } from "./TestimonialCard";
+import { TestimonialRail } from "./TestimonialRail";
 import { setupTestimonialLoops } from "./testimonial-videos";
+import { VideoDialog } from "./VideoDialog";
 import "./defaults.css";
 import "./rail.css";
 
-export type { GarcyTestimonial };
+export type GarcyTestimonial = TestimonialRef;
 
 export interface GarcyTestimonialRailProps {
   id?: string;
   testimonials?: GarcyTestimonial[];
   ariaLabel?: string;
-  playLabel?: (person: string) => string;
   closeLabel?: string;
   /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template. */
   stage?: boolean;
@@ -28,23 +28,19 @@ export interface GarcyTestimonialRailProps {
 }
 
 /** The source's testimonial carousel from the approach scene, at the foot of its stage. */
-function GarcyTestimonialRailMarkup({
+export function GarcyTestimonialRail({
   id,
   testimonials = DEMO_TESTIMONIALS,
   ariaLabel = "Client testimonials. Drag or use left and right arrows.",
-  playLabel = (person) => `Play ${person}'s testimonial`,
   closeLabel = "Close",
   stage = true,
   engine = true,
 }: GarcyTestimonialRailProps) {
-  const ref = useRef<HTMLElement>(null);
-  useEngine(ref, (root) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEngine(ref, () => {
     if (!engine) return;
-    if (!root.matches(".stage")) scope.root = root.parentElement ?? root;
-    testimonials.forEach((t) => {
-      if (t.kind === "video" && t.full) VIDEO_FULL[t.id] = t.full;
-      if (t.kind === "video" && t.loop) VIDEO_PORTRAIT[t.id] = { poster: t.poster, loop: t.loop };
-    });
+    for (const t of testimonials) if (t.kind === "video" && t.full) VIDEO_FULL[t.id] = t.full;
+    for (const t of testimonials) if (t.kind === "video" && t.loop) VIDEO_PORTRAIT[t.id] = { poster: t.poster, loop: t.loop };
     const reduced = reducedMotion();
     const slider = $(".testimonials"), videos = $$<HTMLVideoElement>("video", slider);
     setupTestimonialLoops();
@@ -57,38 +53,15 @@ function GarcyTestimonialRailMarkup({
     media();
     return () => carousel.stop();
   });
-
-  const rail = (
-    <div ref={stage ? undefined : (ref as RefObject<HTMLDivElement>)} id={id} className="testimonials" tabIndex={0} role="region" aria-label={ariaLabel}>
-      <div className="testimonial-track">
-        {testimonials.map((item) => (
-          <TestimonialCard key={`${item.kind}-${item.id}`} item={item} playIcon={ICONS.play} playLabel={playLabel} />
-        ))}
-      </div>
-    </div>
+  const scene = (
+    <>
+      <TestimonialRail id={id} TESTIMONIAL_ORDER={{ home: testimonials }} labels={{ testimonials: ariaLabel }} />
+      <VideoDialog labels={{ dialog: "Client testimonial video", close: closeLabel, closeAria: "Close video", player: "Client testimonial" }} />
+    </>
   );
-  const dialog = (
-    <dialog className="video-dialog" aria-label="Client testimonial video">
-      <button className="video-close" type="button" aria-label="Close video">
-        <span aria-hidden="true">×</span> <span>{closeLabel}</span>
-      </button>
-      <video className="testimonial-player" controls playsInline preload="none" aria-label="Client testimonial" />
-    </dialog>
-  );
-  if (!stage) return <>{rail}{dialog}</>;
   return (
-    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="story">
-      {rail}
-      {dialog}
-    </div>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyTestimonialRail(props: GarcyTestimonialRailProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyTestimonialRailMarkup {...props} />
+    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
+      {stage ? <div className="stage" data-phase="story">{scene}</div> : scene}
     </div>
   );
 }

@@ -1,22 +1,21 @@
 "use client";
 
-import { Fragment, useId, useRef, type RefObject } from "react";
+import { useRef } from "react";
 import { ICONS } from "./assets";
 import { DEMO_PROJECTS } from "./demo-projects";
 import { $, reducedMotion } from "./dom";
 import { createDome } from "./dome";
+import type { DomeProject } from "./ProjectCard";
+import { ProjectsDome } from "./ProjectsDome";
 import { useEngine } from "./scope";
 import "./defaults.css";
 import "./projects.css";
 
-export interface GarcyDomeProject {
-  /** Matches the tile (`data-project`) the visitor opens. */
-  id: string;
-  name: string;
-  services: string[];
-  imageSrc: string;
-  href: string;
-}
+/** The copied source markup, for a host that runs its own orchestrator (the demo page). */
+export { ProjectsDome };
+
+/** `id` matches the tile (`data-project`) the visitor opens. */
+export type GarcyDomeProject = DomeProject;
 
 export interface GarcyProjectDomeProps {
   id?: string;
@@ -27,9 +26,9 @@ export interface GarcyProjectDomeProps {
   navLabel?: string;
   backLabel?: string;
   nextLabel?: string;
-  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template or the demo page. */
+  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template. */
   stage?: boolean;
-  /** Mount the copied engine (`dome.ts`). The demo page sets false and drives it from its own orchestrator. */
+  /** Mount the copied engine (`dome.ts`). */
   engine?: boolean;
   onBack?: () => void;
   /** After the tiles fly out. Without it they fly back in. */
@@ -38,7 +37,7 @@ export interface GarcyProjectDomeProps {
   onOpenProject?: (project: GarcyDomeProject) => void;
 }
 
-function GarcyProjectDomeMarkup({
+export function GarcyProjectDome({
   id,
   projects = DEMO_PROJECTS,
   title = "Selected projects",
@@ -52,25 +51,21 @@ function GarcyProjectDomeMarkup({
   onNext,
   onOpenProject,
 }: GarcyProjectDomeProps) {
-  const ref = useRef<HTMLElement>(null);
-  const helpId = useId();
+  const ref = useRef<HTMLDivElement>(null);
   const on = useRef({ onBack, onNext, onOpenProject });
   on.current = { onBack, onNext, onOpenProject };
-
-  useEngine(ref, (root) => {
+  useEngine(ref, () => {
     if (!engine) return;
-    const reduced = reducedMotion();
-    const section = root.matches(".projects") ? root : $(".projects", root);
     // Same hand-offs as the source orchestrator (start, leave, openProject).
-    const dome = createDome(reduced, async (projectId, card) => {
+    const dome = createDome(reducedMotion(), async (projectId, card) => {
       const project = projects.find((p) => p.id === projectId);
       if (!project) return;
       await dome.openProject(card);
       if (on.current.onOpenProject) on.current.onOpenProject(project);
       else dome.start();
     });
-    $(".projects-back", section).addEventListener("click", () => on.current.onBack?.());
-    $(".projects-next", section).addEventListener("click", async () => {
+    $(".projects-back").addEventListener("click", () => on.current.onBack?.());
+    $(".projects-next").addEventListener("click", async () => {
       await dome.leave();
       if (on.current.onNext) on.current.onNext();
       else dome.start();
@@ -78,57 +73,10 @@ function GarcyProjectDomeMarkup({
     dome.start();
     return () => dome.reset();
   });
-
-  const scene = (
-    <section ref={stage ? undefined : ref} id={id} className="projects" aria-label={title} aria-describedby={helpId} tabIndex={0} aria-hidden="true" inert>
-      <h2 className="sr-only">{title}</h2>
-      <p id={helpId} className="sr-only">
-        {helpText}
-      </p>
-      <div className="project-source sr-only" aria-hidden="true">
-        {projects.map((project) => (
-          <a className="project-card" data-project={project.id} href={project.href} key={project.id}>
-            <img data-defer-src={project.imageSrc} alt={project.name} loading="lazy" decoding="async" width={458} height={498} />
-            <div className="project-caption">
-              <h3>{project.name}</h3>
-              <p className="project-services">
-                {project.services.map((line, i) => (
-                  <Fragment key={i}>
-                    {i > 0 && <br />}
-                    {line}
-                  </Fragment>
-                ))}
-              </p>
-            </div>
-          </a>
-        ))}
-      </div>
-      <div className="dome-surface" />
-      <nav className="project-controls" aria-label={navLabel}>
-        <button className="projects-back" type="button">
-          <img src={ICONS.back} alt="" width={10} height={10} />
-          {backLabel}
-        </button>
-        <button className="projects-next" type="button">
-          {nextLabel}
-          <img src={ICONS.forward} alt="" width={10} height={10} />
-        </button>
-      </nav>
-    </section>
-  );
-  if (!stage) return scene;
+  const scene = <ProjectsDome id={id} PROJECTS={projects} labels={{ title, help: helpText, nav: navLabel, back: backLabel, next: nextLabel }} media={ICONS} />;
   return (
-    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="projects">
-      {scene}
-    </div>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyProjectDome(props: GarcyProjectDomeProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyProjectDomeMarkup {...props} />
+    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
+      {stage ? <div className="stage" data-phase="projects">{scene}</div> : scene}
     </div>
   );
 }

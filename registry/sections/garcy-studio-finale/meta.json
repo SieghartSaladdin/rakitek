@@ -23,6 +23,18 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "FinalScene.tsx",
+      "source": "src/components/experience/FinalScene.tsx"
+    },
+    {
+      "file": "MultiLine.tsx",
+      "source": "src/components/shared/MultiLine.tsx"
+    },
+    {
+      "file": "grain.ts",
+      "source": "src/engine/scenes/story.ts"
+    },
+    {
       "file": "final.ts",
       "source": "src/engine/scenes/final.ts"
     },

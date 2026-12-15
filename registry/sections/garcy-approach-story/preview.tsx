@@ -17,7 +17,6 @@ export default function GarcyApproachStoryPreview() {
         logosLabel="Selected clients"
         testimonialsLabel="Client testimonials. Drag or use left and right arrows."
         continueLabel="Continue to final screen"
-        playLabel={(person) => `Play ${person}'s testimonial`}
         closeLabel="Close"
         stage={true}
         engine={true}

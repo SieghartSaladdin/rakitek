@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:41:24.872Z",
+  "generatedAt": "2026-12-15T04:42:53.484Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -4951,6 +4951,22 @@
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
         {
+          "file": "StoryScene.tsx",
+          "source": "src/components/experience/StoryScene.tsx"
+        },
+        {
+          "file": "TestimonialCard.tsx",
+          "source": "src/components/shared/TestimonialCard.tsx"
+        },
+        {
+          "file": "MultiLine.tsx",
+          "source": "src/components/shared/MultiLine.tsx"
+        },
+        {
+          "file": "VideoDialog.tsx",
+          "source": "src/components/layout/VideoDialog.tsx"
+        },
+        {
           "file": "story.ts",
           "source": "src/engine/scenes/story.ts"
         },
@@ -5022,6 +5038,10 @@
           "path": "registry/sections/garcy-approach-story/dom.ts"
         },
         {
+          "name": "MultiLine.tsx",
+          "path": "registry/sections/garcy-approach-story/MultiLine.tsx"
+        },
+        {
           "name": "pixel-text.ts",
           "path": "registry/sections/garcy-approach-story/pixel-text.ts"
         },
@@ -5046,12 +5066,20 @@
           "path": "registry/sections/garcy-approach-story/story.ts"
         },
         {
-          "name": "testimonial-card.tsx",
-          "path": "registry/sections/garcy-approach-story/testimonial-card.tsx"
+          "name": "StoryScene.tsx",
+          "path": "registry/sections/garcy-approach-story/StoryScene.tsx"
         },
         {
           "name": "testimonial-videos.ts",
           "path": "registry/sections/garcy-approach-story/testimonial-videos.ts"
+        },
+        {
+          "name": "TestimonialCard.tsx",
+          "path": "registry/sections/garcy-approach-story/TestimonialCard.tsx"
+        },
+        {
+          "name": "VideoDialog.tsx",
+          "path": "registry/sections/garcy-approach-story/VideoDialog.tsx"
         }
       ]
     },
@@ -5403,6 +5431,14 @@
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
         {
+          "file": "EntryScene.tsx",
+          "source": "src/components/experience/EntryScene.tsx"
+        },
+        {
+          "file": "MultiLine.tsx",
+          "source": "src/components/shared/MultiLine.tsx"
+        },
+        {
           "file": "atmosphere.ts",
           "source": "src/engine/entry/atmosphere.ts"
         },
@@ -5485,8 +5521,16 @@
           "path": "registry/sections/garcy-intro-loader/entry.css"
         },
         {
+          "name": "EntryScene.tsx",
+          "path": "registry/sections/garcy-intro-loader/EntryScene.tsx"
+        },
+        {
           "name": "logo-animation.ts",
           "path": "registry/sections/garcy-intro-loader/logo-animation.ts"
+        },
+        {
+          "name": "MultiLine.tsx",
+          "path": "registry/sections/garcy-intro-loader/MultiLine.tsx"
         },
         {
           "name": "scope.ts",
@@ -5516,6 +5560,14 @@
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
+        {
+          "file": "OpeningScene.tsx",
+          "source": "src/components/experience/OpeningScene.tsx"
+        },
+        {
+          "file": "opening-host.ts",
+          "source": "src/engine/app.ts"
+        },
         {
           "file": "opening.ts",
           "source": "src/engine/opening.ts"
@@ -5571,12 +5623,20 @@
           "path": "registry/sections/garcy-notification-stack/dom.ts"
         },
         {
+          "name": "opening-host.ts",
+          "path": "registry/sections/garcy-notification-stack/opening-host.ts"
+        },
+        {
           "name": "opening.css",
           "path": "registry/sections/garcy-notification-stack/opening.css"
         },
         {
           "name": "opening.ts",
           "path": "registry/sections/garcy-notification-stack/opening.ts"
+        },
+        {
+          "name": "OpeningScene.tsx",
+          "path": "registry/sections/garcy-notification-stack/OpeningScene.tsx"
         },
         {
           "name": "scope.ts",
@@ -5605,6 +5665,18 @@
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
+        {
+          "file": "ProjectsDome.tsx",
+          "source": "src/components/experience/ProjectsDome.tsx"
+        },
+        {
+          "file": "ProjectCard.tsx",
+          "source": "src/components/shared/ProjectCard.tsx"
+        },
+        {
+          "file": "MultiLine.tsx",
+          "source": "src/components/shared/MultiLine.tsx"
+        },
         {
           "file": "dome.ts",
           "source": "src/engine/scenes/dome.ts"
@@ -5676,8 +5748,20 @@
           "path": "registry/sections/garcy-project-dome/dome.ts"
         },
         {
+          "name": "MultiLine.tsx",
+          "path": "registry/sections/garcy-project-dome/MultiLine.tsx"
+        },
+        {
+          "name": "ProjectCard.tsx",
+          "path": "registry/sections/garcy-project-dome/ProjectCard.tsx"
+        },
+        {
           "name": "projects.css",
           "path": "registry/sections/garcy-project-dome/projects.css"
+        },
+        {
+          "name": "ProjectsDome.tsx",
+          "path": "registry/sections/garcy-project-dome/ProjectsDome.tsx"
         },
         {
           "name": "scope.ts",
@@ -6033,6 +6117,18 @@
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
         {
+          "file": "FinalScene.tsx",
+          "source": "src/components/experience/FinalScene.tsx"
+        },
+        {
+          "file": "MultiLine.tsx",
+          "source": "src/components/shared/MultiLine.tsx"
+        },
+        {
+          "file": "grain.ts",
+          "source": "src/engine/scenes/story.ts"
+        },
+        {
           "file": "final.ts",
           "source": "src/engine/scenes/final.ts"
         },
@@ -6092,6 +6188,10 @@
           "path": "registry/sections/garcy-studio-finale/demo-gallery.ts"
         },
         {
+          "name": "demo-team.ts",
+          "path": "registry/sections/garcy-studio-finale/demo-team.ts"
+        },
+        {
           "name": "dom.ts",
           "path": "registry/sections/garcy-studio-finale/dom.ts"
         },
@@ -6102,6 +6202,18 @@
         {
           "name": "final.ts",
           "path": "registry/sections/garcy-studio-finale/final.ts"
+        },
+        {
+          "name": "FinalScene.tsx",
+          "path": "registry/sections/garcy-studio-finale/FinalScene.tsx"
+        },
+        {
+          "name": "grain.ts",
+          "path": "registry/sections/garcy-studio-finale/grain.ts"
+        },
+        {
+          "name": "MultiLine.tsx",
+          "path": "registry/sections/garcy-studio-finale/MultiLine.tsx"
         },
         {
           "name": "pixel-text.ts",
@@ -6135,6 +6247,22 @@
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
+        {
+          "file": "TestimonialRail.tsx",
+          "source": "src/components/experience/StoryScene.tsx"
+        },
+        {
+          "file": "TestimonialCard.tsx",
+          "source": "src/components/shared/TestimonialCard.tsx"
+        },
+        {
+          "file": "MultiLine.tsx",
+          "source": "src/components/shared/MultiLine.tsx"
+        },
+        {
+          "file": "VideoDialog.tsx",
+          "source": "src/components/layout/VideoDialog.tsx"
+        },
         {
           "file": "story-carousel.ts",
           "source": "src/engine/scenes/story-carousel.ts"
@@ -6190,6 +6318,10 @@
           "path": "registry/sections/garcy-testimonial-rail/dom.ts"
         },
         {
+          "name": "MultiLine.tsx",
+          "path": "registry/sections/garcy-testimonial-rail/MultiLine.tsx"
+        },
+        {
           "name": "play-pixels.ts",
           "path": "registry/sections/garcy-testimonial-rail/play-pixels.ts"
         },
@@ -6206,12 +6338,20 @@
           "path": "registry/sections/garcy-testimonial-rail/story-carousel.ts"
         },
         {
-          "name": "testimonial-card.tsx",
-          "path": "registry/sections/garcy-testimonial-rail/testimonial-card.tsx"
-        },
-        {
           "name": "testimonial-videos.ts",
           "path": "registry/sections/garcy-testimonial-rail/testimonial-videos.ts"
+        },
+        {
+          "name": "TestimonialCard.tsx",
+          "path": "registry/sections/garcy-testimonial-rail/TestimonialCard.tsx"
+        },
+        {
+          "name": "TestimonialRail.tsx",
+          "path": "registry/sections/garcy-testimonial-rail/TestimonialRail.tsx"
+        },
+        {
+          "name": "VideoDialog.tsx",
+          "path": "registry/sections/garcy-testimonial-rail/VideoDialog.tsx"
         }
       ]
     },
@@ -6237,6 +6377,10 @@
       "composes": [],
       "sourceRef": "agency-portfolio/garcy-studio-nextjs",
       "copiedFrom": [
+        {
+          "file": "MomentScene.tsx",
+          "source": "src/components/experience/MomentScene.tsx"
+        },
         {
           "file": "moment.ts",
           "source": "src/engine/scenes/moment.ts"
@@ -6299,6 +6443,10 @@
         {
           "name": "moment.ts",
           "path": "registry/sections/garcy-tornado-gallery/moment.ts"
+        },
+        {
+          "name": "MomentScene.tsx",
+          "path": "registry/sections/garcy-tornado-gallery/MomentScene.tsx"
         },
         {
           "name": "scope.ts",

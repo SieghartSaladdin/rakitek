@@ -1,16 +1,19 @@
 "use client";
 
-import { useId, useRef, type RefObject } from "react";
+import { useRef } from "react";
 import { setupArrowReveals, setupButtonPixels } from "./button-effects";
 import { fill, GALLERY_IMAGES, type GalleryImage } from "./content";
 import { DEMO_GALLERY } from "./demo-gallery";
 import { $, reducedMotion } from "./dom";
 import { createMomentScene } from "./moment";
+import { MomentScene } from "./MomentScene";
 import { useEngine } from "./scope";
 import "./defaults.css";
 import "./moment.css";
 
 export type { GalleryImage };
+/** The copied source markup, for a host that runs its own orchestrator (the demo page). */
+export { MomentScene };
 
 export interface GarcyTornadoGalleryProps {
   id?: string;
@@ -22,15 +25,15 @@ export interface GarcyTornadoGalleryProps {
   helpText?: string;
   hint?: string;
   continueLabel?: string;
-  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template or the demo page. */
+  /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template. */
   stage?: boolean;
-  /** Mount the copied engine (`moment.ts`). The demo page sets false and drives the scene from its own orchestrator. */
+  /** Mount the copied engine (`moment.ts`). */
   engine?: boolean;
   /** After the cards fly off. Without it the scene plays again. */
   onContinue?: () => void;
 }
 
-function GarcyTornadoGalleryMarkup({
+export function GarcyTornadoGallery({
   id,
   images = DEMO_GALLERY,
   headline = { first: "We design", insert: "for", last: "that moment." },
@@ -42,22 +45,19 @@ function GarcyTornadoGalleryMarkup({
   engine = true,
   onContinue,
 }: GarcyTornadoGalleryProps) {
-  const ref = useRef<HTMLElement>(null);
-  const helpId = useId();
+  const ref = useRef<HTMLDivElement>(null);
   const done = useRef(onContinue);
   done.current = onContinue;
-
-  useEngine(ref, (root) => {
+  useEngine(ref, () => {
     if (!engine) return;
     fill(GALLERY_IMAGES, images);
-    const reduced = reducedMotion();
-    const scene = root.matches(".next-scene") ? root : $(".next-scene", root);
-    const moment = createMomentScene(scene, reduced);
+    const reduced = reducedMotion(), scene = $(".next-scene"), moment = createMomentScene(scene, reduced);
     setupButtonPixels(reduced);
     setupArrowReveals(reduced);
     scene.inert = false;
     scene.setAttribute("aria-hidden", "false");
     moment.start();
+    // The source orchestrator's continuePortfolio(): leave, then hand over.
     $(".moment-continue", scene).addEventListener("click", async () => {
       if (!moment.canContinue()) return;
       scene.classList.add("moment-leaving");
@@ -67,51 +67,10 @@ function GarcyTornadoGalleryMarkup({
     });
     return () => moment.reset();
   });
-
-  const scene = (
-    <section
-      ref={stage ? undefined : ref}
-      id={id}
-      className="next-scene"
-      aria-label={ariaLabel}
-      aria-describedby={helpId}
-      aria-hidden="true"
-      tabIndex={0}
-      inert
-    >
-      <p id={helpId} className="sr-only">
-        {helpText}
-      </p>
-      <p className="tornado-hint" aria-hidden="true">{hint}</p>
-      <button className="moment-continue" type="button" aria-label={continueLabel} disabled>↓</button>
-      <div className="tornado" aria-hidden="true">
-        <div className="tornado-cards" />
-      </div>
-      <h2 className="moment-title" aria-label={`${headline.first} ${headline.insert} ${headline.last}`}>
-        <span className="moment-words" aria-hidden="true">
-          <span>{headline.first}</span>
-          <span className="moment-line">
-            <em>{headline.insert}</em>
-            <span>{headline.last}</span>
-          </span>
-        </span>
-        <canvas className="headline-pixels" aria-hidden="true" />
-      </h2>
-    </section>
-  );
-  if (!stage) return scene;
+  const scene = <MomentScene id={id} labels={{ title: ariaLabel, help: helpText, hint, continueLabel, ...headline }} />;
   return (
-    <div ref={ref as RefObject<HTMLDivElement>} className="stage" data-phase="next">
-      {scene}
-    </div>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyTornadoGallery(props: GarcyTornadoGalleryProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyTornadoGalleryMarkup {...props} />
+    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
+      {stage ? <div className="stage" data-phase="next">{scene}</div> : scene}
     </div>
   );
 }

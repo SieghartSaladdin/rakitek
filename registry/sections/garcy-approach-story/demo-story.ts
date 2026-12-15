@@ -1,4 +1,4 @@
-import type { GarcyTestimonial } from "./testimonial-card";
+import type { TestimonialRef as GarcyTestimonial } from "./TestimonialCard";
 
 const u = (id: string, w: number) => `https://images.unsplash.com/${id}?w=${w}&q=75&auto=format&fit=crop`;
 const face = (id: string) => `https://images.unsplash.com/${id}?w=200&h=200&q=80&auto=format&fit=crop`;

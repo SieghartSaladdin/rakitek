@@ -1,0 +1,11 @@
+/** Full-screen player for client testimonial videos (opened by the engine). */
+export function VideoDialog({ labels }: { labels: Record<"dialog" | "close" | "closeAria" | "player", string> }) {
+  return (
+    <dialog className="video-dialog" aria-label={labels.dialog}>
+      <button className="video-close" type="button" aria-label={labels.closeAria}>
+        <span aria-hidden="true">×</span> <span>{labels.close}</span>
+      </button>
+      <video className="testimonial-player" controls playsInline preload="none" aria-label={labels.player} />
+    </dialog>
+  );
+}
