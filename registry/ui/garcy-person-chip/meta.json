@@ -18,6 +18,14 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "PlayChip.tsx",
+      "source": "src/components/shared/TestimonialCard.tsx"
+    },
+    {
+      "file": "QuoteSignature.tsx",
+      "source": "src/components/shared/TestimonialCard.tsx"
+    },
+    {
       "file": "play-pixels.ts",
       "source": "src/engine/effects/pixel-text.ts"
     },

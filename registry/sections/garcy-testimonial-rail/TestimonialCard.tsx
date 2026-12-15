@@ -1,16 +1,17 @@
+import type { Ref } from "react";
 import { ICONS } from "./assets";
 import { MultiLine } from "./MultiLine";
 
 export type TestimonialRef = { kind: "text"; id: string; headline: string; quote: string; person: string; role: string; company: string; avatar: string; tags: string[] } | { kind: "video"; id: string; person: string; role: string; company: string; poster: string; loop?: string; full?: string };
 
-type Props = { item: TestimonialRef; extraClass?: string };
+type Props = { item: TestimonialRef; extraClass?: string; ref?: Ref<HTMLElement> };
 
 /** Glass quote card or looping video card, as used in every testimonial carousel. */
-export function TestimonialCard({ item, extraClass = "" }: Props) {
+export function TestimonialCard({ item, extraClass = "", ref }: Props) {
   if (item.kind === "video") {
     const v = item;
     return (
-      <article className={`testimonial video-testimonial ${extraClass}`.trim()}>
+      <article ref={ref} data-rk-garcy="" className={`testimonial video-testimonial ${extraClass}`.trim()}>
         <video data-person={v.id} muted loop playsInline preload="none" poster={v.poster} aria-hidden="true">
           <source src={v.loop} type="video/mp4" />
         </video>
@@ -37,7 +38,7 @@ export function TestimonialCard({ item, extraClass = "" }: Props) {
   }
   const t = item;
   return (
-    <article className={`testimonial text-testimonial supplied-testimonial ${extraClass}`.trim()} data-quote={t.id}>
+    <article ref={ref} data-rk-garcy="" className={`testimonial text-testimonial supplied-testimonial ${extraClass}`.trim()} data-quote={t.id}>
       <div className="testimonial-copy">
         <h3>{t.headline}</h3>
         <blockquote>{t.quote}</blockquote>

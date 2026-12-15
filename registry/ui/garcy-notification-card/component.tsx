@@ -2,6 +2,9 @@
 
 import { useRef } from "react";
 import { notificationCard } from "./card";
+import { DEMO_MESSAGES } from "./demo-messages";
+import { $ } from "./dom";
+import { NotificationList } from "./NotificationList";
 import { useEngine } from "./scope";
 import "./defaults.css";
 import "./card.css";
@@ -16,20 +19,15 @@ export interface GarcyNotificationCardProps {
   /** Newest last: it sits in front, earlier ones tuck behind it (13.5 px steps, 5.5% smaller each). */
   messages?: GarcyNotificationMessage[];
   listLabel?: string;
+  stackLabel?: string;
 }
 
-const face = (id: string) => `https://images.unsplash.com/${id}?w=192&h=192&q=80&auto=format&fit=crop`;
-const MESSAGES: GarcyNotificationMessage[] = [
-  { sender: "A familiar stranger", text: "Hey, who made your brand?", avatarSrc: face("photo-1544005313-94ddf0286df2") },
-  { sender: "The one who left you on read", text: "Your site is great. Which studio is that?", avatarSrc: face("photo-1506794778202-cad84cf45f1d") },
-  { sender: "Your old boss", text: "A friend recommended your site to me.", avatarSrc: face("photo-1438761681033-6461ffad8d80") },
-  { sender: "The one who said no", text: "A friend just sent me your site.", avatarSrc: face("photo-1500648767791-00dcc994a43e") },
-];
-
-/** Phone-style frosted message notification built by the source's `notificationCard`, in its collapsed stack. Place it in a positioned parent. */
-function GarcyNotificationCardMarkup({ messages = MESSAGES, listLabel = "Messages" }: GarcyNotificationCardProps) {
-  const ref = useRef<HTMLOListElement>(null);
-  useEngine(ref, (list) => {
+/** Phone-style frosted message notification built by the source's `notificationCard`, in its collapsed stack (copied from OpeningScene). Place it in a positioned parent. */
+export function GarcyNotificationCard({ messages = DEMO_MESSAGES, listLabel = "Messages", stackLabel = "Notifications" }: GarcyNotificationCardProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEngine(ref, (stack) => {
+    const list = $<HTMLOListElement>(".notification-list", stack);
+    stack.dataset.ready = "true";
     const cards = messages.map((message) => {
       const image = Object.assign(new Image(), { alt: "", width: 192, height: 192, src: message.avatarSrc });
       return list.appendChild(notificationCard(message, image));
@@ -43,20 +41,7 @@ function GarcyNotificationCardMarkup({ messages = MESSAGES, listLabel = "Message
     });
     return () => list.replaceChildren();
   });
-  return (
-    <div className="notifications" data-ready="true">
-      <ol ref={ref} className="notification-list" aria-label={listLabel} />
-    </div>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyNotificationCard(props: GarcyNotificationCardProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyNotificationCardMarkup {...props} />
-    </div>
-  );
+  return <NotificationList ref={ref} labels={{ stack: stackLabel, list: listLabel }} />;
 }
 
 export default GarcyNotificationCard;

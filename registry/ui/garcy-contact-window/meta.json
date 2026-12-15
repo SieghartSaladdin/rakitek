@@ -18,6 +18,10 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "ContactKey.tsx",
+      "source": "src/components/layout/SiteHeader.tsx"
+    },
+    {
       "file": "contact.ts",
       "source": "src/engine/menu/contact.ts"
     },
@@ -41,6 +45,10 @@
         "src/styles/menu.css",
         "src/styles/contact-floppy.css"
       ]
+    },
+    {
+      "file": "contact-steps.ts",
+      "source": "src/engine/menu/contact-steps.ts"
     }
   ],
   "tags": [

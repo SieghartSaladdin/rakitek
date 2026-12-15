@@ -13,6 +13,8 @@ export function setupContact({ onToggle = (_open: boolean) => {} } = {}) {
   dialog.className = "contact-modal studio-menu";
   dialog.setAttribute("aria-label", "Start a project");
   dialog.innerHTML = '<div class="menu-tv" aria-hidden="true"></div><button class="menu-close" aria-label="Close contact form"><span class="esc-key">esc</span></button><form class="contact-window menu-window" novalidate></form>';
+  // Appended next to the component root, so the dialog is its own `@scope` root.
+  dialog.setAttribute("data-rk-garcy", "");
   scope.root.append(dialog);
   const sheet = $<HTMLFormElement>("form", dialog), reduced = reducedMotion();
   const stage = scope.root.querySelector<HTMLElement>(".stage");

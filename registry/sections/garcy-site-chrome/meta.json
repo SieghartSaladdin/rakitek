@@ -21,6 +21,18 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "SiteHeader.tsx",
+      "source": "src/components/layout/SiteHeader.tsx"
+    },
+    {
+      "file": "AudioControls.tsx",
+      "source": "src/components/layout/AudioControls.tsx"
+    },
+    {
+      "file": "JoyLabel.tsx",
+      "source": "src/components/experience/Experience.tsx"
+    },
+    {
       "file": "music.ts",
       "source": "src/engine/scenes/music.ts"
     },

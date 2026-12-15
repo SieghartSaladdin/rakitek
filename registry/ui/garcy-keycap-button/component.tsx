@@ -4,6 +4,9 @@ import { useRef } from "react";
 import { ICONS } from "./assets";
 import { setupButtonPixels } from "./button-effects";
 import { $, reducedMotion } from "./dom";
+import { ContactKey } from "./ContactKey";
+import { ProfileKey } from "./ProfileKey";
+import { SearchKey } from "./SearchKey";
 import { useEngine } from "./scope";
 import "./defaults.css";
 import "./keys.css";
@@ -22,10 +25,10 @@ export interface GarcyKeycapButtonProps {
   engine?: boolean;
 }
 
-const CLASS: Record<GarcyKeycapVariant, string> = { menu: "profile-button", search: "search-shortcut", contact: "contact" };
+const KEYS = { menu: ProfileKey, search: SearchKey, contact: ContactKey };
 
-/** One key of the source header tray. */
-function GarcyKeycapButtonMarkup({ variant = "search", ariaLabel = "Open studio search", imageSrc = ICONS.profile, onClick, disabled = false, engine = true }: GarcyKeycapButtonProps) {
+/** One key of the source header tray (copied from SiteHeader). */
+export function GarcyKeycapButton({ variant = "search", ariaLabel = "Open studio search", imageSrc = ICONS.profile, onClick, disabled = false, engine = true }: GarcyKeycapButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
   useEngine(ref, (root) => {
     if (!engine) return;
@@ -36,28 +39,8 @@ function GarcyKeycapButtonMarkup({ variant = "search", ariaLabel = "Open studio 
     }
     setupButtonPixels(reducedMotion());
   });
-  return (
-    <button ref={ref} className={CLASS[variant]} type="button" aria-label={ariaLabel} onClick={onClick} disabled={disabled}>
-      {variant === "menu" && <img src={imageSrc} alt="" width={44} height={45} />}
-      {variant === "search" && (
-        <span className="shortcut-label">
-          <img className="shortcut-command" src={ICONS.command} alt="" width={11} height={11} />
-          <span className="shortcut-control" hidden>ctrl</span>
-          <span>K</span>
-        </span>
-      )}
-      {variant === "contact" && <img src={ICONS.contact} alt="" width={46} height={46} />}
-    </button>
-  );
-}
-
-/** Root of the copied stylesheet's `@scope ([data-garcy])`: the source CSS applies inside it under every style. */
-export function GarcyKeycapButton(props: GarcyKeycapButtonProps) {
-  return (
-    <div data-garcy="" style={{ display: "contents" }}>
-      <GarcyKeycapButtonMarkup {...props} />
-    </div>
-  );
+  const Key = KEYS[variant];
+  return <Key ref={ref} onClick={onClick} experience={disabled} labels={{ key: ariaLabel }} media={{ ...ICONS, profile: imageSrc }} />;
 }
 
 export default GarcyKeycapButton;

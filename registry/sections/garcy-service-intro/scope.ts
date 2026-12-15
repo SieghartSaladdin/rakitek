@@ -30,26 +30,38 @@ export const win = tracked(() => window);
 export const doc = tracked(() => document);
 
 const live = new WeakMap<Element, { dispose?: () => void; timer: number }>();
+const patched = new WeakSet<Element>();
 
-/** Mount the copied engine once per root (React's dev double effect keeps it) and release it on unmount. */
-export function useEngine(ref: RefObject<HTMLElement | null>, mount: (root: HTMLElement) => (() => void) | void) {
+/** The copied engine queried `document`, which includes the component root itself, so scope queries match the root too. */
+function queryIncludingSelf(root: HTMLElement) {
+  if (patched.has(root)) return;
+  patched.add(root);
+  const one = root.querySelector.bind(root), all = root.querySelectorAll.bind(root);
+  root.querySelector = ((s: string) => (root.matches(s) ? root : one(s))) as typeof root.querySelector;
+  root.querySelectorAll = ((s: string) => (root.matches(s) ? [root, ...all(s)] : [...all(s)])) as unknown as typeof root.querySelectorAll;
+}
+
+/** Mount the copied engine once per `data-rk-garcy` root (`host: "parent"` for markup with sibling roots); release it on unmount. */
+export function useEngine(ref: RefObject<HTMLElement | null>, mount: (root: HTMLElement) => (() => void) | void, host: "self" | "parent" = "self") {
   useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-    let entry = live.get(root);
+    const own = ref.current;
+    const root = host === "parent" ? (own?.parentElement ?? own) : own;
+    if (!own || !root) return;
+    let entry = live.get(own);
     if (entry) window.clearTimeout(entry.timer);
     else {
+      queryIncludingSelf(root);
       scope.root = root;
       entry = { dispose: mount(root) ?? undefined, timer: 0 };
-      live.set(root, entry);
+      live.set(own, entry);
     }
     const current = entry;
     return () => {
       current.timer = window.setTimeout(() => {
-        live.delete(root);
+        live.delete(own);
         current.dispose?.();
         added.splice(0).forEach(([target, type, fn, options]) => target.removeEventListener(type, fn, options));
       }, 0);
     };
-  }, [ref]);
+  }, [ref, host]);
 }

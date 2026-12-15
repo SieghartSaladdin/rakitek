@@ -47,15 +47,10 @@ export function GarcyServiceIntro({
     CLIENT_LOGOS.splice(0, CLIENT_LOGOS.length, ...logos.map((l) => l.name));
     logos.forEach((l) => { LOGO_SRC[l.name] = l.src; });
     bootServicePage();
-  });
+  }, stage ? "self" : "parent");
   const service = { intro, headline: headline.before, insert: headline.insert, ending: headline.after };
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      <div id={id} className={stage ? "stage service-surface" : undefined}>
-        <ServiceIntro service={service} CLIENT_LOGOS={logos.map((l) => l.name)} LOGO_SRC={Object.fromEntries(logos.map((l) => [l.name, l.src]))} labels={{ eyebrow, logos: logosLabel, showLogos }} />
-      </div>
-    </div>
-  );
+  const scene = <ServiceIntro ref={stage ? undefined : ref} service={service} CLIENT_LOGOS={logos.map((l) => l.name)} LOGO_SRC={Object.fromEntries(logos.map((l) => [l.name, l.src]))} labels={{ eyebrow, logos: logosLabel, showLogos }} />;
+  return stage ? <div ref={ref} id={id} className="stage service-surface" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyServiceIntro;

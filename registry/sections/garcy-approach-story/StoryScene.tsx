@@ -1,9 +1,10 @@
+import type { Ref } from "react";
 import { TestimonialCard, type TestimonialRef } from "./TestimonialCard";
 
 /** Approach copy, client logo wall and testimonial carousel on a native scroll runway. */
-export function StoryScene({ id, STORY_COPY, TESTIMONIAL_ORDER, labels }: { id?: string; STORY_COPY: readonly string[]; TESTIMONIAL_ORDER: { home: readonly TestimonialRef[] }; labels: Record<"title" | "introA" | "introAccent" | "introB" | "outroA" | "outroB" | "heading" | "first" | "before" | "insert" | "after" | "last" | "logos" | "continueLabel" | "testimonials", string> }) {
+export function StoryScene({ ref, id, STORY_COPY, TESTIMONIAL_ORDER, labels }: { ref?: Ref<HTMLElement>; id?: string; STORY_COPY: readonly string[]; TESTIMONIAL_ORDER: { home: readonly TestimonialRef[] }; labels: Record<"title" | "introA" | "introAccent" | "introB" | "outroA" | "outroB" | "heading" | "first" | "before" | "insert" | "after" | "last" | "logos" | "continueLabel" | "testimonials", string> }) {
   return (
-    <section id={id} className="story" aria-label={labels.title} tabIndex={0} aria-hidden="true" inert>
+    <section ref={ref} data-rk-garcy="" id={id} className="story" aria-label={labels.title} tabIndex={0} aria-hidden="true" inert>
       <div className="story-runway">
         <div className="story-viewport">
           <div className="story-copy">

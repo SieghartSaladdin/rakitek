@@ -60,18 +60,17 @@ export function GarcyServiceFaq({
     if (!engine) return;
     for (const t of testimonials) if (t.kind === "video" && t.full) VIDEO_FULL[t.id] = t.full;
     bootServicePage();
-  });
+  }, stage ? "self" : "parent");
   // The source keys testimonials and the related list by the current service path; here the page is its own service.
   const service = { path: "", processTitle: process.title, items: process.items, process: process.text, faqs, closing: closing.text };
   const labels = { testimonials: testimonialsLabel, faq: faqTitle, cta: closing.ctaLabel, ctaHref: closing.ctaHref, related: relatedLabel, service: serviceType, home: home.label, homeHref: home.href, page: home.type };
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      <div id={id} className={stage ? "stage service-surface" : undefined}>
-        <ServiceDetails service={service} SERVICES={related.map((r) => ({ path: r.href, title: r.title }))} TESTIMONIAL_ORDER={{ "": testimonials }} labels={labels} />
-        <VideoDialog labels={{ dialog: "Client testimonial video", close: closeLabel, closeAria: "Close video", player: "Client testimonial" }} />
-      </div>
-    </div>
+  const scene = (
+    <>
+      <ServiceDetails ref={stage ? undefined : ref} service={service} SERVICES={related.map((r) => ({ path: r.href, title: r.title }))} TESTIMONIAL_ORDER={{ "": testimonials }} labels={labels} />
+      <VideoDialog labels={{ dialog: "Client testimonial video", close: closeLabel, closeAria: "Close video", player: "Client testimonial" }} />
+    </>
   );
+  return stage ? <div ref={ref} id={id} className="stage service-surface" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyServiceFaq;

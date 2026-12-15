@@ -1,7 +1,9 @@
+import type { Ref } from "react";
+
 /** "We design for that moment" — the draggable 3D tornado of project imagery. */
-export function MomentScene({ id, labels }: { id?: string; labels: Record<"title" | "help" | "hint" | "continueLabel" | "first" | "insert" | "last", string> }) {
+export function MomentScene({ ref, id, labels }: { ref?: Ref<HTMLElement>; id?: string; labels: Record<"title" | "help" | "hint" | "continueLabel" | "first" | "insert" | "last", string> }) {
   return (
-    <section
+    <section ref={ref} data-rk-garcy=""
       id={id}
       className="next-scene"
       aria-label={labels.title}

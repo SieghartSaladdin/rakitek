@@ -67,12 +67,8 @@ export function GarcyTornadoGallery({
     });
     return () => moment.reset();
   });
-  const scene = <MomentScene id={id} labels={{ title: ariaLabel, help: helpText, hint, continueLabel, ...headline }} />;
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      {stage ? <div className="stage" data-phase="next">{scene}</div> : scene}
-    </div>
-  );
+  const scene = <MomentScene ref={stage ? undefined : ref} id={id} labels={{ title: ariaLabel, help: helpText, hint, continueLabel, ...headline }} />;
+  return stage ? <div ref={ref} className="stage" data-phase="next" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyTornadoGallery;

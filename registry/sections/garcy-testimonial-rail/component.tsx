@@ -52,18 +52,14 @@ export function GarcyTestimonialRail({
     setupTestimonialDialog(slider, media);
     media();
     return () => carousel.stop();
-  });
+  }, stage ? "self" : "parent");
   const scene = (
     <>
-      <TestimonialRail id={id} TESTIMONIAL_ORDER={{ home: testimonials }} labels={{ testimonials: ariaLabel }} />
+      <TestimonialRail ref={stage ? undefined : ref} id={id} TESTIMONIAL_ORDER={{ home: testimonials }} labels={{ testimonials: ariaLabel }} />
       <VideoDialog labels={{ dialog: "Client testimonial video", close: closeLabel, closeAria: "Close video", player: "Client testimonial" }} />
     </>
   );
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      {stage ? <div className="stage" data-phase="story">{scene}</div> : scene}
-    </div>
-  );
+  return stage ? <div ref={ref} className="stage" data-phase="story" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyTestimonialRail;

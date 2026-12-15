@@ -73,12 +73,8 @@ export function GarcyProjectDome({
     dome.start();
     return () => dome.reset();
   });
-  const scene = <ProjectsDome id={id} PROJECTS={projects} labels={{ title, help: helpText, nav: navLabel, back: backLabel, next: nextLabel }} media={ICONS} />;
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      {stage ? <div className="stage" data-phase="projects">{scene}</div> : scene}
-    </div>
-  );
+  const scene = <ProjectsDome ref={stage ? undefined : ref} id={id} PROJECTS={projects} labels={{ title, help: helpText, nav: navLabel, back: backLabel, next: nextLabel }} media={ICONS} />;
+  return stage ? <div ref={ref} className="stage" data-phase="projects" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyProjectDome;

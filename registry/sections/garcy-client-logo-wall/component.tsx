@@ -31,13 +31,8 @@ export function GarcyClientLogoWall({ logos = DEMO_LOGOS, ariaLabel = "Selected 
     logos.forEach((l) => { LOGO_SRC[l.name] = l.src; });
     bootServicePage();
   });
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      <div className={stage ? "stage service-surface" : undefined}>
-        <ClientLogos CLIENT_LOGOS={logos.map((l) => l.name)} LOGO_SRC={Object.fromEntries(logos.map((l) => [l.name, l.src]))} labels={{ logos: ariaLabel }} />
-      </div>
-    </div>
-  );
+  const scene = <ClientLogos ref={stage ? undefined : ref} CLIENT_LOGOS={logos.map((l) => l.name)} LOGO_SRC={Object.fromEntries(logos.map((l) => [l.name, l.src]))} labels={{ logos: ariaLabel }} />;
+  return stage ? <div ref={ref} className="stage service-surface" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyClientLogoWall;

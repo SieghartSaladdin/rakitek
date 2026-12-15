@@ -22,10 +22,10 @@ export interface GarcyContinueArrowProps {
 
 /** The source's round scene-continue button (copied from StoryScene and OpeningScene). Place it in a positioned parent. */
 export function GarcyContinueArrow({ label = "Continue to final screen", available = true, placement = "story", onClick, engine = true }: GarcyContinueArrowProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLButtonElement>(null);
   // The source engines flip these: story.ts toggles `available`, the orchestrator clears `disabled`.
   useLayoutEffect(() => {
-    const button = ref.current?.querySelector("button");
+    const button = ref.current;
     if (button && placement === "story") button.classList.toggle("available", available);
     else if (button) button.disabled = !available;
   }, [available, placement]);
@@ -35,11 +35,8 @@ export function GarcyContinueArrow({ label = "Continue to final screen", availab
     setupButtonPixels(reduced);
     setupArrowReveals(reduced);
   });
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }} onClick={onClick}>
-      {placement === "story" ? <StoryContinue labels={{ continueLabel: label }} /> : <OpeningContinue labels={{ continueLabel: label }} />}
-    </div>
-  );
+  const props = { ref, onClick, labels: { continueLabel: label } };
+  return placement === "story" ? <StoryContinue {...props} /> : <OpeningContinue {...props} />;
 }
 
 export default GarcyContinueArrow;

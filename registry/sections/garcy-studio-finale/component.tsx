@@ -79,12 +79,8 @@ export function GarcyStudioFinale({
   });
   const [plain, accent = ""] = titleLines[2].split(/\*([^*]+)\*/);
   const labels = { title: ariaLabel, lineA: titleLines[0], lineB: titleLines[1], lineC: plain.trim(), accent, mark: mark.alt, team: teamLabel };
-  const scene = <FinalScene id={id} FINAL_COPY={copy} SITE={{ name, address, copyright, email }} TEAM={team} labels={labels} media={{ mark: mark.src }} />;
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      {stage ? <div className="stage" data-phase="final">{scene}</div> : scene}
-    </div>
-  );
+  const scene = <FinalScene ref={stage ? undefined : ref} id={id} FINAL_COPY={copy} SITE={{ name, address, copyright, email }} TEAM={team} labels={labels} media={{ mark: mark.src }} />;
+  return stage ? <div ref={ref} className="stage" data-phase="final" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyStudioFinale;

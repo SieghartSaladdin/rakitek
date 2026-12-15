@@ -1,9 +1,10 @@
+import type { Ref } from "react";
 import { MultiLine } from "./MultiLine";
 
 /** Loader: dithered still, Lottie wordmark and the two enter buttons. */
-export function EntryScene({ id, ENTRY_INTRO, SITE, labels, media }: { id?: string; ENTRY_INTRO: readonly string[]; SITE: { since: string }; labels: Record<"title" | "logo" | "status" | "enter" | "enterAria" | "noteA" | "noteB" | "secondary", string>; media: Record<"image" | "since" | "logo" | "art", string> }) {
+export function EntryScene({ ref, id, ENTRY_INTRO, SITE, labels, media }: { ref?: Ref<HTMLElement>; id?: string; ENTRY_INTRO: readonly string[]; SITE: { since: string }; labels: Record<"title" | "logo" | "status" | "enter" | "enterAria" | "noteA" | "noteB" | "secondary", string>; media: Record<"image" | "since" | "logo" | "art", string> }) {
   return (
-    <section id={id} className="entry" aria-label={labels.title}>
+    <section ref={ref} data-rk-garcy="" id={id} className="entry" aria-label={labels.title}>
       <img className="entry-image" src={media.image} alt="" fetchPriority="high" width={1920} height={1362} crossOrigin="anonymous" />
       <p className="entry-intro">
         <MultiLine lines={ENTRY_INTRO} />

@@ -63,14 +63,10 @@ export function GarcyCaseBlocks({
   });
   const scene = (
     <CaseLabels.Provider value={{ returnHref: backHref, returnIcon: ICONS.back, returnLabel, credits: creditsLabel }}>
-      <CaseStudies id={id} PROJECTS={[project]} labels={{ region: regionLabel, back: backLabel, backHref }} />
+      <CaseStudies ref={stage ? undefined : ref} id={id} PROJECTS={[project]} labels={{ region: regionLabel, back: backLabel, backHref }} />
     </CaseLabels.Provider>
   );
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      {stage ? <div className="stage" data-phase="case">{scene}</div> : scene}
-    </div>
-  );
+  return stage ? <div ref={ref} className="stage" data-phase="case" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyCaseBlocks;

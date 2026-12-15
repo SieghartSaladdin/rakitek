@@ -29,6 +29,8 @@ export interface GarcyApproachStoryProps {
   testimonialsLabel?: string;
   continueLabel?: string;
   closeLabel?: string;
+  /** Render the testimonial player dialog next to the story. A host that renders its own (the demo page) sets false. */
+  dialog?: boolean;
   /** Render inside its own fixed `.stage` frame like the source. Set false inside the stage-shell template. */
   stage?: boolean;
   /** Mount the copied engine (`story.ts`). */
@@ -48,6 +50,7 @@ export function GarcyApproachStory({
   testimonialsLabel = "Client testimonials. Drag or use left and right arrows.",
   continueLabel = "Continue to final screen",
   closeLabel = "Close",
+  dialog = true,
   stage = true,
   engine = true,
   onContinue,
@@ -75,22 +78,18 @@ export function GarcyApproachStory({
       story.start();
     });
     return () => { cancelled = true; reset(); };
-  });
+  }, stage ? "self" : "parent");
   const [first = "", ...middle] = paragraphs, [introA = "", introB = ""] = first.split("\n"), [outroA = "", outroB = ""] = (middle.pop() ?? "").split("\n");
   const [introPlain, introAccent = ""] = introA.split(/\*([^*]+)\*/);
   const labels = { ...title, title: ariaLabel, introA: introPlain.trim(), introAccent, introB, outroA, outroB, heading: `${title.first} ${title.before} ${title.insert} ${title.after} ${title.last}`, logos: logosLabel, continueLabel, testimonials: testimonialsLabel };
   // The dialog sits outside the story, like the source: the story engine plays every <video> inside it.
   const scene = (
     <>
-      <StoryScene id={id} STORY_COPY={middle} TESTIMONIAL_ORDER={{ home: testimonials }} labels={labels} />
-      <VideoDialog labels={{ dialog: "Client testimonial video", close: closeLabel, closeAria: "Close video", player: "Client testimonial" }} />
+      <StoryScene ref={stage ? undefined : ref} id={id} STORY_COPY={middle} TESTIMONIAL_ORDER={{ home: testimonials }} labels={labels} />
+      {dialog && <VideoDialog labels={{ dialog: "Client testimonial video", close: closeLabel, closeAria: "Close video", player: "Client testimonial" }} />}
     </>
   );
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      {stage ? <div className="stage" data-phase="story">{scene}</div> : scene}
-    </div>
-  );
+  return stage ? <div ref={ref} className="stage" data-phase="story" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyApproachStory;

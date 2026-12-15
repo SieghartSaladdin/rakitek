@@ -56,12 +56,8 @@ export function GarcyCaseHero({
     });
     return () => { pages.then((p) => p.reset()); };
   });
-  const scene = <CaseStudies id={id} PROJECTS={[project]} labels={{ region: regionLabel, back: backLabel, backHref }} />;
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      {stage ? <div className="stage" data-phase="case">{scene}</div> : scene}
-    </div>
-  );
+  const scene = <CaseStudies ref={stage ? undefined : ref} id={id} PROJECTS={[project]} labels={{ region: regionLabel, back: backLabel, backHref }} />;
+  return stage ? <div ref={ref} className="stage" data-phase="case" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyCaseHero;

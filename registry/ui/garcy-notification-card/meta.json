@@ -18,6 +18,10 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "NotificationList.tsx",
+      "source": "src/components/experience/OpeningScene.tsx"
+    },
+    {
       "file": "card.ts",
       "source": "src/engine/opening.ts"
     },

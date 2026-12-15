@@ -1,7 +1,9 @@
+import type { Ref } from "react";
+
 /** Reel video with the notification stack ("brands that get that text"). */
-export function OpeningScene({ id, labels, media }: { id?: string; labels: Record<"title" | "continueLabel" | "stack" | "list", string>; media: { poster: string; video?: string } }) {
+export function OpeningScene({ ref, id, labels, media }: { ref?: Ref<HTMLElement>; id?: string; labels: Record<"title" | "continueLabel" | "stack" | "list", string>; media: { poster: string; video?: string } }) {
   return (
-    <section id={id} className="opening" aria-label={labels.title} tabIndex={-1} inert>
+    <section ref={ref} data-rk-garcy="" id={id} className="opening" aria-label={labels.title} tabIndex={-1} inert>
       <h1 className="sr-only">{labels.title}</h1>
       <button className="opening-continue section-continue" type="button" aria-label={labels.continueLabel} disabled>↓</button>
       <video className="reel" muted loop playsInline preload="none" poster={media.poster} aria-hidden="true">

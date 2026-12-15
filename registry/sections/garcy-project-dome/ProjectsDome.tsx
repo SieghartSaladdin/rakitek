@@ -1,9 +1,10 @@
+import type { Ref } from "react";
 import { ProjectCard, type DomeProject } from "./ProjectCard";
 
 /** Infinite dome gallery: source cards are cloned into warped tiles by the engine. */
-export function ProjectsDome({ id, PROJECTS, labels, media }: { id?: string; PROJECTS: readonly DomeProject[]; labels: Record<"title" | "help" | "nav" | "back" | "next", string>; media: Record<"back" | "forward", string> }) {
+export function ProjectsDome({ ref, id, PROJECTS, labels, media }: { ref?: Ref<HTMLElement>; id?: string; PROJECTS: readonly DomeProject[]; labels: Record<"title" | "help" | "nav" | "back" | "next", string>; media: Record<"back" | "forward", string> }) {
   return (
-    <section id={id} className="projects" aria-label={labels.title} aria-describedby="dome-help" tabIndex={0} aria-hidden="true" inert>
+    <section ref={ref} data-rk-garcy="" id={id} className="projects" aria-label={labels.title} aria-describedby="dome-help" tabIndex={0} aria-hidden="true" inert>
       <h2 className="sr-only">{labels.title}</h2>
       <p id="dome-help" className="sr-only">
         {labels.help}

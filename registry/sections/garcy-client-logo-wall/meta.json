@@ -53,6 +53,10 @@
         "src/styles/projects-final.css",
         "src/styles/service.css"
       ]
+    },
+    {
+      "file": "testimonial-videos.ts",
+      "source": "src/engine/testimonial-videos.ts"
     }
   ],
   "tags": [

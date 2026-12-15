@@ -18,6 +18,18 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "ProfileKey.tsx",
+      "source": "src/components/layout/SiteHeader.tsx"
+    },
+    {
+      "file": "SearchKey.tsx",
+      "source": "src/components/layout/SiteHeader.tsx"
+    },
+    {
+      "file": "ContactKey.tsx",
+      "source": "src/components/layout/SiteHeader.tsx"
+    },
+    {
       "file": "button-effects.ts",
       "source": "src/engine/effects/button-effects.ts"
     },

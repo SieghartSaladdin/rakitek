@@ -1,4 +1,4 @@
-import { $, $$, clamp, ctx2d, ease, type Motion } from "./dom";
+import { ctx2d } from "./dom";
 
 /** Static film grain the source story scene bakes for its viewport (the final scene inherits it). */
 export function bakeGrain(viewport: HTMLElement) {

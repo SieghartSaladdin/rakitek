@@ -18,6 +18,14 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "TestimonialCard.tsx",
+      "source": "src/components/shared/TestimonialCard.tsx"
+    },
+    {
+      "file": "MultiLine.tsx",
+      "source": "src/components/shared/MultiLine.tsx"
+    },
+    {
       "file": "play-pixels.ts",
       "source": "src/engine/effects/pixel-text.ts"
     },

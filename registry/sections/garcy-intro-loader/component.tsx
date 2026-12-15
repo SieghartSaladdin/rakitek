@@ -68,12 +68,8 @@ export function GarcyIntroLoader({
     prepareEntry({ stage: frame, soundBytes: Promise.resolve(), onEnter: async (sound) => { await enter.current?.(sound); } });
   });
   const labels = { title: ariaLabel, logo: logo.label, status: statusLabel, enter: enterLabel, enterAria: enterAriaLabel, noteA: enterNotes[0], noteB: enterNotes[1], secondary: secondaryLabel };
-  const scene = <EntryScene id={id} ENTRY_INTRO={introLines} SITE={{ since: sinceLabel }} labels={labels} media={{ image: imageSrc, since: ICONS.asterisk, logo: logo.src, art: ICONS.equalizer }} />;
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      {stage ? <div className="stage" data-phase="loading">{scene}</div> : scene}
-    </div>
-  );
+  const scene = <EntryScene ref={stage ? undefined : ref} id={id} ENTRY_INTRO={introLines} SITE={{ since: sinceLabel }} labels={labels} media={{ image: imageSrc, since: ICONS.asterisk, logo: logo.src, art: ICONS.equalizer }} />;
+  return stage ? <div ref={ref} className="stage" data-phase="loading" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyIntroLoader;

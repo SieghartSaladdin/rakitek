@@ -65,12 +65,8 @@ export function GarcyNotificationStack({
     });
     return () => { cancelled = true; stop?.(); };
   });
-  const scene = <OpeningScene id={id} labels={{ title, continueLabel, stack: stackLabel, list: listLabel }} media={{ poster: posterSrc, video: videoSrc }} />;
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }}>
-      {stage ? <div className="stage" data-phase="arriving">{scene}</div> : scene}
-    </div>
-  );
+  const scene = <OpeningScene ref={stage ? undefined : ref} id={id} labels={{ title, continueLabel, stack: stackLabel, list: listLabel }} media={{ poster: posterSrc, video: videoSrc }} />;
+  return stage ? <div ref={ref} className="stage" data-phase="arriving" data-rk-garcy="">{scene}</div> : scene;
 }
 
 export default GarcyNotificationStack;

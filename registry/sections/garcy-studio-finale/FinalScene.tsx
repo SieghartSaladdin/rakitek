@@ -1,12 +1,13 @@
+import type { Ref } from "react";
 import { MultiLine } from "./MultiLine";
 
 export type FinalSite = { name: string; address: readonly string[]; copyright: string; email: string };
 export type TeamMember = { image: string; alt: string; role?: string; name?: string; profileHref?: string };
 
 /** Studio finale: closing copy, spinning joy mark, address and the team strip. */
-export function FinalScene({ id, FINAL_COPY, SITE, TEAM, labels, media }: { id?: string; FINAL_COPY: readonly string[]; SITE: FinalSite; TEAM: readonly TeamMember[]; labels: Record<"title" | "lineA" | "lineB" | "lineC" | "accent" | "mark" | "team", string>; media: { mark: string } }) {
+export function FinalScene({ ref, id, FINAL_COPY, SITE, TEAM, labels, media }: { ref?: Ref<HTMLElement>; id?: string; FINAL_COPY: readonly string[]; SITE: FinalSite; TEAM: readonly TeamMember[]; labels: Record<"title" | "lineA" | "lineB" | "lineC" | "accent" | "mark" | "team", string>; media: { mark: string } }) {
   return (
-    <section id={id} className="final-scene" aria-label={labels.title} tabIndex={0} aria-hidden="true" inert>
+    <section ref={ref} data-rk-garcy="" id={id} className="final-scene" aria-label={labels.title} tabIndex={0} aria-hidden="true" inert>
       <div className="final-copy">
         {FINAL_COPY.map((text) => (
           <p key={text}>{text}</p>

@@ -18,6 +18,10 @@
   "sourceRef": "agency-portfolio/garcy-studio-nextjs",
   "copiedFrom": [
     {
+      "file": "HeaderActions.tsx",
+      "source": "src/components/layout/SiteHeader.tsx"
+    },
+    {
       "file": "button-effects.ts",
       "source": "src/engine/effects/button-effects.ts"
     },

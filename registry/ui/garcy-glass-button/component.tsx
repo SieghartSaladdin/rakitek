@@ -22,7 +22,7 @@ export interface GarcyGlassButtonProps {
 
 /** The source's `.project-controls` (copied from ProjectsDome): glass pills centred on the scene's continue baseline. Place it in a positioned parent. */
 export function GarcyGlassButton({ backLabel = "Back", nextLabel = "Continue", onBack, onNext, navLabel = "Project gallery navigation", engine = true }: GarcyGlassButtonProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     ref.current?.querySelector<HTMLElement>(".projects-back")?.toggleAttribute("hidden", !backLabel);
     ref.current?.querySelector<HTMLElement>(".projects-next")?.toggleAttribute("hidden", !nextLabel);
@@ -30,16 +30,12 @@ export function GarcyGlassButton({ backLabel = "Back", nextLabel = "Continue", o
   useEngine(ref, () => {
     if (engine) setupButtonPixels(reducedMotion());
   });
-  const click = (event: MouseEvent<HTMLDivElement>) => {
+  const click = (event: MouseEvent<HTMLElement>) => {
     const target = event.target as Element;
     if (target.closest(".projects-back")) onBack?.();
     else if (target.closest(".projects-next")) onNext?.();
   };
-  return (
-    <div ref={ref} data-garcy="" style={{ display: "contents" }} onClick={click}>
-      <ProjectControls labels={{ nav: navLabel, back: backLabel, next: nextLabel }} media={ICONS} />
-    </div>
-  );
+  return <ProjectControls ref={ref} onClick={click} labels={{ nav: navLabel, back: backLabel, next: nextLabel }} media={ICONS} />;
 }
 
 export default GarcyGlassButton;
