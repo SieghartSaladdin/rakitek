@@ -1,5 +1,6 @@
-@scope ([data-rk-garcy]) {
-:scope {
+/* In scope: each [data-rk-garcy] root with its subtree, the root itself included (@scope ([data-rk-garcy]) would skip the root). */
+@scope (*) to (:not([data-rk-garcy], [data-rk-garcy] *)) {
+[data-rk-garcy]:where(:not([data-rk-garcy] *)) {
   color-scheme: dark;
   font-family: var(--rk-font-body), Arial, sans-serif;
   font-synthesis: none;

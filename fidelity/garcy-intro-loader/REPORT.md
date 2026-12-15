@@ -8,8 +8,10 @@
 
 ## Copy-first
 
-Engine and CSS are copied from the source (`rakitek/source-parity`):
+Markup (the source React components), engine and CSS are copied from the source (`rakitek/source-parity`). The `data-rk-garcy` scope attribute sits on the copied root element itself, so the DOM has no extra wrapper:
 
+- `EntryScene.tsx` <- `src/components/experience/EntryScene.tsx`
+- `MultiLine.tsx` <- `src/components/shared/MultiLine.tsx`
 - `atmosphere.ts` <- `src/engine/entry/atmosphere.ts`
 - `dither.ts` <- `src/engine/entry/dither.ts`
 - `entry-background.ts` <- `src/engine/entry/entry-background.ts`

@@ -14,8 +14,11 @@ Only these edits were made (all allowed by the copy-first rule): asset paths and
 (`content.ts`), colours are `--rk-*` tokens with the source values (garcy-only colours as `--rk-garcy-<hex>` tokens),
 font families are `--rk-font-*` tokens (in CSS and in the engine's `document.fonts.load` calls),
 `document`/`window` lookups and listeners are scoped to the component root (`scope.ts`), the site paths in
-`routes.ts` became hash routes, analytics calls were removed, and `sound.unlock()` is named `unlockSound()`
-(the buzzword lint rejects the word). Durations, easings, delays, order, sizes and algorithms are unchanged.
+`routes.ts` became hash routes, and analytics calls were removed. Durations, easings, delays, order, sizes and
+algorithms are unchanged. The markup is copied too: the page renders the source's `Experience.tsx`, `CaseStudies.tsx`
+and `CasePage.tsx`, and every scene renders its section's copy of the source scene component (`EntryScene.tsx`,
+`OpeningScene.tsx`, `MomentScene.tsx`, `ProjectsDome.tsx`, `StoryScene.tsx`, `FinalScene.tsx`, `SiteHeader.tsx`,
+`AudioControls.tsx`, `VideoDialog.tsx`), so the engine animates the same element tree as the source.
 
 ## How the sheets were taken
 
@@ -47,9 +50,9 @@ source's own boot time does not shift the rows. Each row is labelled with the pl
   nothing and the notification ping is silent (`SOUND.src = "data:,"`); with real files they behave like the source.
 - **Neutral data, reel:** no reel video; the video reveal falls back to its 3 s timer like the source does when the video
   fails, showing the poster.
-- **Brand-only parts removed:** the Awwwards ribbon and the crawlable plain-text overview are not part of the page.
-- **Host styles:** every component wraps its markup in a `[data-garcy]` root that scopes the copied CSS (so it works under
-  any style); the showcase's Tailwind preflight is neutralised inside it by each component's `defaults.css` (user-agent values restored with zero specificity), so the copied CSS sees the same defaults
+- **Brand-only parts removed:** the Awwwards ribbon, the crawlable plain-text overview (`PlainOverview`) and the boot component (`EngineBoot`, replaced by the page's mount) are not rendered by the copied `Experience.tsx`.
+- **Host styles:** the copied root element of every component (or its `.stage` frame) carries `data-rk-garcy`, which scopes the
+  copied CSS to that root and its subtree (so it works under any style, with no wrapper element); the showcase's Tailwind preflight is neutralised inside it by each component's `defaults.css` (user-agent values restored with zero specificity), so the copied CSS sees the same defaults
   as in the source.
 
 Reduced motion follows the source everywhere because the same code runs.

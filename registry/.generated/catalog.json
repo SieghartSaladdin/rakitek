@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T05:07:47.844Z",
+  "generatedAt": "2026-12-15T09:14:25.655Z",
   "styles": [
     {
       "id": "azure-editorial",
@@ -127,8 +127,8 @@
       "fonts": {
         "display": "'Figtree', Arial, sans-serif",
         "body": "'Figtree', Arial, sans-serif",
-        "mono": "'Geist Mono', 'SFMono-Regular', Consolas, monospace",
-        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap"
+        "mono": "'DM Mono', 'SFMono-Regular', Consolas, monospace",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
       },
       "originalFonts": [
         {
@@ -148,14 +148,14 @@
           "role": "mono",
           "license": "commercial",
           "foundry": "Dinamo",
-          "substitute": "Geist Mono"
+          "substitute": "DM Mono"
         },
         {
           "family": "Perfectly Nineties",
           "role": "accent",
           "license": "commercial",
           "foundry": "Ellen Luff",
-          "substitute": "Newsreader"
+          "substitute": "Instrument Serif"
         }
       ],
       "palettePreview": {
@@ -10032,6 +10032,10 @@
         {
           "name": "project-pages.ts",
           "path": "registry/pages/garcy-studio-demo-page/project-pages.ts"
+        },
+        {
+          "name": "real-data.ts",
+          "path": "registry/pages/garcy-studio-demo-page/real-data.ts"
         },
         {
           "name": "routes.ts",

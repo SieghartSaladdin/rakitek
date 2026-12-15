@@ -1,5 +1,6 @@
-@scope ([data-rk-garcy]) {
-:scope {
+/* In scope: each [data-rk-garcy] root with its subtree, the root itself included (@scope ([data-rk-garcy]) would skip the root). */
+@scope (*) to (:not([data-rk-garcy], [data-rk-garcy] *)) {
+[data-rk-garcy]:where(:not([data-rk-garcy] *)) {
   color-scheme: dark;
   font-family: var(--rk-font-body), Arial, sans-serif;
   font-synthesis: none;
@@ -41,7 +42,7 @@ button { border: 0; }
 .message { margin: 0; color: var(--rk-fg); font-size: 18px; line-height: 1.12; letter-spacing: -.72px; font-weight: 400; text-wrap: pretty; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 520px) {
-  :scope { --card-height: 103.142px; --card-gap: 10px; --opening-position: 65%; }
+  [data-rk-garcy]:where(:not([data-rk-garcy] *)) { --card-height: 103.142px; --card-gap: 10px; --opening-position: 65%; }
   .stage { border-radius: 16px; }
   .logo { top: 16px; left: 12px; }
   .header-actions { right: 10px; transform: scale(.86); transform-origin: top right; }
@@ -53,7 +54,7 @@ button { border: 0; }
 }
 
 @media (max-height: 590px) {
-  :scope { --card-height: 84px; --card-gap: 7px; }
+  [data-rk-garcy]:where(:not([data-rk-garcy] *)) { --card-height: 84px; --card-gap: 7px; }
   .portrait { --portrait-size: 72.54px; }
   .notification-copy { left: 94px; gap: 8px; }
   .message { font-size: 16px; }

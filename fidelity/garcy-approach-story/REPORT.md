@@ -8,8 +8,12 @@
 
 ## Copy-first
 
-Engine and CSS are copied from the source (`rakitek/source-parity`):
+Markup (the source React components), engine and CSS are copied from the source (`rakitek/source-parity`). The `data-rk-garcy` scope attribute sits on the copied root element itself, so the DOM has no extra wrapper:
 
+- `StoryScene.tsx` <- `src/components/experience/StoryScene.tsx`
+- `TestimonialCard.tsx` <- `src/components/shared/TestimonialCard.tsx`
+- `MultiLine.tsx` <- `src/components/shared/MultiLine.tsx`
+- `VideoDialog.tsx` <- `src/components/layout/VideoDialog.tsx`
 - `story.ts` <- `src/engine/scenes/story.ts`
 - `story-carousel.ts` <- `src/engine/scenes/story-carousel.ts`
 - `scene-effects.ts` <- `src/engine/scenes/scene-effects.ts`
@@ -17,6 +21,7 @@ Engine and CSS are copied from the source (`rakitek/source-parity`):
 - `card-effects.ts` <- `src/engine/effects/card-effects.ts`
 - `dom.ts` <- `src/engine/dom.ts`
 - `story.css` <- `src/styles/tokens.css` + `src/styles/opening.css` + `src/styles/moment-story.css` + `src/styles/projects-final.css` + `src/styles/case.css`
+- `testimonial-videos.ts` <- `src/engine/testimonial-videos.ts`
 
 ## Hasil pengukuran (`npm run fidelity`)
 

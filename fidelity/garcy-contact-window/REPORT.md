@@ -8,13 +8,15 @@
 
 ## Copy-first
 
-Engine and CSS are copied from the source (`rakitek/source-parity`):
+Markup (the source React components), engine and CSS are copied from the source (`rakitek/source-parity`). The `data-rk-garcy` scope attribute sits on the copied root element itself, so the DOM has no extra wrapper:
 
+- `ContactKey.tsx` <- `src/components/layout/SiteHeader.tsx`
 - `contact.ts` <- `src/engine/menu/contact.ts`
 - `menu-effects.ts` <- `src/engine/menu/menu-effects.ts`
 - `button-effects.ts` <- `src/engine/effects/button-effects.ts`
 - `dom.ts` <- `src/engine/dom.ts`
 - `contact.css` <- `src/styles/tokens.css` + `src/styles/projects-final.css` + `src/styles/menu.css` + `src/styles/contact-floppy.css`
+- `contact-steps.ts` <- `src/engine/menu/contact-steps.ts`
 
 ## Hasil pengukuran (`npm run fidelity`)
 
